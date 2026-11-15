@@ -278,6 +278,31 @@
             text-align: end;
             font-family: var(--font-mono);
         }
+
+        .table__cell[data-original="no"]{
+            font-style: italic;
+        }
+
+        .table tr:has([data-original="no"]){
+            color: var(--color-text-muted);
+        }
+
+        .faq{
+            border: 1px solid var(--color-border); border-radius: var(--radius-s); padding: var(--space-s) var(--space-m); margin-block-end: var(--space-s);
+        }
+        .faq__question{
+            cursor: pointer; font-weight: 700;
+        }
+        .faq__question::marker{
+            color: var(--color-accent); content: "+ ";
+        }
+        .faq[open] .faq__question::marker{
+            content: "- ";
+        }
+
+        .author{
+            font-style: normal; padding-inline-start: var(--space-m); border-inline-start: 4px solid var(--color-border);
+        }
     }
 
     /* Utilities layer */
