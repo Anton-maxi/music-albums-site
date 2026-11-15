@@ -163,6 +163,24 @@
            padding-block-start: var(--space-m); 
            color: var(--color-text-muted);
         }
+
+        .site-breadcrumbs__list{
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .site-breadcrumbs__list li {
+            display: inline-block;
+        }
+        .site-breadcrumbs__list li + li::before {
+            content: "/";
+            padding-inline: var(--space-s);
+            color: var(--color-text-muted);
+        }
+
+        .site-breadcrumbs__current {
+            color: var(--color-text-muted);
+        }
     }
 
     /* Utilities layer */
