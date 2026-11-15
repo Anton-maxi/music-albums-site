@@ -181,6 +181,57 @@
         .site-breadcrumbs__current {
             color: var(--color-text-muted);
         }
+
+        .catalog__list{
+            list-style: none; 
+            padding: 0; 
+            margin: 0;
+        }
+        .catalog__item{
+            display: inline-block; 
+            vertical-align: top; 
+            inline-size: 22rem; 
+            margin: 0 var(--space-m) var(--space-m) 0;
+        }
+
+        .card{ 
+            background-color: var(--color-surface); 
+            border: 1px solid var(--color-border); 
+            border-radius: var(--radius-m); 
+            padding: var(--space-m); 
+            box-shadow: var(--shadow-card)
+        }
+
+        .card__title{ 
+            margin-block-start: 0; 
+            font-size: 1.15rem; 
+        }
+        
+        .card__cover{ 
+            display: block; 
+            border-radius: var(--radius-s); 
+            margin-block-end: var(--space-s);
+        }
+
+        .card__meta, .card__genre, .card__tracks, .card__text{ 
+            margin-block: 0 var(--space-xs); 
+        }
+
+        .card__genre{ 
+            display: inline-block; 
+            padding: var(--space-xs) var(--space-s); 
+            border: 1px solid var(--color-accent); 
+            border-radius: var(--radius-l); 
+            color: var(--color-accent); 
+            font-size: 0.875rem;
+        }
+
+        .card__tracks{ 
+            font-family: var(--font-mono); 
+            font-weight: 700; 
+            padding-inline-start: var(--space-s); 
+            border-inline-start: 4px solid var(--color-accent);
+        }
     }
 
     /* Utilities layer */
