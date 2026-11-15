@@ -1,0 +1,60 @@
+@layer reset, base, components, utilities;
+
+
+/* Reset layer */
+@layer reset { }
+
+/* Base layer */
+@layer base {
+    :root {
+        color-scheme: light dark;
+        --color-bg: #f6f1e9;
+        --color-surface: #ffffff;
+        --color-text: #1d1a17;
+        --color-text-muted: #5c5349;
+        --color-accent: #b4451f;
+        --color-border: #8a7f73;
+        --color-focus: #1a5fd0;
+        --color-error: #b3261e;
+        --color-on-accent: #ffffff;
+        --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+        --font-heading: Georgia, "Times New Roman", serif;
+        --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        --space-xs: 0.25rem;
+        --space-s: 0.5rem;
+        --space-m: 1rem;
+        --space-l: 1.5rem;
+        --space-xl: 2.5rem;
+        --radius-s: 6px;
+        --radius-m: 12px;
+        --radius-l: 24px;
+        --shadow-card: 0 2px 8px rgb(0 0 0 / 0.12)
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --color-bg: #14110f;
+            --color-surface: #1f1b18;
+            --color-text: #f0ebe3;
+            --color-text-muted: #b5aa9d;
+            --color-accent: #f09a50;
+            --color-border: #7d7165;
+            --color-focus: #7db3ff;
+            --color-error: #ff8a80;
+            --color-on-accent: #14110f;
+            --shadow-card: 0 2px 8px rgb(0 0 0 / 0.5)
+        }
+    }
+
+    body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+}
+
+/* Components layer */
+@layer components { }
+
+/* Utilities layer */
+@layer utilities { }
