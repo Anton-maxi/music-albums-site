@@ -12,16 +12,16 @@
 </head>
 
 <body>
-    <header>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li><a href="index.html">Каталог</a></li>
-            <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+    <header class="site-header">
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
         </ul>
     </nav>
     <h1>Про проєкт</h1>
     </header>
-    <main>
+    <main class="page page--narrow">
     <p>Мета каталогу – надати користувачам можливість легко знаходити та переглядати інформацію про різні музичні альбоми.</p>
     <h2>Як користуватися каталогом</h2>
     <ol>
@@ -46,25 +46,25 @@
         <a href="media/ambient-sample.mp3">Завантажте аудіофайл</a>.</p>
     </audio>
     <h2>Часті питання</h2>
-    <details name="faq">
-        <summary>Як додати новий альбом до каталогу?</summary>
-        <p>Наразі додавання нових альбомів доступне лише адміністраторам сайту. У майбутньому планується впровадження функції для користувачів.</p>
+    <details class="faq" name="faq">
+        <summary class="faq__question">Як додати новий альбом до каталогу?</summary>
+        <p class="faq__answer">Наразі додавання нових альбомів доступне лише адміністраторам сайту. У майбутньому планується впровадження функції для користувачів.</p>
     </details>
-    <details name="faq">
-        <summary>Чи можна сортувати альбоми за рейтингом?</summary>
-        <p>На даний момент сортування за рейтингом не підтримується, але ми плануємо додати цю функцію в майбутньому.</p>
+    <details class="faq" name="faq">
+        <summary class="faq__question">Чи можна сортувати альбоми за рейтингом?</summary>
+        <p class="faq__answer">На даний момент сортування за рейтингом не підтримується, але ми плануємо додати цю функцію в майбутньому.</p>
     </details>
-    <details name="faq">
-        <summary>Як зв'язатися з адміністрацією сайту?</summary>
-        <p>Ви можете зв'язатися з нами через електронну пошту або соціальні мережі, зазначені у розділі контактів.</p>
+    <details class="faq" name="faq">
+        <summary class="faq__question">Як зв'язатися з адміністрацією сайту?</summary>
+        <p class="faq__answer">Ви можете зв'язатися з нами через електронну пошту або соціальні мережі, зазначені у розділі контактів.</p>
     </details>
     <h2>Автор проєкту</h2>
-    <address>
+    <address class="author">
         <p>Email: <a href="mailto:example@email.com">example@email.com</a></p>
         <p>ПІБ: Зборик Антон Олександрович</p>
     </address>
     </main>
-    <footer>
+    <footer class="site-footer">
         <section id="contact">
             <h2>Контакти</h2>
             <ul>
@@ -82,9 +82,9 @@
             </ul>
             </section>
         </section>
-                <nav aria-label="Службова навігація">
-            <ul>
-                <li><a href="admin.html">Адміністрування</a></li>
+                <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
+            <ul class="site-nav__list">
+                <li><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
         <p>

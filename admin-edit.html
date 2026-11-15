@@ -12,31 +12,31 @@
 </head>
 
 <body>
-    <header>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li><a href="index.html">Каталог</a></li>
-            <li><a href="about.html" >Про проєкт</a></li>
+    <header class="site-header">
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
         </ul>
     </nav>
-    <nav aria-label="Хлібні крихти">
-        <ol>
-            <li><a href="admin.html">Адміністрування</a></li>
-            <li aria-current="page">Редагування: The Dark Side of the Moon</li>
+    <nav class="site-breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="site-breadcrumbs__list">
+            <li><a class="site-breadcrumbs__link" href="admin.html">Адміністрування</a></li>
+            <li class="site-breadcrumbs__current" aria-current="page">Редагування: The Dark Side of the Moon</li>
         </ol>
     </nav>
     </header>
-    <main>
+    <main class="page">
         <h1>Редагування альбому: The Dark Side of the Moon</h1>
-        <form id="album-edit-form" method="get">
+        <form class="form" id="album-edit-form" method="get">
             <input type="hidden" name="id" value="1">
-            <fieldset>
-                <legend>Основні дані</legend>
-            <label for="title">Назва альбому:</label>
-            <input type="text" id="title" name="title" value="The Dark Side of the Moon" required minlength="1" maxlength="100">
+            <fieldset class="form__group">
+                <legend class="form__legend">Основні дані</legend>
+            <label class="form__label" for="title">Назва альбому:</label>
+            <input class="form__control" type="text" id="title" name="title" value="The Dark Side of the Moon" required minlength="1" maxlength="100">
 
-            <label for="artist">Виконавець:</label>
-            <input type="text" id="artist" name="artist" value="Pink Floyd" required maxlength="80" list="artist-list">
+            <label class="form__label" for="artist">Виконавець:</label>
+            <input class="form__control" type="text" id="artist" name="artist" value="Pink Floyd" required maxlength="80" list="artist-list">
             <datalist id="artist-list">
                 <option value="Pink Floyd">
                 <option value="Radiohead">
@@ -46,14 +46,14 @@
                 <option value="Miles Davis">
             </datalist>
 
-            <label for="albumCode">Код альбому:</label>
-            <input type="text" id="albumCode" name="albumCode" value="DSM-001" required pattern="[A-Z]{3}-[0-9]{3}" aria-describedby="albumCode-help">
+            <label class="form__label" for="albumCode">Код альбому:</label>
+            <input class="form__control" type="text" id="albumCode" name="albumCode" value="DSM-001" required pattern="[A-Z]{3}-[0-9]{3}" aria-describedby="albumCode-help">
             <div id="albumCode-help">
-                <small>Формат: ТРИ ВЕЛИКІ ЛАТИНСЬКІ ЛІТЕРИ-ТРИ ЦИФРИ (наприклад, ABC-123)</small>
+                <small class="form__hint">Формат: ТРИ ВЕЛИКІ ЛАТИНСЬКІ ЛІТЕРИ-ТРИ ЦИФРИ (наприклад, ABC-123)</small>
             </div>
-            
-            <label for="genre">Жанр:</label>
-            <select required id="genre" name="genre">
+
+            <label class="form__label" for="genre">Жанр:</label>
+            <select class="form__control" required id="genre" name="genre">
                 <option value="">Виберіть жанр</option>
                 <option value="rock" selected>Рок</option>
                 <option value="electronic">Електроніка</option>
@@ -61,47 +61,47 @@
                 <option value="jazz">Джаз</option>
             </select>
 
-            <label for="releaseYear">Рік випуску:</label>
-            <input type="number" id="releaseYear" name="releaseYear" value="1973" min="1900" max="2026" step="1" required aria-describedby="releaseYear-help">
+            <label class="form__label" for="releaseYear">Рік випуску:</label>
+            <input class="form__control" type="number" id="releaseYear" name="releaseYear" value="1973" min="1900" max="2026" step="1" required aria-describedby="releaseYear-help">
             <div id="releaseYear-help">
-                <small>Введіть рік випуску (1900-2026)</small>
+                <small class="form__hint">Введіть рік випуску (1900-2026)</small>
             </div>
 
-            <label for="trackCount">Кількість треків:</label>
-            <input type="number" id="trackCount" name="trackCount" value="10" min="1" max="100" step="1" required>
+            <label class="form__label" for="trackCount">Кількість треків:</label>
+            <input class="form__control" type="number" id="trackCount" name="trackCount" value="10" min="1" max="100" step="1" required>
 
-            <label for="keyTrack">Ключовий трек:</label>
-            <input type="text" id="keyTrack" name="keyTrack" value="Time" maxlength="100">
+            <label class="form__label" for="keyTrack">Ключовий трек:</label>
+            <input class="form__control" type="text" id="keyTrack" name="keyTrack" value="Time" maxlength="100">
 
-            <label for="addedAt">Дата додавання:</label>
-            <input type="date" id="addedAt" name="addedAt" value="2026-10-01" min="2024-01-01" max="2027-12-31" aria-describedby="addedAt-help">
+            <label class="form__label" for="addedAt">Дата додавання:</label>
+            <input class="form__control" type="date" id="addedAt" name="addedAt" value="2026-10-01" min="2024-01-01" max="2027-12-31" aria-describedby="addedAt-help">
             <div id="addedAt-help">
-                <small>Виберіть дату додавання (від 2024-01-01 до 2027-12-31)</small>
+                <small class="form__hint">Виберіть дату додавання (від 2024-01-01 до 2027-12-31)</small>
             </div>
             </fieldset>
 
             <fieldset>
                 <legend>Обкладинка, опис і стан</legend>
-                <label for="coverFile">Обкладинка:</label>
-            <input type="file" id="coverFile" name="coverFile" accept=".jpg, .jpeg, .png, .webp, .avif" aria-describedby="coverFile-help">
+                <label class="form__label" for="coverFile">Обкладинка:</label>
+            <input class="form__control" type="file" id="coverFile" name="coverFile" accept=".jpg, .jpeg, .png, .webp, .avif" aria-describedby="coverFile-help">
             <div id="coverFile-help">
-                <small>Дозволені формати: .jpg, .jpeg, .png, .webp, .avif</small>
+                <small class="form__hint">Дозволені формати: .jpg, .jpeg, .png, .webp, .avif</small>
             </div>
 
-            <label for="description">Опис альбому:</label>
-            <textarea id="description" name="description" maxlength="500">Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</textarea>
+            <label class="form__label" for="description">Опис альбому:</label>
+            <textarea class="form__control" id="description" name="description" maxlength="500">Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</textarea>
 
-            <label for="isOriginal">Оригінальне видання:</label>
-            <input type="checkbox" id="isOriginal" name="isOriginal" checked>
+            <label class="form__label" for="isOriginal">Оригінальне видання:</label>
+            <input class="form__check" type="checkbox" id="isOriginal" name="isOriginal" checked>
             </fieldset>
 
-            <button type="submit">Зберегти зміни</button>
-            <button type="reset">Скасувати зміни</button>
-            <a href="admin.html">Повернутися до адміністрування</a>
+            <button class="button button--primary" type="submit">Зберегти зміни</button>
+            <button class="button button--secondary" type="reset">Скасувати зміни</button>
+            <a href="admin.html" class="button button--tertiary">Повернутися до адміністрування</a>
         </form>
     
     </main>
-    <footer>
+    <footer class="site-footer">
         <section id="contact">
             <h2>Контакти</h2>
             <ul>
@@ -119,9 +119,9 @@
             </ul>
             </section>
         </section>
-                <nav aria-label="Службова навігація">
-            <ul>
-                <li><a href="admin.html">Адміністрування</a></li>
+                <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
+            <ul class="site-nav__list">
+                <li><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
         <p>

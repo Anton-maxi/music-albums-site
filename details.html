@@ -12,35 +12,35 @@
 </head>
 
 <body>
-    <header>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li><a href="index.html">Каталог</a></li>
-            <li><a href="about.html">Про проєкт</a></li>
+    <header class="site-header">
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
         </ul>
     </nav>
-    <nav aria-label="Хлібні крихти">
-        <ol>
-            <li><a href="index.html">Каталог</a></li>
-            <li aria-current="page">The Dark Side of the Moon</li>
+    <nav class="site-breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="site-breadcrumbs__list">
+            <li><a class="site-breadcrumbs__link" href="index.html">Каталог</a></li>
+            <li class="site-breadcrumbs__current" aria-current="page">The Dark Side of the Moon</li>
         </ol>
     </nav>
     <h1>The Dark Side of the Moon</h1>
     </header>
-    <main>
-            <figure>
+    <main class="page page--narrow">
+            <figure class="cover">
                 <picture>
                     <source type="image/avif" srcset="images/dark-side-of-the-moon.avif">
                     <source type="image/webp" srcset="images/dark-side-of-the-moon.webp">
                     <img src="images/dark-side-of-the-moon.jpg" alt="Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку." width="600" height="600" fetchpriority="high">
                 </picture>
-                <figcaption>Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена у 1973 році</figcaption>
+                <figcaption class="cover__caption">Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена у 1973 році</figcaption>
             </figure>
-            <nav aria-label="На цій сторінці">
-                <ul>
-                    <li><a href="#description">Опис</a></li>
-                    <li><a href="#characteristics">Характеристики</a></li>
-                    <li><a href="#tracklist">Трекліст</a></li>
+            <nav class="site-toc" aria-label="На цій сторінці">
+                <ul class="site-toc__list">
+                    <li><a class="site-toc__link" href="#description">Опис</a></li>
+                    <li><a class="site-toc__link" href="#characteristics">Характеристики</a></li>
+                    <li><a class="site-toc__link" href="#tracklist">Трекліст</a></li>
                 </ul>
             </nav>
             <section id="description">
@@ -52,82 +52,82 @@
             </section>
             <section id="characteristics">
             <h2>Характеристики</h2>
-            <dl>
-                <dt>Виконавець</dt>
-                <dd>Pink Floyd</dd>
-                <dt>Рік випуску</dt>
-                <dd><time datetime="1973">1973</time></dd>
-                <dt>Жанр</dt>
-                <dd>Рок</dd>
-                <dt>Треків</dt>
-                <dd><data value="10">10</data></dd>
-                <dt>Ключовий трек</dt>
-                <dd>Time</dd>
-                <dt>Видання</dt>
-                <dd>Оригінальне, 1973</dd>
+            <dl class="specs">
+                <dt class="specs__term">Виконавець</dt>
+                <dd class="specs__value">Pink Floyd</dd>
+                <dt class="specs__term">Рік випуску</dt>
+                <dd class="specs__value"><time datetime="1973">1973</time></dd>
+                <dt class="specs__term">Жанр</dt>
+                <dd class="specs__value">Рок</dd>
+                <dt class="specs__term">Треків</dt>
+                <dd class="specs__value"><data value="10">10</data></dd>
+                <dt class="specs__term">Ключовий трек</dt>
+                <dd class="specs__value">Time</dd>
+                <dt class="specs__term">Видання</dt>
+                <dd class="specs__value">Оригінальне, 1973</dd>
             </dl>
             </section>
             <section id="tracklist">
                 <h2>Трекліст</h2>
-                <table>
+                <table class="table">
                     <caption>Список треків альбому</caption>
                     <thead>
                         <tr>
-                            <th scope="col">№</th>
-                            <th scope="col">Назва треку</th>
-                            <th scope="col">Тривалість</th>
+                            <th class="table__head" scope="col">№</th>
+                            <th class="table__head" scope="col">Назва треку</th>
+                            <th class="table__head" scope="col">Тривалість</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>1</td>
-                            <th scope="row">Speak to Me</th>
-                            <td><time datetime="PT1M5S">1:05</time></td>
+                            <td class="table__cell">1</td>
+                            <th class="table__head" scope="row">Speak to Me</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT1M5S">1:05</time></td>
                         </tr>
                         <tr>
-                            <td>2</td>
-                            <th scope="row">Breathe (In the Air)</th>
-                            <td><time datetime="PT2M49S">2:49</time></td>
+                            <td class="table__cell">2</td>
+                            <th class="table__head" scope="row">Breathe (In the Air)</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT2M49S">2:49</time></td>
                         </tr>
                         <tr>
-                            <td>3</td>
-                            <th scope="row">On the Run</th>
-                            <td><time datetime="PT3M45S">3:45</time></td>
+                            <td class="table__cell">3</td>
+                            <th class="table__head" scope="row">On the Run</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT3M45S">3:45</time></td>
                         </tr>
                         <tr>
-                            <td>4</td>
-                            <th scope="row">Time</th>
-                            <td><time datetime="PT6M53S">6:53</time></td>
+                            <td class="table__cell">4</td>
+                            <th class="table__head" scope="row">Time</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT6M53S">6:53</time></td>
                         </tr>
                         <tr>
-                            <td>5</td>
-                            <th scope="row">The Great Gig in the Sky</th>
-                            <td><time datetime="PT4M47S">4:47</time></td>
+                            <td class="table__cell">5</td>
+                            <th class="table__head" scope="row">The Great Gig in the Sky</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT4M47S">4:47</time></td>
                         </tr>
                         <tr>
-                            <td>6</td>
-                            <th scope="row">Money</th>
-                            <td><time datetime="PT6M22S">6:22</time></td>
+                            <td class="table__cell">6</td>
+                            <th class="table__head" scope="row">Money</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT6M22S">6:22</time></td>
                         </tr>
                         <tr>
-                            <td>7</td>
-                            <th scope="row">Us and Them</th>
-                            <td><time datetime="PT7M49S">7:49</time></td>
+                            <td class="table__cell">7</td>
+                            <th class="table__head" scope="row">Us and Them</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT7M49S">7:49</time></td>
                         </tr>
                         <tr>
-                            <td>8</td>
-                            <th scope="row">Any Colour You Like</th>
-                            <td><time datetime="PT3M26S">3:26</time></td>
+                            <td class="table__cell">8</td>
+                            <th class="table__head" scope="row">Any Colour You Like</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT3M26S">3:26</time></td>
                         </tr>
                         <tr>
-                            <td>9</td>
-                            <th scope="row">Brain Damage</th>
-                            <td><time datetime="PT3M46S">3:46</time></td>
+                            <td class="table__cell">9</td>
+                            <th class="table__head" scope="row">Brain Damage</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT3M46S">3:46</time></td>
                         </tr>
                         <tr>
-                            <td>10</td>
-                            <th scope="row">Eclipse</th>
-                            <td><time datetime="PT2M12S">2:12</time></td>
+                            <td class="table__cell">10</td>
+                            <th class="table__head" scope="row">Eclipse</th>
+                            <td class="table__cell table__cell--duration"><time datetime="PT2M12S">2:12</time></td>
                         </tr>
 
                     </tbody>
@@ -135,21 +135,21 @@
             </section>
             <section aria-labelledby="review-title">
                 <h2 id="review-title">Відгук</h2>
-                <form id="review-form" method="get">
-                    <label for="reviewerName">Ім'я:</label>
-                    <input type="text" id="reviewerName" name="reviewerName" autocomplete="name">
+                <form class="form" id="review-form" method="get">
+                    <label class="form__label" for="reviewerName">Ім'я:</label>
+                    <input class="form__control" type="text" id="reviewerName" name="reviewerName" autocomplete="name">
 
-                    <label for="email">Електронна пошта:</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <label class="form__label" for="email">Електронна пошта:</label>
+                    <input class="form__control" type="email" id="email" name="email" autocomplete="email" required>
 
-                    <label for="phone">Телефон:</label>
-                    <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-help">
+                    <label class="form__label" for="phone">Телефон:</label>
+                    <input class="form__control" type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-help">
                     <div id="phone-help">
-                        <small>Введіть номер телефону формату +380501112233 (необов'язкове)</small>
+                        <small class="form__hint">Введіть номер телефону формату +380501112233 (необов'язкове)</small>
                     </div>
 
-                    <label for="favoriteTrack">Улюблений трек:</label>
-                    <select id="favoriteTrack" name="favoriteTrack" required>
+                    <label class="form__label" for="favoriteTrack">Улюблений трек:</label>
+                    <select class="form__control" id="favoriteTrack" name="favoriteTrack" required>
                         <option value="">Виберіть трек</option>
                         <option value="1">Speak to Me</option>
                         <option value="2">Breathe (In the Air)</option>
@@ -163,8 +163,8 @@
                         <option value="10">Eclipse</option>
                     </select>
 
-                    <label for="listenedOn">Де слухали: </label>
-                    <input type="text" id="listenedOn" name="listenedOn" list="listenedOn-list">
+                    <label class="form__label" for="listenedOn">Де слухали: </label>
+                    <input class="form__control" type="text" id="listenedOn" name="listenedOn" list="listenedOn-list">
                     <datalist id="listenedOn-list">
                         <option value="Spotify">
                         <option value="Apple Music">
@@ -173,38 +173,38 @@
                         <option value="Vinyl">
                     </datalist>
 
-                    <label for="soundRating">Оцінка звучання:</label>
-                    <input type="range" id="soundRating" name="soundRating" min="0" max="10" step="1" aria-describedby="soundRating-help">
+                    <label class="form__label" for="soundRating">Оцінка звучання:</label>
+                    <input class="form__control" type="range" id="soundRating" name="soundRating" min="0" max="10" step="1" aria-describedby="soundRating-help">
                     <div id="soundRating-help">
-                        <small>Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small>
+                        <small class="form__hint">Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small>
                     </div>
 
-                    <fieldset>
-                        <legend>Оцінка альбому</legend>
-                        <label><input type="radio" name="rating" value="1" required> 1</label>
-                        <label><input type="radio" name="rating" value="2"> 2</label>
-                        <label><input type="radio" name="rating" value="3"> 3</label>
-                        <label><input type="radio" name="rating" value="4"> 4</label>
-                        <label><input type="radio" name="rating" value="5"> 5</label>
+                    <fieldset class="form__group">
+                        <legend class="form__legend">Оцінка альбому</legend>
+                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="1" required> 1</label>
+                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="2"> 2</label>
+                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="3"> 3</label>
+                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="4"> 4</label>
+                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="5"> 5</label>
                     </fieldset>
 
-                    <label for="comment">Коментар:</label>
-                    <textarea id="comment" name="comment" maxlength="500" minlength="10" aria-describedby="comment-help"></textarea>
+                    <label class="form__label" for="comment">Коментар:</label>
+                    <textarea class="form__control" id="comment" name="comment" maxlength="500" minlength="10" aria-describedby="comment-help"></textarea>
                     <div id="comment-help">
-                        <small>Введіть ваш коментар (від 10 до 500 символів) необов'язково</small>
+                        <small class="form__hint">Введіть ваш коментар (від 10 до 500 символів) необов'язково</small>
                     </div>
 
-                    <label for="agreement">
-                        <input type="checkbox" id="agreement" name="agreement" required>
+                    <label class="form__label" for="agreement">
+                        <input class="form__check" type="checkbox" id="agreement" name="agreement" required>
                         Згода з правилами публікації
                     </label>
 
-                    <button type="submit">Надіслати відгук</button>
+                    <button type="submit" class="button button--primary">Надіслати відгук</button>
                 </form>
             </section>
             <p><a href="index.html">Повернутися до каталогу альбомів</a></p>
     </main>
-    <footer>
+    <footer class="site-footer">
         <section id="contact">
             <h2>Контакти</h2>
             <ul>
@@ -222,9 +222,9 @@
             </ul>
             </section>
         </section>
-        <nav aria-label="Службова навігація">
-            <ul>
-                <li><a href="admin.html">Адміністрування</a></li>
+        <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
+            <ul class="site-nav__list">
+                <li><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
         <p>
