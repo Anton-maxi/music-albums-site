@@ -232,6 +232,52 @@
             padding-inline-start: var(--space-s); 
             border-inline-start: 4px solid var(--color-accent);
         }
+
+        .page--narrow{
+            max-inline-size: 65ch;
+        }
+
+        .cover{ 
+            margin: 0 0 var(--space-m);
+        }
+
+        .cover__caption{ 
+            color: var(--color-text-muted); 
+            font-size: 0.875rem;
+        }
+
+        .site-toc__list{
+            list-style: none;
+            padding: 0;
+            margin: 0 0 var(--space-m);
+        }
+
+        .site-toc__list li{
+            display: inline-block;
+            margin-inline-end: var(--space-m);
+        }
+
+        .specs{ 
+            margin: 0; 
+        }
+
+        .specs__term{ 
+            font-family: var(--font-mono); 
+            font-size: 0.875rem; 
+            color: var(--color-text-muted); 
+            margin-block-start: var(--space-s);
+        }
+
+        .specs__value{ 
+            margin-inline-start: 0; 
+            margin-block-end: var(--space-xs); 
+            font-weight: 700;
+        }
+
+        .table__cell--duration, .table__head--duration{
+            text-align: end;
+            font-family: var(--font-mono);
+        }
     }
 
     /* Utilities layer */
