@@ -8,132 +8,133 @@
     content="Музичні альбоми. Каталог музики з можливістю пошуку та сортування.">
   <title>Каталог – Музичні альбоми</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
-    <header>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li ><a href="index.html" aria-current="page">Каталог</a></li>
-            <li><a href="about.html">Про проєкт</a></li>
+    <header class="site-header">
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
+            <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
         </ul>
     </nav>
     <h1>Каталог музичних альбомів</h1>
     <p>Каталог музики з можливістю пошуку та сортування.</p>
-    <nav aria-label="Навігація по розділах">
-        <ul>
-            <li><a href="#search">Пошук</a></li>
-            <li><a href="#filter">Фільтр</a></li>
-            <li><a href="#sort">Сортування</a></li>
-            <li><a href="#list">Список альбомів</a></li>
-            <li><a href="#contact">Контакти</a></li>
+    <nav class="site-toc" aria-label="Навігація по розділах">
+        <ul class="site-toc__list">
+            <li><a class="site-toc__link" href="#search">Пошук</a></li>
+            <li><a class="site-toc__link" href="#filter">Фільтр</a></li>
+            <li><a class="site-toc__link" href="#sort">Сортування</a></li>
+            <li><a class="site-toc__link" href="#list">Список альбомів</a></li>
+            <li><a class="site-toc__link" href="#contact">Контакти</a></li>
         </ul>
     </nav>
     </header>
     <main>
         <section id="search_and_filter" aria-label="Пошук і фільтри">
             <h2>Фільтрація</h2>
-            <form action="filtration.html" method="get">
-                <label id="search" for="query">Пошуковий запит:</label>
-                <input type="search" id="query" name="query" placeholder="Введіть назву альбому або артиста">
-                <label id="filter" for="genre">Жанр:</label>
-                <select id="genre" name="genre">
+            <form class="form" action="filtration.html" method="get">
+                <label class="form__label" id="search" for="query">Пошуковий запит:</label>
+                <input class="form__control" type="search" id="query" name="query" placeholder="Введіть назву альбому або артиста">
+                <label class="form__label" id="filter" for="genre">Жанр:</label>
+                <select class="form__control" id="genre" name="genre">
                     <option value="">Всі жанри</option>
                     <option value="rock">Рок</option>
                     <option value="electronic">Електроніка</option>
                     <option value="hip-hop">Хіп-хоп</option>
                     <option value="jazz">Джаз</option>
                 </select>
-                <label id="sort" for="sort-by">Сортувати за:</label>
-                <select id="sort-by" name="sort-by">
+                <label class="form__label" id="sort" for="sort-by">Сортувати за:</label>
+                <select class="form__control" id="sort-by" name="sort-by">
                     <option value="">Без сортування</option>
                     <option value="title-asc">Назва (А-Я)</option>
                     <option value="title-desc">Назва (Я-А)</option>
                     <option value="year-asc">Рік (зростання)</option>
                     <option value="year-desc">Рік (спадання)</option>
                 </select>
-            <button type="submit">Пошук</button>
+            <button class="button button--primary" type="submit">Пошук</button>
             </form>
         </section>
-        <section id="list">
+        <section class="catalog" id="list">
             <h2>Список альбомів</h2>
-            <ul>
-                <li>
-                    <article>
-                        <h3><a href="details.html">The Dark Side of the Moon</a></h3>
-                        <img srcset="images/dark-side-of-the-moon.jpg 1500w, images/dark-side-of-the-moon-300.jpg 300w" sizes="(max-width: 600px) 100vw, 300px" fetchpriority="high" src="images/dark-side-of-the-moon.jpg" alt="The Dark Side of the Moon: Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку.">
-                        <p>Виконавець: Pink Floyd</p>
-                        <p>Рік випуску: <time datetime="1973">1973</time></p>
-                        <p>Жанр: Рок</p>
-                        <p>Треків: <data value="10">10</data></p>
-                        <p>Ключовий трек: Time</p>
-                        <p>Опис: Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</p>
+            <ul class="catalog__list">
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">The Dark Side of the Moon</a></h3>
+                        <img class="card__cover" srcset="images/dark-side-of-the-moon.jpg 1500w, images/dark-side-of-the-moon-300.jpg 300w" sizes="(max-width: 600px) 100vw, 300px" fetchpriority="high" src="images/dark-side-of-the-moon.jpg" alt="The Dark Side of the Moon: Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку.">
+                        <p class="card__meta">Виконавець: Pink Floyd</p>
+                        <p class="card__meta">Рік випуску: <time datetime="1973">1973</time></p>
+                        <p class="card__genre" data-genre="rock">Жанр: Рок</p>
+                        <p class="card__tracks">Треків: <data value="10">10</data></p>
+                        <p class="card__meta">Ключовий трек: Time</p>
+                        <p class="card__text">Опис: Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</p>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h3><a href="details.html">OK Computer</a></h3>
-                        <img srcset="images/ok-computer-300.jpg 300w, images/ok-computer.jpg 730w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/ok-computer.jpg" alt="OK Computer: Абстрактний колаж у холодних світло-блакитних і білих тонах: схематичні фігурки, дороги й вигадливі символи, у верхньому лівому куті напис «OK Computer».">
-                        <p>Виконавець: Radiohead</p>
-                        <p>Рік випуску: <time datetime="1997">1997</time></p>
-                        <p>Жанр: Рок</p>
-                        <p> Треків: <data value="12">12</data></p>
-                        <p>Ключовий трек: Paranoid Android</p>
-                        <p>Опис: Гітарний рок, який дивиться на техніку з тривогою. Тут вже немає простих куплетів: пісні розвалюються й збираються заново прямо посеред треку.</p>
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">OK Computer</a></h3>
+                        <img class="card__cover" srcset="images/ok-computer-300.jpg 300w, images/ok-computer.jpg 730w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/ok-computer.jpg" alt="OK Computer: Абстрактний колаж у холодних світло-блакитних і білих тонах: схематичні фігурки, дороги й вигадливі символи, у верхньому лівому куті напис «OK Computer».">
+                        <p class="card__meta">Виконавець: Radiohead</p>
+                        <p class="card__meta">Рік випуску: <time datetime="1997">1997</time></p>
+                        <p class="card__genre" data-genre="rock">Жанр: Рок</p>
+                        <p class="card__tracks">Треків: <data value="12">12</data></p>
+                        <p class="card__meta">Ключовий трек: Paranoid Android</p>
+                        <p class="card__text">Опис: Гітарний рок, який дивиться на техніку з тривогою. Тут вже немає простих куплетів: пісні розвалюються й збираються заново прямо посеред треку.</p>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h3><a href="details.html">Random Access Memories</a></h3>
-                        <img srcset="images/random-access-memories-300.jpg 300w, images/random-access-memories.jpg 1000w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/random-access-memories.jpg" alt="Random Access Memories: На чорному тлі шолом робота, ліва половина срібна, права золота, зверху рукописний напис з назвою альбому.">
-                        <p>Виконавець: Daft Punk</p>
-                        <p>Рік випуску: <time datetime="2013">2013</time></p>
-                        <p>Жанр: Електроніка</p>
-                        <p> Треків: <data value="13">13</data></p>
-                        <p>Ключовий трек: Get Lucky</p>
-                        <p>Опис: Останній альбом дуету. Замість семплів і комп'ютерів вони запросили живих музикантів і записали диско та фанк майже по-старому.</p>
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">Random Access Memories</a></h3>
+                        <img class="card__cover" srcset="images/random-access-memories-300.jpg 300w, images/random-access-memories.jpg 1000w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/random-access-memories.jpg" alt="Random Access Memories: На чорному тлі шолом робота, ліва половина срібна, права золота, зверху рукописний напис з назвою альбому.">
+                        <p class="card__meta">Виконавець: Daft Punk</p>
+                        <p class="card__meta">Рік випуску: <time datetime="2013">2013</time></p>
+                        <p class="card__genre" data-genre="electronic">Жанр: Електроніка</p>
+                        <p class="card__tracks">Треків: <data value="13">13</data></p>
+                        <p class="card__meta">Ключовий трек: Get Lucky</p>
+                        <p class="card__text">Опис: Останній альбом дуету. Замість семплів і комп'ютерів вони запросили живих музикантів і записали диско та фанк майже по-старому.</p>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h3><a href="details.html">Mezzanine</a></h3>
-                        <img srcset="images/mezzanine-300.jpg 300w, images/mezzanine.jpg 640w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/mezzanine.jpg" alt="Mezzanine: Чорний силует великої комахи на білому тлі, зліва напис «Massive Attack Mezzanine».">
-                        <p>Виконавець: Massive Attack</p>
-                        <p>Рік випуску: <time datetime="1998">1998</time></p>
-                        <p>Жанр: Електроніка</p>
-                        <p> Треків: <data value="11">11</data></p>
-                        <p>Ключовий трек: Teardrop</p>
-                        <p>Опис: Темний і повільний альбом з Брістоля, де бас і ритм-машина задають настрій, а вокал ніби долинає з сусідньої кімнати.</p>
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">Mezzanine</a></h3>
+                        <img class="card__cover" srcset="images/mezzanine-300.jpg 300w, images/mezzanine.jpg 640w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/mezzanine.jpg" alt="Mezzanine: Чорний силует великої комахи на білому тлі, зліва напис «Massive Attack Mezzanine».">
+                        <p class="card__meta">Виконавець: Massive Attack</p>
+                        <p class="card__meta">Рік випуску: <time datetime="1998">1998</time></p>
+                        <p class="card__genre" data-genre="electronic">Жанр: Електроніка</p>
+                        <p class="card__tracks">Треків: <data value="11">11</data></p>
+                        <p class="card__meta">Ключовий трек: Teardrop</p>
+                        <p class="card__text">Опис: Темний і повільний альбом з Брістоля, де бас і ритм-машина задають настрій, а вокал ніби долинає з сусідньої кімнати.</p>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h3><a href="details.html">To Pimp a Butterfly</a></h3>
-                        <img srcset="images/to-pimp-a-butterfly-300.jpg 300w, images/to-pimp-a-butterfly.jpg 874w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/to-pimp-a-butterfly.jpg" alt="To Pimp a Butterfly: Група чоловіків на галявині перед Білим домом, у руках у них гроші, угорі рожевий напис з назвою альбому.">
-                        <p>Виконавець: Kendrick Lamar</p>
-                        <p>Рік випуску: <time datetime="2015">2015</time></p>
-                        <p>Жанр: Хіп-хоп</p>
-                        <p> Треків: <data value="16">16</data></p>
-                        <p>Ключовий трек: Alright</p>
-                        <p>Опис: Хіп-хоп, у якому звучать джаз, фанк і поезія. Альбом про расу, славу і провину, зібраний як одна довга історія.</p>
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">To Pimp a Butterfly</a></h3>
+                        <img class="card__cover" srcset="images/to-pimp-a-butterfly-300.jpg 300w, images/to-pimp-a-butterfly.jpg 874w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/to-pimp-a-butterfly.jpg" alt="To Pimp a Butterfly: Група чоловіків на галявині перед Білим домом, у руках у них гроші, угорі рожевий напис з назвою альбому.">
+                        <p class="card__meta">Виконавець: Kendrick Lamar</p>
+                        <p class="card__meta">Рік випуску: <time datetime="2015">2015</time></p>
+                        <p class="card__genre" data-genre="hip-hop">Жанр: Хіп-хоп</p>
+                        <p class="card__tracks">Треків: <data value="16">16</data></p>
+                        <p class="card__meta">Ключовий трек: Alright</p>
+                        <p class="card__text">Опис: Хіп-хоп, у якому звучать джаз, фанк і поезія. Альбом про расу, славу і провину, зібраний як одна довга історія.</p>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h3><a href="details.html">Kind of Blue</a></h3>
-                        <img srcset="images/kind-of-blue-300.jpg 300w, images/kind-of-blue.jpg 474w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/kind-of-blue.jpg" alt="Kind of Blue: Чоловік у темному костюмі грає на трубі, угорі напис «Miles Davis Kind of Blue» і список музикантів.">
-                        <p>Виконавець: Miles Davis</p>
-                        <p>Рік випуску: <time datetime="1959">1959</time></p>
-                        <p>Жанр: Джаз</p>
-                        <p> Треків: <data value="5">5</data></p>
-                        <p>Ключовий трек: So What</p>
-                        <p>Опис: П'ять треків, записаних майже без репетицій і дублів. Найпродаваніша джазова платівка, яка досі лишається точкою входу в жанр.</p>
+                <li class="catalog__item">
+                    <article class="card">
+                        <h3 class="card__title"><a href="details.html">Kind of Blue</a></h3>
+                        <img class="card__cover" srcset="images/kind-of-blue-300.jpg 300w, images/kind-of-blue.jpg 474w" sizes="(max-width: 600px) 100vw, 300px" loading="lazy" src="images/kind-of-blue.jpg" alt="Kind of Blue: Чоловік у темному костюмі грає на трубі, угорі напис «Miles Davis Kind of Blue» і список музикантів.">
+                        <p class="card__meta">Виконавець: Miles Davis</p>
+                        <p class="card__meta">Рік випуску: <time datetime="1959">1959</time></p>
+                        <p class="card__genre" data-genre="jazz">Жанр: Джаз</p>
+                        <p class="card__tracks">Треків: <data value="5">5</data></p>
+                        <p class="card__meta">Ключовий трек: So What</p>
+                        <p class="card__text">Опис: П'ять треків, записаних майже без репетицій і дублів. Найпродаваніша джазова платівка, яка досі лишається точкою входу в жанр.</p>
                     </article>
                 </li>
             </ul>
         </section>
     </main>
-    <footer>
+    <footer class="site-footer">
         <section id="contact">
             <h2>Контакти</h2>
             <ul>
@@ -151,9 +152,9 @@
             </ul>
             </section>
         </section>
-                <nav aria-label="Службова навігація">
-            <ul>
-                <li><a href="admin.html">Адміністрування</a></li>
+                <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
+            <ul class="site-nav__list">
+                <li><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
         <p>
