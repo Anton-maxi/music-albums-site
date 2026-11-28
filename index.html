@@ -62,35 +62,80 @@
     <main>
       <section id="search_and_filter" aria-label="Пошук і фільтри">
         <h2>Фільтрація</h2>
-        <form class="form" action="filtration.html" method="get">
-          <label class="form__label" id="search" for="query"
-            >Пошуковий запит:</label
-          >
-          <input
-            class="form__control"
-            type="search"
-            id="query"
-            name="query"
-            placeholder="Введіть назву альбому або артиста"
-          />
-          <label class="form__label" id="filter" for="genre">Жанр:</label>
-          <select class="form__control" id="genre" name="genre">
-            <option value="">Всі жанри</option>
-            <option value="rock">Рок</option>
-            <option value="electronic">Електроніка</option>
-            <option value="hip-hop">Хіп-хоп</option>
-            <option value="jazz">Джаз</option>
-          </select>
-          <label class="form__label" id="sort" for="sort-by"
-            >Сортувати за:</label
-          >
-          <select class="form__control" id="sort-by" name="sort-by">
-            <option value="">Без сортування</option>
-            <option value="title-asc">Назва (А-Я)</option>
-            <option value="title-desc">Назва (Я-А)</option>
-            <option value="year-asc">Рік (зростання)</option>
-            <option value="year-desc">Рік (спадання)</option>
-          </select>
+        <form class="form filters" action="filtration.html" method="get">
+          <div class="filters__field">
+            <label class="form__label" id="search" for="query"
+              >Пошуковий запит:</label
+            >
+            <input
+              class="form__control"
+              type="search"
+              id="query"
+              name="query"
+              placeholder="Введіть назву альбому або артиста"
+            />
+          </div>
+          <fieldset class="form__group chips" id="filter">
+            <legend class="form__legend">Жанр</legend>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="all"
+                checked
+              />
+              <span class="chip__text">Всі жанри</span>
+            </label>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="rock"
+              />
+              <span class="chip__text">Рок</span>
+            </label>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="electronic"
+              />
+              <span class="chip__text">Електроніка</span>
+            </label>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="hip-hop"
+              />
+              <span class="chip__text">Хіп-хоп</span>
+            </label>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="jazz"
+              />
+              <span class="chip__text">Джаз</span>
+            </label>
+          </fieldset>
+          <div class="filters__field">
+            <label class="form__label" id="sort" for="sort-by"
+              >Сортувати за:</label
+            >
+            <select class="form__control" id="sort-by" name="sort-by">
+              <option value="">Без сортування</option>
+              <option value="title-asc">Назва (А-Я)</option>
+              <option value="title-desc">Назва (Я-А)</option>
+              <option value="year-asc">Рік (зростання)</option>
+              <option value="year-desc">Рік (спадання)</option>
+            </select>
+          </div>
           <button class="button button--primary" type="submit">Пошук</button>
         </form>
       </section>
@@ -289,29 +334,29 @@
         </ul>
       </section>
       <section class="site-footer__block" id="messenger">
-          <h3>Месенджери:</h3>
-          <ul>
-            <li>Telegram (@example123 або по номеру телефону)</li>
-            <li>WhatsApp (+380 123 456 789)</li>
-            <li>Viber (+380 123 456 789)</li>
-            <li>
-              Instagram (<a
-                href="https://www.instagram.com/example123inst"
-                target="_blank"
-                rel="noopener noreferrer"
-                >example123inst</a
-              >)
-            </li>
-            <li>
-              Facebook (<a
-                href="https://www.facebook.com/example123fsb"
-                target="_blank"
-                rel="noopener noreferrer"
-                >example123fsb</a
-              >)
-            </li>
-          </ul>
-        </section>
+        <h3>Месенджери:</h3>
+        <ul>
+          <li>Telegram (@example123 або по номеру телефону)</li>
+          <li>WhatsApp (+380 123 456 789)</li>
+          <li>Viber (+380 123 456 789)</li>
+          <li>
+            Instagram (<a
+              href="https://www.instagram.com/example123inst"
+              target="_blank"
+              rel="noopener noreferrer"
+              >example123inst</a
+            >)
+          </li>
+          <li>
+            Facebook (<a
+              href="https://www.facebook.com/example123fsb"
+              target="_blank"
+              rel="noopener noreferrer"
+              >example123fsb</a
+            >)
+          </li>
+        </ul>
+      </section>
       <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
         <ul class="site-nav__list">
           <li>
