@@ -13,12 +13,22 @@
 
 <body>
     <header class="site-header">
-    <nav class="site-nav" aria-label="Основна навігація">
+                <div class="site-header__bar">
+            <a class="site-header__logo" href="index.html">
+                <span class="site-header__logo-text">Музичні альбоми</span>
+            </a>
+            <nav class="site-nav" aria-label="Основна навігація">
         <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Каталог</a></li>
             <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
         </ul>
     </nav>
+    <form class="site-header__search" action="index.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Пошук по каталогу:</label>
+        <input class="site-header__input" type="search" id="site-search" name="query" placeholder="Альбом або виконавець">
+        <button class="button button--primary" type="submit">Знайти</button>
+    </form>
+        </div>
     </header>
     <main class="page">
         <h1>Адміністрування каталогу</h1>

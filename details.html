@@ -1,235 +1,436 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Музичний альбом. Детальна інформація про альбом The Dark Side of the Moon від Pink Floyd."
+    />
+    <title>The Dark Side of the Moon – Музичні альбоми</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Музичний альбом. Детальна інформація про альбом The Dark Side of the Moon від Pink Floyd.">
-  <title>The Dark Side of the Moon – Музичні альбоми</title>
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css">
-</head>
-
-<body>
+  <body>
     <header class="site-header">
-    <nav class="site-nav" aria-label="Основна навігація">
-        <ul class="site-nav__list">
+      <div class="site-header__bar">
+        <a class="site-header__logo" href="index.html">
+          <span class="site-header__logo-text">Музичні альбоми</span>
+        </a>
+        <nav class="site-nav" aria-label="Основна навігація">
+          <ul class="site-nav__list">
             <li><a class="site-nav__link" href="index.html">Каталог</a></li>
             <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
-        </ul>
-    </nav>
-    <nav class="site-breadcrumbs" aria-label="Хлібні крихти">
+          </ul>
+        </nav>
+        <form
+          class="site-header__search"
+          action="index.html"
+          method="get"
+          role="search"
+        >
+          <label class="visually-hidden" for="site-search"
+            >Пошук по каталогу:</label
+          >
+          <input
+            class="site-header__input"
+            type="search"
+            id="site-search"
+            name="query"
+            placeholder="Альбом або виконавець"
+          />
+          <button class="button button--primary" type="submit">Знайти</button>
+        </form>
+      </div>
+      <nav class="site-breadcrumbs" aria-label="Хлібні крихти">
         <ol class="site-breadcrumbs__list">
-            <li><a class="site-breadcrumbs__link" href="index.html">Каталог</a></li>
-            <li class="site-breadcrumbs__current" aria-current="page">The Dark Side of the Moon</li>
+          <li>
+            <a class="site-breadcrumbs__link" href="index.html">Каталог</a>
+          </li>
+          <li class="site-breadcrumbs__current" aria-current="page">
+            The Dark Side of the Moon
+          </li>
         </ol>
-    </nav>
-    <h1>The Dark Side of the Moon</h1>
+      </nav>
+      <h1>The Dark Side of the Moon</h1>
     </header>
     <main class="page page--narrow">
-            <figure class="cover">
-                <picture>
-                    <source type="image/avif" srcset="images/dark-side-of-the-moon.avif">
-                    <source type="image/webp" srcset="images/dark-side-of-the-moon.webp">
-                    <img src="images/dark-side-of-the-moon.jpg" alt="Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку." width="600" height="600" fetchpriority="high">
-                </picture>
-                <figcaption class="cover__caption">Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена у 1973 році</figcaption>
-            </figure>
-            <nav class="site-toc" aria-label="На цій сторінці">
-                <ul class="site-toc__list">
-                    <li><a class="site-toc__link" href="#description">Опис</a></li>
-                    <li><a class="site-toc__link" href="#characteristics">Характеристики</a></li>
-                    <li><a class="site-toc__link" href="#tracklist">Трекліст</a></li>
-                </ul>
-            </nav>
-            <section id="description">
-            <h2>Опис</h2>
-            <p><strong>The Dark Side of the Moon</strong> – восьмий студійний альбом британського рок-гурту Pink Floyd, випущений у 1973 році. Альбом відомий своїм концептуальним підходом, інноваційним використанням студійних технологій та глибокими текстами, що досліджують теми психічного здоров'я, часу та людського досвіду.</p>
-            <p><strong>Задум альбому:</strong> час, гроші, конфлікти й божевілля. Він звучить як одна суцільна композиція.</p>
-            <p><strong>Запис:</strong> студія <mark>Abbey Road</mark>, звукоінженер Алан Парсонс.</p>
-            <p><strong>Обкладинка з призмою:</strong> її створила дизайнерська група Hipgnosis.</p>
-            </section>
-            <section id="characteristics">
-            <h2>Характеристики</h2>
-            <dl class="specs">
-                <dt class="specs__term">Виконавець</dt>
-                <dd class="specs__value">Pink Floyd</dd>
-                <dt class="specs__term">Рік випуску</dt>
-                <dd class="specs__value"><time datetime="1973">1973</time></dd>
-                <dt class="specs__term">Жанр</dt>
-                <dd class="specs__value">Рок</dd>
-                <dt class="specs__term">Треків</dt>
-                <dd class="specs__value"><data value="10">10</data></dd>
-                <dt class="specs__term">Ключовий трек</dt>
-                <dd class="specs__value">Time</dd>
-                <dt class="specs__term">Видання</dt>
-                <dd class="specs__value">Оригінальне, 1973</dd>
-            </dl>
-            </section>
-            <section id="tracklist">
-                <h2>Трекліст</h2>
-                <table class="table">
-                    <caption>Список треків альбому</caption>
-                    <thead>
-                        <tr>
-                            <th class="table__head" scope="col">№</th>
-                            <th class="table__head" scope="col">Назва треку</th>
-                            <th class="table__head--duration" scope="col">Тривалість</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table__cell">1</td>
-                            <th class="table__head" scope="row">Speak to Me</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT1M5S">1:05</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">2</td>
-                            <th class="table__head" scope="row">Breathe (In the Air)</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT2M49S">2:49</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">3</td>
-                            <th class="table__head" scope="row">On the Run</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT3M45S">3:45</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">4</td>
-                            <th class="table__head" scope="row">Time</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT6M53S">6:53</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">5</td>
-                            <th class="table__head" scope="row">The Great Gig in the Sky</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT4M47S">4:47</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">6</td>
-                            <th class="table__head" scope="row">Money</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT6M22S">6:22</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">7</td>
-                            <th class="table__head" scope="row">Us and Them</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT7M49S">7:49</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">8</td>
-                            <th class="table__head" scope="row">Any Colour You Like</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT3M26S">3:26</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">9</td>
-                            <th class="table__head" scope="row">Brain Damage</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT3M46S">3:46</time></td>
-                        </tr>
-                        <tr>
-                            <td class="table__cell">10</td>
-                            <th class="table__head" scope="row">Eclipse</th>
-                            <td class="table__cell table__cell--duration"><time datetime="PT2M12S">2:12</time></td>
-                        </tr>
+      <figure class="cover">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="images/dark-side-of-the-moon.avif"
+          />
+          <source
+            type="image/webp"
+            srcset="images/dark-side-of-the-moon.webp"
+          />
+          <img
+            src="images/dark-side-of-the-moon.jpg"
+            alt="Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку."
+            width="600"
+            height="600"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="cover__caption">
+          Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена у
+          1973 році
+        </figcaption>
+      </figure>
+      <nav class="site-toc" aria-label="На цій сторінці">
+        <ul class="site-toc__list">
+          <li><a class="site-toc__link" href="#description">Опис</a></li>
+          <li>
+            <a class="site-toc__link" href="#characteristics">Характеристики</a>
+          </li>
+          <li><a class="site-toc__link" href="#tracklist">Трекліст</a></li>
+        </ul>
+      </nav>
+      <section id="description">
+        <h2>Опис</h2>
+        <p>
+          <strong>The Dark Side of the Moon</strong> – восьмий студійний альбом
+          британського рок-гурту Pink Floyd, випущений у 1973 році. Альбом
+          відомий своїм концептуальним підходом, інноваційним використанням
+          студійних технологій та глибокими текстами, що досліджують теми
+          психічного здоров'я, часу та людського досвіду.
+        </p>
+        <p>
+          <strong>Задум альбому:</strong> час, гроші, конфлікти й божевілля. Він
+          звучить як одна суцільна композиція.
+        </p>
+        <p>
+          <strong>Запис:</strong> студія <mark>Abbey Road</mark>, звукоінженер
+          Алан Парсонс.
+        </p>
+        <p>
+          <strong>Обкладинка з призмою:</strong> її створила дизайнерська група
+          Hipgnosis.
+        </p>
+      </section>
+      <section id="characteristics">
+        <h2>Характеристики</h2>
+        <dl class="specs">
+          <dt class="specs__term">Виконавець</dt>
+          <dd class="specs__value">Pink Floyd</dd>
+          <dt class="specs__term">Рік випуску</dt>
+          <dd class="specs__value"><time datetime="1973">1973</time></dd>
+          <dt class="specs__term">Жанр</dt>
+          <dd class="specs__value">Рок</dd>
+          <dt class="specs__term">Треків</dt>
+          <dd class="specs__value"><data value="10">10</data></dd>
+          <dt class="specs__term">Ключовий трек</dt>
+          <dd class="specs__value">Time</dd>
+          <dt class="specs__term">Видання</dt>
+          <dd class="specs__value">Оригінальне, 1973</dd>
+        </dl>
+      </section>
+      <section id="tracklist">
+        <h2>Трекліст</h2>
+        <table class="table">
+          <caption>
+            Список треків альбому
+          </caption>
+          <thead>
+            <tr>
+              <th class="table__head" scope="col">№</th>
+              <th class="table__head" scope="col">Назва треку</th>
+              <th class="table__head--duration" scope="col">Тривалість</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table__cell">1</td>
+              <th class="table__head" scope="row">Speak to Me</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT1M5S">1:05</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">2</td>
+              <th class="table__head" scope="row">Breathe (In the Air)</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT2M49S">2:49</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">3</td>
+              <th class="table__head" scope="row">On the Run</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT3M45S">3:45</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">4</td>
+              <th class="table__head" scope="row">Time</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT6M53S">6:53</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">5</td>
+              <th class="table__head" scope="row">The Great Gig in the Sky</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT4M47S">4:47</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">6</td>
+              <th class="table__head" scope="row">Money</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT6M22S">6:22</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">7</td>
+              <th class="table__head" scope="row">Us and Them</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT7M49S">7:49</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">8</td>
+              <th class="table__head" scope="row">Any Colour You Like</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT3M26S">3:26</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">9</td>
+              <th class="table__head" scope="row">Brain Damage</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT3M46S">3:46</time>
+              </td>
+            </tr>
+            <tr>
+              <td class="table__cell">10</td>
+              <th class="table__head" scope="row">Eclipse</th>
+              <td class="table__cell table__cell--duration">
+                <time datetime="PT2M12S">2:12</time>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">Відгук</h2>
+        <form class="form" id="review-form" method="get">
+          <label class="form__label" for="reviewerName">Ім'я:</label>
+          <input
+            class="form__control"
+            type="text"
+            id="reviewerName"
+            name="reviewerName"
+            autocomplete="name"
+          />
 
-                    </tbody>
-                </table>
-            </section>
-            <section aria-labelledby="review-title">
-                <h2 id="review-title">Відгук</h2>
-                <form class="form" id="review-form" method="get">
-                    <label class="form__label" for="reviewerName">Ім'я:</label>
-                    <input class="form__control" type="text" id="reviewerName" name="reviewerName" autocomplete="name">
+          <label class="form__label" for="email">Електронна пошта:</label>
+          <input
+            class="form__control"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          />
 
-                    <label class="form__label" for="email">Електронна пошта:</label>
-                    <input class="form__control" type="email" id="email" name="email" autocomplete="email" required>
+          <label class="form__label" for="phone">Телефон:</label>
+          <input
+            class="form__control"
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            aria-describedby="phone-help"
+          />
+          <div id="phone-help">
+            <small class="form__hint"
+              >Введіть номер телефону формату +380501112233
+              (необов'язкове)</small
+            >
+          </div>
 
-                    <label class="form__label" for="phone">Телефон:</label>
-                    <input class="form__control" type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-help">
-                    <div id="phone-help">
-                        <small class="form__hint">Введіть номер телефону формату +380501112233 (необов'язкове)</small>
-                    </div>
+          <label class="form__label" for="favoriteTrack">Улюблений трек:</label>
+          <select
+            class="form__control"
+            id="favoriteTrack"
+            name="favoriteTrack"
+            required
+          >
+            <option value="">Виберіть трек</option>
+            <option value="1">Speak to Me</option>
+            <option value="2">Breathe (In the Air)</option>
+            <option value="3">On the Run</option>
+            <option value="4">Time</option>
+            <option value="5">The Great Gig in the Sky</option>
+            <option value="6">Money</option>
+            <option value="7">Us and Them</option>
+            <option value="8">Any Colour You Like</option>
+            <option value="9">Brain Damage</option>
+            <option value="10">Eclipse</option>
+          </select>
 
-                    <label class="form__label" for="favoriteTrack">Улюблений трек:</label>
-                    <select class="form__control" id="favoriteTrack" name="favoriteTrack" required>
-                        <option value="">Виберіть трек</option>
-                        <option value="1">Speak to Me</option>
-                        <option value="2">Breathe (In the Air)</option>
-                        <option value="3">On the Run</option>
-                        <option value="4">Time</option>
-                        <option value="5">The Great Gig in the Sky</option>
-                        <option value="6">Money</option>
-                        <option value="7">Us and Them</option>
-                        <option value="8">Any Colour You Like</option>
-                        <option value="9">Brain Damage</option>
-                        <option value="10">Eclipse</option>
-                    </select>
+          <label class="form__label" for="listenedOn">Де слухали: </label>
+          <input
+            class="form__control"
+            type="text"
+            id="listenedOn"
+            name="listenedOn"
+            list="listenedOn-list"
+          />
+          <datalist id="listenedOn-list">
+            <option value="Spotify"></option>
+            <option value="Apple Music"></option>
+            <option value="YouTube"></option>
+            <option value="CD"></option>
+            <option value="Vinyl"></option>
+          </datalist>
 
-                    <label class="form__label" for="listenedOn">Де слухали: </label>
-                    <input class="form__control" type="text" id="listenedOn" name="listenedOn" list="listenedOn-list">
-                    <datalist id="listenedOn-list">
-                        <option value="Spotify">
-                        <option value="Apple Music">
-                        <option value="YouTube">
-                        <option value="CD">
-                        <option value="Vinyl">
-                    </datalist>
+          <label class="form__label" for="soundRating">Оцінка звучання:</label>
+          <input
+            class="form__control"
+            type="range"
+            id="soundRating"
+            name="soundRating"
+            min="0"
+            max="10"
+            step="1"
+            aria-describedby="soundRating-help"
+          />
+          <div id="soundRating-help">
+            <small class="form__hint"
+              >Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small
+            >
+          </div>
 
-                    <label class="form__label" for="soundRating">Оцінка звучання:</label>
-                    <input class="form__control" type="range" id="soundRating" name="soundRating" min="0" max="10" step="1" aria-describedby="soundRating-help">
-                    <div id="soundRating-help">
-                        <small class="form__hint">Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small>
-                    </div>
+          <fieldset class="form__group">
+            <legend class="form__legend">Оцінка альбому</legend>
+            <label class="form__label"
+              ><input
+                class="form__check"
+                type="radio"
+                name="rating"
+                value="1"
+                required
+              />
+              1</label
+            >
+            <label class="form__label"
+              ><input
+                class="form__check"
+                type="radio"
+                name="rating"
+                value="2"
+              />
+              2</label
+            >
+            <label class="form__label"
+              ><input
+                class="form__check"
+                type="radio"
+                name="rating"
+                value="3"
+              />
+              3</label
+            >
+            <label class="form__label"
+              ><input
+                class="form__check"
+                type="radio"
+                name="rating"
+                value="4"
+              />
+              4</label
+            >
+            <label class="form__label"
+              ><input
+                class="form__check"
+                type="radio"
+                name="rating"
+                value="5"
+              />
+              5</label
+            >
+          </fieldset>
 
-                    <fieldset class="form__group">
-                        <legend class="form__legend">Оцінка альбому</legend>
-                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="1" required> 1</label>
-                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="2"> 2</label>
-                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="3"> 3</label>
-                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="4"> 4</label>
-                        <label class="form__label"><input class="form__check" type="radio" name="rating" value="5"> 5</label>
-                    </fieldset>
+          <label class="form__label" for="comment">Коментар:</label>
+          <textarea
+            class="form__control"
+            id="comment"
+            name="comment"
+            maxlength="500"
+            minlength="10"
+            aria-describedby="comment-help"
+          ></textarea>
+          <div id="comment-help">
+            <small class="form__hint"
+              >Введіть ваш коментар (від 10 до 500 символів)
+              необов'язково</small
+            >
+          </div>
 
-                    <label class="form__label" for="comment">Коментар:</label>
-                    <textarea class="form__control" id="comment" name="comment" maxlength="500" minlength="10" aria-describedby="comment-help"></textarea>
-                    <div id="comment-help">
-                        <small class="form__hint">Введіть ваш коментар (від 10 до 500 символів) необов'язково</small>
-                    </div>
+          <label class="form__label" for="agreement">
+            <input
+              class="form__check"
+              type="checkbox"
+              id="agreement"
+              name="agreement"
+              required
+            />
+            Згода з правилами публікації
+          </label>
 
-                    <label class="form__label" for="agreement">
-                        <input class="form__check" type="checkbox" id="agreement" name="agreement" required>
-                        Згода з правилами публікації
-                    </label>
-
-                    <button type="submit" class="button button--primary">Надіслати відгук</button>
-                </form>
-            </section>
-            <p><a href="index.html">Повернутися до каталогу альбомів</a></p>
+          <button type="submit" class="button button--primary">
+            Надіслати відгук
+          </button>
+        </form>
+      </section>
+      <p><a href="index.html">Повернутися до каталогу альбомів</a></p>
     </main>
     <footer class="site-footer">
-        <section id="contact">
-            <h2>Контакти</h2>
-            <ul>
-            <li>Зв'яжіться з нами за адресою: example@email.com</li>
-            <li>Телефон: +380 123 456 789</li>
-            </ul>
-            <section id="messenger">
-            <h3>Месенджери:</h3>
-            <ul>
+      <section id="contact">
+        <h2>Контакти</h2>
+        <ul>
+          <li>Зв'яжіться з нами за адресою: example@email.com</li>
+          <li>Телефон: +380 123 456 789</li>
+        </ul>
+        <section id="messenger">
+          <h3>Месенджери:</h3>
+          <ul>
             <li>Telegram (@example123 або по номеру телефону)</li>
             <li>WhatsApp (+380 123 456 789)</li>
             <li>Viber (+380 123 456 789)</li>
-            <li>Instagram (<a href="https://www.instagram.com/example123inst" target="_blank" rel="noopener noreferrer">example123inst</a>)</li>
-            <li>Facebook (<a href="https://www.facebook.com/example123fsb" target="_blank" rel="noopener noreferrer">example123fsb</a>)</li>
-            </ul>
-            </section>
+            <li>
+              Instagram (<a
+                href="https://www.instagram.com/example123inst"
+                target="_blank"
+                rel="noopener noreferrer"
+                >example123inst</a
+              >)
+            </li>
+            <li>
+              Facebook (<a
+                href="https://www.facebook.com/example123fsb"
+                target="_blank"
+                rel="noopener noreferrer"
+                >example123fsb</a
+              >)
+            </li>
+          </ul>
         </section>
-        <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
-            <ul class="site-nav__list">
-                <li><a class="site-nav__link" href="admin.html">Адміністрування</a></li>
-            </ul>
-        </nav>
-        <p>
-            <small>© 2026 Музичні альбоми. Сторінка сайту-каталогу.</small>
-        </p>
+      </section>
+      <nav class="site-nav site-nav--footer" aria-label="Службова навігація">
+        <ul class="site-nav__list">
+          <li>
+            <a class="site-nav__link" href="admin.html">Адміністрування</a>
+          </li>
+        </ul>
+      </nav>
+      <p>
+        <small>© 2026 Музичні альбоми. Сторінка сайту-каталогу.</small>
+      </p>
     </footer>
-</body>
+  </body>
 </html>

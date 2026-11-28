@@ -157,6 +157,37 @@
     padding-block-end: var(--space-m);
     margin-block-end: var(--space-l);
   }
+
+  .site-header__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  .site-header__logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__search {
+    margin-inline-start: auto;
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  .site-header__input {
+    padding: var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
   .site-nav__list {
     list-style: none;
     padding: 0;
@@ -413,8 +444,6 @@
   .button {
     display: inline-block;
     padding: var(--space-s) var(--space-l);
-    margin-block-start: var(--space-m);
-    margin-inline-end: var(--space-s);
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-s);
     font-weight: 700;
@@ -448,4 +477,12 @@
 
 /* Utilities layer */
 @layer utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
