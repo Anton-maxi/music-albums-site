@@ -254,12 +254,14 @@
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
   }
   .catalog__item {
-    display: inline-block;
-    vertical-align: top;
-    inline-size: 22rem;
-    margin: 0 var(--space-m) var(--space-m) 0;
+    flex: 1 1 18rem;
+    display: flex;
+    max-inline-size: 24rem;
   }
 
   .card {
@@ -268,28 +270,67 @@
     border-radius: var(--radius-m);
     padding: var(--space-m);
     box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    flex: 1;
+    min-inline-size: 0;
   }
 
   .card__title {
-    margin-block-start: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
     font-size: 1.15rem;
   }
 
   .card__cover {
     display: block;
     border-radius: var(--radius-s);
-    margin-block-end: var(--space-s);
   }
 
   .card__meta,
   .card__genre,
   .card__tracks,
-  .card__text {
-    margin-block: 0 var(--space-xs);
+  .card__text,
+  .card__status,
+  .card__year {
+    margin: 0;
+  }
+
+  .card__status {
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .card__status[data-original="no"] {
+    font-style: italic;
+  }
+
+  .card__footer {
+    margin-block-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-m);
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .card__link {
+    margin-inline-start: auto;
+  }
+
+  .card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
   }
 
   .card__genre {
-    display: inline-block;
     padding: var(--space-xs) var(--space-s);
     border: 1px solid var(--color-accent);
     border-radius: var(--radius-l);
