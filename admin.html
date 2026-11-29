@@ -76,9 +76,18 @@
               </td>
               <td class="table__cell" data-original="yes">Так</td>
               <td class="table__cell">
-                <a href="admin-edit.html"
-                  >Редагувати The Dark Side of the Moon</a
-                >
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      The Dark Side of the Moon</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      The Dark Side of the Moon</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
             <tr>
@@ -90,7 +99,18 @@
               </td>
               <td class="table__cell" data-original="yes">Так</td>
               <td class="table__cell">
-                <a href="admin-edit.html">Редагувати OK Computer</a>
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      OK Computer</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      OK Computer</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
             <tr>
@@ -102,7 +122,18 @@
               </td>
               <td class="table__cell" data-original="yes">Так</td>
               <td class="table__cell">
-                <a href="admin-edit.html">Редагувати Random Access Memories</a>
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      Random Access Memories</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      Random Access Memories</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
             <tr>
@@ -114,7 +145,18 @@
               </td>
               <td class="table__cell" data-original="yes">Так</td>
               <td class="table__cell">
-                <a href="admin-edit.html">Редагувати Mezzanine</a>
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      Mezzanine</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      Mezzanine</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
             <tr>
@@ -126,7 +168,18 @@
               </td>
               <td class="table__cell" data-original="no">Ні</td>
               <td class="table__cell">
-                <a href="admin-edit.html">Редагувати To Pimp a Butterfly</a>
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      To Pimp a Butterfly</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      To Pimp a Butterfly</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
             <tr>
@@ -138,7 +191,18 @@
               </td>
               <td class="table__cell" data-original="no">Ні</td>
               <td class="table__cell">
-                <a href="admin-edit.html">Редагувати Kind of Blue</a>
+                <div class="table__actions">
+                  <a href="admin-edit.html"
+                    >Редагувати<span class="visually-hidden">
+                      Kind of Blue</span
+                    ></a
+                  >
+                  <a href="details.html"
+                    >Переглянути<span class="visually-hidden">
+                      Kind of Blue</span
+                    ></a
+                  >
+                </div>
               </td>
             </tr>
           </tbody>
@@ -291,21 +355,23 @@
               maxlength="500"
             ></textarea>
 
-            <label class="form__label" for="isOriginal"
-              >Оригінальне видання:</label
+            <label class="form__label" for="isOriginal">
+              <input
+                class="form__check"
+                type="checkbox"
+                id="isOriginal"
+                name="isOriginal"
+              />
+              Оригінальне видання</label
             >
-            <input
-              class="form__check"
-              type="checkbox"
-              id="isOriginal"
-              name="isOriginal"
-            />
           </fieldset>
 
-          <button class="button button--primary" type="submit">Додати</button>
-          <button class="button button--secondary" type="reset">
-            Очистити
-          </button>
+          <div class="form__actions">
+            <button class="button button--primary" type="submit">Додати</button>
+            <button class="button button--secondary" type="reset">
+              Очистити
+            </button>
+          </div>
         </form>
       </section>
     </main>

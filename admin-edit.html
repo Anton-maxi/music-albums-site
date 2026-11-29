@@ -206,27 +206,28 @@
 Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</textarea
           >
 
-          <label class="form__label" for="isOriginal"
-            >Оригінальне видання:</label
+          <label class="form__label" for="isOriginal">
+            <input
+              class="form__check"
+              type="checkbox"
+              id="isOriginal"
+              name="isOriginal"
+              checked
+            />
+            Оригінальне видання</label
           >
-          <input
-            class="form__check"
-            type="checkbox"
-            id="isOriginal"
-            name="isOriginal"
-            checked
-          />
         </fieldset>
-
-        <button class="button button--primary" type="submit">
-          Зберегти зміни
-        </button>
-        <button class="button button--secondary" type="reset">
-          Скасувати зміни
-        </button>
-        <a href="admin.html" class="button button--tertiary"
-          >Повернутися до адміністрування</a
-        >
+        <div class="form__actions">
+          <button class="button button--primary" type="submit">
+            Зберегти зміни
+          </button>
+          <button class="button button--secondary" type="reset">
+            Скасувати зміни
+          </button>
+          <a href="admin.html" class="button button--tertiary"
+            >Повернутися до адміністрування</a
+          >
+        </div>
       </form>
     </main>
     <footer class="site-footer">
