@@ -56,38 +56,69 @@
       <h1>The Dark Side of the Moon</h1>
     </header>
     <main class="page page--narrow">
-      <figure class="cover">
-        <picture>
-          <source
-            type="image/avif"
-            srcset="images/dark-side-of-the-moon.avif"
-          />
-          <source
-            type="image/webp"
-            srcset="images/dark-side-of-the-moon.webp"
-          />
-          <img
-            src="images/dark-side-of-the-moon.jpg"
-            alt="Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку."
-            width="600"
-            height="600"
-            fetchpriority="high"
-          />
-        </picture>
-        <figcaption class="cover__caption">
-          Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена у
-          1973 році
-        </figcaption>
-      </figure>
       <nav class="site-toc" aria-label="На цій сторінці">
         <ul class="site-toc__list">
-          <li><a class="site-toc__link" href="#description">Опис</a></li>
           <li>
             <a class="site-toc__link" href="#characteristics">Характеристики</a>
           </li>
+          <li><a class="site-toc__link" href="#description">Опис</a></li>
           <li><a class="site-toc__link" href="#tracklist">Трекліст</a></li>
         </ul>
       </nav>
+      <div class="overview">
+        <figure class="cover">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="images/dark-side-of-the-moon.avif"
+            />
+            <source
+              type="image/webp"
+              srcset="images/dark-side-of-the-moon.webp"
+            />
+            <img
+              src="images/dark-side-of-the-moon.jpg"
+              alt="Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку."
+              width="600"
+              height="600"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption class="cover__caption">
+            Обкладинка альбому &laquo;The Dark Side of the Moon&raquo; випущена
+            у 1973 році
+          </figcaption>
+        </figure>
+        <section class="overview__specs" id="characteristics">
+          <h2>Характеристики</h2>
+          <dl class="specs">
+            <div class="specs__row">
+              <dt class="specs__term">Виконавець</dt>
+              <dd class="specs__value">Pink Floyd</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Рік випуску</dt>
+              <dd class="specs__value"><time datetime="1973">1973</time></dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Жанр</dt>
+              <dd class="specs__value">Рок</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Треків</dt>
+              <dd class="specs__value"><data value="10">10</data></dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Ключовий трек</dt>
+              <dd class="specs__value">Time</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Видання</dt>
+              <dd class="specs__value">Оригінальне, 1973</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
       <section id="description">
         <h2>Опис</h2>
         <p>
@@ -109,23 +140,6 @@
           <strong>Обкладинка з призмою:</strong> її створила дизайнерська група
           Hipgnosis.
         </p>
-      </section>
-      <section id="characteristics">
-        <h2>Характеристики</h2>
-        <dl class="specs">
-          <dt class="specs__term">Виконавець</dt>
-          <dd class="specs__value">Pink Floyd</dd>
-          <dt class="specs__term">Рік випуску</dt>
-          <dd class="specs__value"><time datetime="1973">1973</time></dd>
-          <dt class="specs__term">Жанр</dt>
-          <dd class="specs__value">Рок</dd>
-          <dt class="specs__term">Треків</dt>
-          <dd class="specs__value"><data value="10">10</data></dd>
-          <dt class="specs__term">Ключовий трек</dt>
-          <dd class="specs__value">Time</dd>
-          <dt class="specs__term">Видання</dt>
-          <dd class="specs__value">Оригінальне, 1973</dd>
-        </dl>
       </section>
       <section id="tracklist">
         <h2>Трекліст</h2>
