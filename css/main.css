@@ -178,6 +178,7 @@
     margin-inline-start: auto;
     display: flex;
     gap: var(--space-s);
+    min-inline-size: 0;
   }
 
   .site-header__input {
@@ -186,6 +187,8 @@
     border-radius: var(--radius-s);
     background-color: var(--color-surface);
     color: var(--color-text);
+    flex: 1;
+    min-inline-size: 0;
   }
 
   .site-nav__list {
@@ -629,7 +632,10 @@
     gap: var(--space-xs) var(--space-m);
   }
 
-
+  .table-scroll {
+    overflow-x: auto;
+    position: relative;
+  }
 }
 /* Utilities layer */
 @layer utilities {

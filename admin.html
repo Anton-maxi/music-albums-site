@@ -52,161 +52,170 @@
       </p>
       <section>
         <h2>Альбоми каталогу</h2>
-        <table class="table">
-          <caption>
-            Таблиця альбомів
-          </caption>
-          <thead>
-            <tr>
-              <th class="table__head" scope="col">Назва</th>
-              <th class="table__head" scope="col">Жанр</th>
-              <th class="table__head" scope="col">Виконавець</th>
-              <th class="table__head" scope="col">Рік випуску</th>
-              <th class="table__head" scope="col">Оригінальне видання</th>
-              <th class="table__head" scope="col">Дії</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th class="table__head" scope="row">The Dark Side of the Moon</th>
-              <td class="table__cell">Рок</td>
-              <td class="table__cell">Pink Floyd</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="1973">1973</time>
-              </td>
-              <td class="table__cell" data-original="yes">Так</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      The Dark Side of the Moon</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      The Dark Side of the Moon</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="table__head" scope="row">OK Computer</th>
-              <td class="table__cell">Рок</td>
-              <td class="table__cell">Radiohead</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="1997">1997</time>
-              </td>
-              <td class="table__cell" data-original="yes">Так</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      OK Computer</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      OK Computer</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="table__head" scope="row">Random Access Memories</th>
-              <td class="table__cell">Електроніка</td>
-              <td class="table__cell">Daft Punk</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="2013">2013</time>
-              </td>
-              <td class="table__cell" data-original="yes">Так</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      Random Access Memories</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      Random Access Memories</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="table__head" scope="row">Mezzanine</th>
-              <td class="table__cell">Електроніка</td>
-              <td class="table__cell">Massive Attack</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="1998">1998</time>
-              </td>
-              <td class="table__cell" data-original="yes">Так</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      Mezzanine</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      Mezzanine</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="table__head" scope="row">To Pimp a Butterfly</th>
-              <td class="table__cell">Хіп-хоп</td>
-              <td class="table__cell">Kendrick Lamar</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="2015">2015</time>
-              </td>
-              <td class="table__cell" data-original="no">Ні</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      To Pimp a Butterfly</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      To Pimp a Butterfly</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <th class="table__head" scope="row">Kind of Blue</th>
-              <td class="table__cell">Джаз</td>
-              <td class="table__cell">Miles Davis</td>
-              <td class="table__cell table__cell--duration">
-                <time datetime="1959">1959</time>
-              </td>
-              <td class="table__cell" data-original="no">Ні</td>
-              <td class="table__cell">
-                <div class="table__actions">
-                  <a href="admin-edit.html"
-                    >Редагувати<span class="visually-hidden">
-                      Kind of Blue</span
-                    ></a
-                  >
-                  <a href="details.html"
-                    >Переглянути<span class="visually-hidden">
-                      Kind of Blue</span
-                    ></a
-                  >
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div
+          class="table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Таблиця альбомів"
+        >
+          <table class="table">
+            <caption>
+              Таблиця альбомів
+            </caption>
+            <thead>
+              <tr>
+                <th class="table__head" scope="col">Назва</th>
+                <th class="table__head" scope="col">Жанр</th>
+                <th class="table__head" scope="col">Виконавець</th>
+                <th class="table__head" scope="col">Рік випуску</th>
+                <th class="table__head" scope="col">Оригінальне видання</th>
+                <th class="table__head" scope="col">Дії</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="table__head" scope="row">
+                  The Dark Side of the Moon
+                </th>
+                <td class="table__cell">Рок</td>
+                <td class="table__cell">Pink Floyd</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="1973">1973</time>
+                </td>
+                <td class="table__cell" data-original="yes">Так</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        The Dark Side of the Moon</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        The Dark Side of the Moon</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="table__head" scope="row">OK Computer</th>
+                <td class="table__cell">Рок</td>
+                <td class="table__cell">Radiohead</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="1997">1997</time>
+                </td>
+                <td class="table__cell" data-original="yes">Так</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        OK Computer</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        OK Computer</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="table__head" scope="row">Random Access Memories</th>
+                <td class="table__cell">Електроніка</td>
+                <td class="table__cell">Daft Punk</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="2013">2013</time>
+                </td>
+                <td class="table__cell" data-original="yes">Так</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        Random Access Memories</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        Random Access Memories</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="table__head" scope="row">Mezzanine</th>
+                <td class="table__cell">Електроніка</td>
+                <td class="table__cell">Massive Attack</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="1998">1998</time>
+                </td>
+                <td class="table__cell" data-original="yes">Так</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        Mezzanine</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        Mezzanine</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="table__head" scope="row">To Pimp a Butterfly</th>
+                <td class="table__cell">Хіп-хоп</td>
+                <td class="table__cell">Kendrick Lamar</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="2015">2015</time>
+                </td>
+                <td class="table__cell" data-original="no">Ні</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        To Pimp a Butterfly</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        To Pimp a Butterfly</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th class="table__head" scope="row">Kind of Blue</th>
+                <td class="table__cell">Джаз</td>
+                <td class="table__cell">Miles Davis</td>
+                <td class="table__cell table__cell--duration">
+                  <time datetime="1959">1959</time>
+                </td>
+                <td class="table__cell" data-original="no">Ні</td>
+                <td class="table__cell">
+                  <div class="table__actions">
+                    <a href="admin-edit.html"
+                      >Редагувати<span class="visually-hidden">
+                        Kind of Blue</span
+                      ></a
+                    >
+                    <a href="details.html"
+                      >Переглянути<span class="visually-hidden">
+                        Kind of Blue</span
+                      ></a
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section>
