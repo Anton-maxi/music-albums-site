@@ -227,152 +227,174 @@
         <form class="form" id="album-form" method="get">
           <fieldset class="form__group">
             <legend class="form__legend">Основні дані</legend>
-            <label class="form__label" for="title">Назва альбому:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="title"
-              name="title"
-              required
-              minlength="1"
-              maxlength="100"
-            />
-
-            <label class="form__label" for="artist">Виконавець:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="artist"
-              name="artist"
-              required
-              maxlength="80"
-              list="artist-list"
-            />
-            <datalist id="artist-list">
-              <option value="Pink Floyd"></option>
-              <option value="Radiohead"></option>
-              <option value="Daft Punk"></option>
-              <option value="Massive Attack"></option>
-              <option value="Kendrick Lamar"></option>
-              <option value="Miles Davis"></option>
-            </datalist>
-
-            <label class="form__label" for="albumCode">Код альбому:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="albumCode"
-              name="albumCode"
-              required
-              pattern="[A-Z]{3}-[0-9]{3}"
-              aria-describedby="albumCode-help"
-            />
-            <div id="albumCode-help">
-              <small class="form__hint"
-                >Формат: ТРИ ВЕЛИКІ ЛАТИНСЬКІ ЛІТЕРИ-ТРИ ЦИФРИ (наприклад,
-                ABC-123)</small
-              >
+            <div class="form__field">
+              <label class="form__label" for="title">Назва альбому:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="title"
+                name="title"
+                required
+                minlength="1"
+                maxlength="100"
+              />
             </div>
 
-            <label class="form__label" for="genre">Жанр:</label>
-            <select class="form__control" required id="genre" name="genre">
-              <option value="">Виберіть жанр</option>
-              <option value="rock">Рок</option>
-              <option value="electronic">Електроніка</option>
-              <option value="hip-hop">Хіп-хоп</option>
-              <option value="jazz">Джаз</option>
-            </select>
-
-            <label class="form__label" for="releaseYear">Рік випуску:</label>
-            <input
-              class="form__control"
-              type="number"
-              id="releaseYear"
-              name="releaseYear"
-              min="1900"
-              max="2026"
-              step="1"
-              required
-              aria-describedby="releaseYear-help"
-            />
-            <div id="releaseYear-help">
-              <small class="form__hint">Введіть рік випуску (1900-2026)</small>
+            <div class="form__field">
+              <label class="form__label" for="artist">Виконавець:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="artist"
+                name="artist"
+                required
+                maxlength="80"
+                list="artist-list"
+              />
+              <datalist id="artist-list">
+                <option value="Pink Floyd"></option>
+                <option value="Radiohead"></option>
+                <option value="Daft Punk"></option>
+                <option value="Massive Attack"></option>
+                <option value="Kendrick Lamar"></option>
+                <option value="Miles Davis"></option>
+              </datalist>
             </div>
 
-            <label class="form__label" for="trackCount"
-              >Кількість треків:</label
-            >
-            <input
-              class="form__control"
-              type="number"
-              id="trackCount"
-              name="trackCount"
-              min="1"
-              max="100"
-              step="1"
-              required
-            />
+            <div class="form__field">
+              <label class="form__label" for="albumCode">Код альбому:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="albumCode"
+                name="albumCode"
+                required
+                pattern="[A-Z]{3}-[0-9]{3}"
+                aria-describedby="albumCode-help"
+              />
+              <div id="albumCode-help">
+                <small class="form__hint"
+                  >Формат: ТРИ ВЕЛИКІ ЛАТИНСЬКІ ЛІТЕРИ-ТРИ ЦИФРИ (наприклад,
+                  ABC-123)</small
+                >
+              </div>
+            </div>
 
-            <label class="form__label" for="keyTrack">Ключовий трек:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="keyTrack"
-              name="keyTrack"
-              maxlength="100"
-            />
+            <div class="form__field">
+              <label class="form__label" for="genre">Жанр:</label>
+              <select class="form__control" required id="genre" name="genre">
+                <option value="">Виберіть жанр</option>
+                <option value="rock">Рок</option>
+                <option value="electronic">Електроніка</option>
+                <option value="hip-hop">Хіп-хоп</option>
+                <option value="jazz">Джаз</option>
+              </select>
+            </div>
 
-            <label class="form__label" for="addedAt">Дата додавання:</label>
-            <input
-              class="form__control"
-              type="date"
-              id="addedAt"
-              name="addedAt"
-              min="2024-01-01"
-              max="2027-12-31"
-              aria-describedby="addedAt-help"
-            />
-            <div id="addedAt-help">
-              <small class="form__hint"
-                >Виберіть дату додавання (від 2024-01-01 до 2027-12-31)</small
+            <div class="form__field">
+              <label class="form__label" for="releaseYear">Рік випуску:</label>
+              <input
+                class="form__control"
+                type="number"
+                id="releaseYear"
+                name="releaseYear"
+                min="1900"
+                max="2026"
+                step="1"
+                required
+                aria-describedby="releaseYear-help"
+              />
+              <div id="releaseYear-help">
+                <small class="form__hint">Введіть рік випуску (1900-2026)</small>
+              </div>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="trackCount"
+                >Кількість треків:</label
               >
+              <input
+                class="form__control"
+                type="number"
+                id="trackCount"
+                name="trackCount"
+                min="1"
+                max="100"
+                step="1"
+                required
+              />
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="keyTrack">Ключовий трек:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="keyTrack"
+                name="keyTrack"
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="addedAt">Дата додавання:</label>
+              <input
+                class="form__control"
+                type="date"
+                id="addedAt"
+                name="addedAt"
+                min="2024-01-01"
+                max="2027-12-31"
+                aria-describedby="addedAt-help"
+              />
+              <div id="addedAt-help">
+                <small class="form__hint"
+                  >Виберіть дату додавання (від 2024-01-01 до 2027-12-31)</small
+                >
+              </div>
             </div>
           </fieldset>
 
           <fieldset class="form__group">
             <legend class="form__legend">Обкладинка, опис і стан</legend>
-            <label class="form__label" for="coverFile">Обкладинка:</label>
-            <input
-              class="form__control"
-              type="file"
-              id="coverFile"
-              name="coverFile"
-              accept=".jpg, .jpeg, .png, .webp, .avif"
-              aria-describedby="coverFile-help"
-            />
-            <div id="coverFile-help">
-              <small class="form__hint"
-                >Дозволені формати: .jpg, .jpeg, .png, .webp, .avif</small
-              >
+            <div class="form__field">
+              <label class="form__label" for="coverFile">Обкладинка:</label>
+              <input
+                class="form__control"
+                type="file"
+                id="coverFile"
+                name="coverFile"
+                accept=".jpg, .jpeg, .png, .webp, .avif"
+                aria-describedby="coverFile-help"
+              />
+              <div id="coverFile-help">
+                <small class="form__hint"
+                  >Дозволені формати: .jpg, .jpeg, .png, .webp, .avif</small
+                >
+              </div>
             </div>
 
-            <label class="form__label" for="description">Опис альбому:</label>
-            <textarea
-              class="form__control"
-              id="description"
-              name="description"
-              maxlength="500"
-            ></textarea>
+            <div class="form__field form__field--wide">
+              <label class="form__label" for="description">Опис альбому:</label>
+              <textarea
+                class="form__control"
+                id="description"
+                name="description"
+                maxlength="500"
+              ></textarea>
+            </div>
 
-            <label class="form__label" for="isOriginal">
-              <input
-                class="form__check"
-                type="checkbox"
-                id="isOriginal"
-                name="isOriginal"
-              />
-              Оригінальне видання</label
-            >
+            <div class="form__field form__field--wide">
+              <label class="form__label" for="isOriginal">
+                <input
+                  class="form__check"
+                  type="checkbox"
+                  id="isOriginal"
+                  name="isOriginal"
+                />
+                Оригінальне видання</label
+              >
+            </div>
           </fieldset>
 
           <div class="form__actions">

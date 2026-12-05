@@ -152,10 +152,29 @@
 
 /* Components layer */
 @layer components {
+  main {
+    grid-area: main;
+    inline-size: 100%;
+    max-inline-size: 80rem;
+    margin-inline: auto;
+  }
+
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
   .site-header {
     border-block-end: 1px solid var(--color-border);
     padding-block-end: var(--space-m);
     margin-block-end: var(--space-l);
+    grid-area: header;
   }
 
   .site-header__bar {
@@ -232,6 +251,7 @@
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-l) var(--space-xl);
+    grid-area: footer;
   }
 
   .site-breadcrumbs__list {
@@ -257,26 +277,26 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
   .catalog__item {
-    flex: 1 1 18rem;
-    display: flex;
-    max-inline-size: 24rem;
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
   }
 
   .card {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
     padding: var(--space-m);
     box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
     gap: var(--space-xs);
-    flex: 1;
     min-inline-size: 0;
   }
 
@@ -289,6 +309,32 @@
   .card__cover {
     display: block;
     border-radius: var(--radius-s);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    inline-size: 100%;
+  }
+
+  .catalog__empty {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--color-border);
+    text-align: center;
+    padding: var(--space-l);
+  }
+
+  .catalog__item:only-child .card {
+    border-color: var(--color-accent);
+  }
+
+  .catalog__list::before {
+    content: "";
+    grid-column: 1 / -1;
+    block-size: 4px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-s);
+  }
+
+  .specs__row:nth-child(even) {
+    background-color: var(--color-surface);
   }
 
   .card__meta,
@@ -313,7 +359,6 @@
   }
 
   .card__footer {
-    margin-block-start: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -351,26 +396,29 @@
   .page--narrow {
     max-inline-size: 70rem;
   }
-  
+
   .page--narrow p {
     max-inline-size: 65ch;
   }
 
+  .page--details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+
+  .page--details > * {
+    grid-column: 1 / -1;
+  }
+
   .overview {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-l);
+    display: contents;
   }
 
   .cover {
     margin: 0;
-    flex: 1 1 20rem;
     max-inline-size: 600px;
-  }
-
-  .overview__specs {
-    flex: 1 1 18rem;
   }
 
   .overview__specs > :first-child {
@@ -378,10 +426,10 @@
   }
 
   .specs__row {
-    display: flex;
-    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
     align-items: baseline;
-    gap: var(--space-xs) var(--space-m);
     padding-block: var(--space-xs);
     border-block-end: 1px solid var(--color-border);
   }
@@ -402,18 +450,19 @@
 
   .specs {
     margin: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-m);
   }
 
   .specs__term {
     font-family: var(--font-mono);
     font-size: 0.875rem;
     color: var(--color-text-muted);
-    flex: 0 0 9rem;
   }
 
   .specs__value {
     margin: 0;
-    flex: 1;
     font-weight: 700;
   }
 
@@ -490,6 +539,25 @@
     border-radius: var(--radius-m);
     padding: var(--space-s) var(--space-m) var(--space-m);
     margin: var(--space-l) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    column-gap: var(--space-l);
+  }
+
+  .form--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    column-gap: var(--space-l);
+  }
+
+  .form__field--wide,
+  .form__actions,
+  .form--grid > .form__group {
+    grid-column: 1 / -1;
+  }
+
+  .form__field--wide .form__control {
+    max-inline-size: none;
   }
 
   .form__legend {
