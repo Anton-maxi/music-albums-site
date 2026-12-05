@@ -152,10 +152,30 @@
 
 /* Components layer */
 @layer components {
+
+  main {
+    grid-area: main;
+    inline-size: 100%;
+    max-inline-size: 80rem;
+    margin-inline: auto;
+  }
+
+  body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  min-block-size: 100dvh;
+}
+
   .site-header {
     border-block-end: 1px solid var(--color-border);
     padding-block-end: var(--space-m);
     margin-block-end: var(--space-l);
+    grid-area: header;
   }
 
   .site-header__bar {
@@ -232,6 +252,7 @@
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-l) var(--space-xl);
+    grid-area: footer;
   }
 
   .site-breadcrumbs__list {
