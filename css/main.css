@@ -282,19 +282,21 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
   .catalog__item {
-    display: flex;
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
   }
 
   .card {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-m);
     padding: var(--space-m);
     box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
     gap: var(--space-xs);
-    flex: 1;
     min-inline-size: 0;
   }
 
@@ -341,7 +343,6 @@
   }
 
   .card__footer {
-    margin-block-start: auto;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
