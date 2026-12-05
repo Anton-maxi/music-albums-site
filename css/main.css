@@ -152,7 +152,6 @@
 
 /* Components layer */
 @layer components {
-
   main {
     grid-area: main;
     inline-size: 100%;
@@ -161,15 +160,15 @@
   }
 
   body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "header"
-    "main"
-    "footer";
-  min-block-size: 100dvh;
-}
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
 
   .site-header {
     border-block-end: 1px solid var(--color-border);
@@ -278,14 +277,12 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
   .catalog__item {
-    flex: 1 1 18rem;
     display: flex;
-    max-inline-size: 24rem;
   }
 
   .card {
@@ -310,6 +307,16 @@
   .card__cover {
     display: block;
     border-radius: var(--radius-s);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    inline-size: 100%;
+  }
+
+  .catalog__empty {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--color-border);
+    text-align: center;
+    padding: var(--space-l);
   }
 
   .card__meta,
@@ -372,7 +379,7 @@
   .page--narrow {
     max-inline-size: 70rem;
   }
-  
+
   .page--narrow p {
     max-inline-size: 65ch;
   }
