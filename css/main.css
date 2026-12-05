@@ -321,6 +321,22 @@
     padding: var(--space-l);
   }
 
+  .catalog__item:only-child .card {
+    border-color: var(--color-accent);
+  }
+
+  .catalog__list::before {
+    content: "";
+    grid-column: 1 / -1;
+    block-size: 4px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-s);
+  }
+
+  .specs__row:nth-child(even) {
+    background-color: var(--color-surface);
+  }
+
   .card__meta,
   .card__genre,
   .card__tracks,
