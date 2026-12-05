@@ -523,6 +523,25 @@
     border-radius: var(--radius-m);
     padding: var(--space-s) var(--space-m) var(--space-m);
     margin: var(--space-l) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    column-gap: var(--space-l);
+  }
+
+  .form--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    column-gap: var(--space-l);
+  }
+
+  .form__field--wide,
+  .form__actions,
+  .form--grid > .form__group {
+    grid-column: 1 / -1;
+  }
+
+  .form__field--wide .form__control {
+    max-inline-size: none;
   }
 
   .form__legend {

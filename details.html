@@ -230,93 +230,105 @@
       </section>
       <section aria-labelledby="review-title">
         <h2 id="review-title">Відгук</h2>
-        <form class="form" id="review-form" method="get">
-          <label class="form__label" for="reviewerName">Ім'я:</label>
-          <input
-            class="form__control"
-            type="text"
-            id="reviewerName"
-            name="reviewerName"
-            autocomplete="name"
-          />
-
-          <label class="form__label" for="email">Електронна пошта:</label>
-          <input
-            class="form__control"
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="email"
-            required
-          />
-
-          <label class="form__label" for="phone">Телефон:</label>
-          <input
-            class="form__control"
-            type="tel"
-            id="phone"
-            name="phone"
-            autocomplete="tel"
-            aria-describedby="phone-help"
-          />
-          <div id="phone-help">
-            <small class="form__hint"
-              >Введіть номер телефону формату +380501112233
-              (необов'язкове)</small
-            >
+        <form class="form form--grid" id="review-form" method="get">
+          <div class="form__field">
+            <label class="form__label" for="reviewerName">Ім'я:</label>
+            <input
+              class="form__control"
+              type="text"
+              id="reviewerName"
+              name="reviewerName"
+              autocomplete="name"
+            />
           </div>
 
-          <label class="form__label" for="favoriteTrack">Улюблений трек:</label>
-          <select
-            class="form__control"
-            id="favoriteTrack"
-            name="favoriteTrack"
-            required
-          >
-            <option value="">Виберіть трек</option>
-            <option value="1">Speak to Me</option>
-            <option value="2">Breathe (In the Air)</option>
-            <option value="3">On the Run</option>
-            <option value="4">Time</option>
-            <option value="5">The Great Gig in the Sky</option>
-            <option value="6">Money</option>
-            <option value="7">Us and Them</option>
-            <option value="8">Any Colour You Like</option>
-            <option value="9">Brain Damage</option>
-            <option value="10">Eclipse</option>
-          </select>
+          <div class="form__field">
+            <label class="form__label" for="email">Електронна пошта:</label>
+            <input
+              class="form__control"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+          </div>
 
-          <label class="form__label" for="listenedOn">Де слухали: </label>
-          <input
-            class="form__control"
-            type="text"
-            id="listenedOn"
-            name="listenedOn"
-            list="listenedOn-list"
-          />
-          <datalist id="listenedOn-list">
-            <option value="Spotify"></option>
-            <option value="Apple Music"></option>
-            <option value="YouTube"></option>
-            <option value="CD"></option>
-            <option value="Vinyl"></option>
-          </datalist>
+          <div class="form__field">
+            <label class="form__label" for="phone">Телефон:</label>
+            <input
+              class="form__control"
+              type="tel"
+              id="phone"
+              name="phone"
+              autocomplete="tel"
+              aria-describedby="phone-help"
+            />
+            <div id="phone-help">
+              <small class="form__hint"
+                >Введіть номер телефону формату +380501112233
+                (необов'язкове)</small
+              >
+            </div>
+          </div>
 
-          <label class="form__label" for="soundRating">Оцінка звучання:</label>
-          <input
-            class="form__control"
-            type="range"
-            id="soundRating"
-            name="soundRating"
-            min="0"
-            max="10"
-            step="1"
-            aria-describedby="soundRating-help"
-          />
-          <div id="soundRating-help">
-            <small class="form__hint"
-              >Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small
+          <div class="form__field">
+            <label class="form__label" for="favoriteTrack">Улюблений трек:</label>
+            <select
+              class="form__control"
+              id="favoriteTrack"
+              name="favoriteTrack"
+              required
             >
+              <option value="">Виберіть трек</option>
+              <option value="1">Speak to Me</option>
+              <option value="2">Breathe (In the Air)</option>
+              <option value="3">On the Run</option>
+              <option value="4">Time</option>
+              <option value="5">The Great Gig in the Sky</option>
+              <option value="6">Money</option>
+              <option value="7">Us and Them</option>
+              <option value="8">Any Colour You Like</option>
+              <option value="9">Brain Damage</option>
+              <option value="10">Eclipse</option>
+            </select>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="listenedOn">Де слухали: </label>
+            <input
+              class="form__control"
+              type="text"
+              id="listenedOn"
+              name="listenedOn"
+              list="listenedOn-list"
+            />
+            <datalist id="listenedOn-list">
+              <option value="Spotify"></option>
+              <option value="Apple Music"></option>
+              <option value="YouTube"></option>
+              <option value="CD"></option>
+              <option value="Vinyl"></option>
+            </datalist>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="soundRating">Оцінка звучання:</label>
+            <input
+              class="form__control"
+              type="range"
+              id="soundRating"
+              name="soundRating"
+              min="0"
+              max="10"
+              step="1"
+              aria-describedby="soundRating-help"
+            />
+            <div id="soundRating-help">
+              <small class="form__hint"
+                >Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small
+              >
+            </div>
           </div>
 
           <fieldset class="form__group form__group--row">
@@ -369,32 +381,36 @@
             >
           </fieldset>
 
-          <label class="form__label" for="comment">Коментар:</label>
-          <textarea
-            class="form__control"
-            id="comment"
-            name="comment"
-            maxlength="500"
-            minlength="10"
-            aria-describedby="comment-help"
-          ></textarea>
-          <div id="comment-help">
-            <small class="form__hint"
-              >Введіть ваш коментар (від 10 до 500 символів)
-              необов'язково</small
-            >
+          <div class="form__field form__field--wide">
+            <label class="form__label" for="comment">Коментар:</label>
+            <textarea
+              class="form__control"
+              id="comment"
+              name="comment"
+              maxlength="500"
+              minlength="10"
+              aria-describedby="comment-help"
+            ></textarea>
+            <div id="comment-help">
+              <small class="form__hint"
+                >Введіть ваш коментар (від 10 до 500 символів)
+                необов'язково</small
+              >
+            </div>
           </div>
 
-          <label class="form__label" for="agreement">
-            <input
-              class="form__check"
-              type="checkbox"
-              id="agreement"
-              name="agreement"
-              required
-            />
-            Згода з правилами публікації
-          </label>
+          <div class="form__field form__field--wide">
+            <label class="form__label" for="agreement">
+              <input
+                class="form__check"
+                type="checkbox"
+                id="agreement"
+                name="agreement"
+                required
+              />
+              Згода з правилами публікації
+            </label>
+          </div>
 
           <div class="form__actions">
             <button type="submit" class="button button--primary">
