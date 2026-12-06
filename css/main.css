@@ -283,13 +283,13 @@
   }
   .catalog__item {
     display: grid;
-    grid-row: span 7;
+    grid-row: span 8;
     grid-template-rows: subgrid;
   }
 
   .card {
     display: grid;
-    grid-row: span 7;
+    grid-row: span 8;
     grid-template-rows: subgrid;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -342,8 +342,39 @@
   .card__tracks,
   .card__text,
   .card__status,
+  .card__stock,
+  .card__price,
+  .card__added,
   .card__year {
     margin: 0;
+  }
+
+  .card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .card__button {
+    padding: var(--space-xs) var(--space-s);
+    font-size: 0.875rem;
+  }
+
+  .card__price {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .site-header__favorites {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .catalog__noscript {
+    border: 1px dashed var(--color-border);
+    padding: var(--space-l);
+    text-align: center;
   }
 
   .card__status {

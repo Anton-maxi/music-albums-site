@@ -10,6 +10,7 @@
     <title>Каталог – Музичні альбоми</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/main.js"></script>
   </head>
 
   <body>
@@ -28,6 +29,9 @@
             <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
           </ul>
         </nav>
+        <p class="site-header__favorites" aria-live="polite">
+          У вибраному 0 альбомів
+        </p>
         <form
           class="site-header__search"
           action="index.html"
@@ -141,248 +145,79 @@
       </section>
       <section class="catalog" id="list">
         <h2>Список альбомів</h2>
-        <ul class="catalog__list">
+        <noscript>
+          <p class="catalog__noscript">
+            Каталог формується засобами JavaScript. Увімкніть JavaScript у
+            браузері, щоб побачити альбоми.
+          </p>
+        </noscript>
+        <ul class="catalog__list"></ul>
+        <template id="card-template">
           <li class="catalog__item">
             <article class="card">
               <h3 class="card__title">
-                <a href="details.html">The Dark Side of the Moon</a>
+                <a class="card__title-link" href="details.html"></a>
               </h3>
               <img
                 class="card__cover"
-                srcset="
-                  images/dark-side-of-the-moon.jpg     1500w,
-                  images/dark-side-of-the-moon-300.jpg  300w
-                "
-                sizes="(max-width: 600px) 100vw, 300px"
-                fetchpriority="high"
-                src="images/dark-side-of-the-moon.jpg"
-                alt="The Dark Side of the Moon: Скляна призма на чорному тлі розкладає тонкий білий промінь світла на веселку."
-              />
-              <p class="card__meta">Виконавець: Pink Floyd</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="rock">Жанр: Рок</p>
-                <p class="card__status" data-original="yes">Оригінал</p>
-              </div>
-              <p class="card__meta">Ключовий трек: Time</p>
-              <p class="card__text">
-                Опис: Концептуальний альбом про тиск, час, гроші та божевілля.
-                Треки перетікають один в одного без пауз, тому слухати його
-                краще цілком.
-              </p>
-              <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="10">10</data></p>
-                <p class="card__year">
-                  Рік випуску: <time datetime="1973">1973</time>
-                </p>
-                <a class="card__link" href="details.html"
-                  >Детальніше<span class="visually-hidden">
-                    про The Dark Side of the Moon</span
-                  ></a
-                >
-              </div>
-            </article>
-          </li>
-          <li class="catalog__item">
-            <article class="card">
-              <h3 class="card__title">
-                <a href="details.html">OK Computer</a>
-              </h3>
-              <img
-                class="card__cover"
-                srcset="
-                  images/ok-computer-300.jpg 300w,
-                  images/ok-computer.jpg     730w
-                "
+                src="images/favicon.svg"
+                alt=""
                 sizes="(max-width: 600px) 100vw, 300px"
                 loading="lazy"
-                src="images/ok-computer.jpg"
-                alt="OK Computer: Абстрактний колаж у холодних світло-блакитних і білих тонах: схематичні фігурки, дороги й вигадливі символи, у верхньому лівому куті напис «OK Computer»."
               />
-              <p class="card__meta">Виконавець: Radiohead</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="rock">Жанр: Рок</p>
-                <p class="card__status" data-original="yes">Оригінал</p>
-              </div>
-              <p class="card__meta">Ключовий трек: Paranoid Android</p>
-              <p class="card__text">
-                Опис: Гітарний рок, який дивиться на техніку з тривогою. Тут вже
-                немає простих куплетів: пісні розвалюються й збираються заново
-                прямо посеред треку.
+              <p class="card__meta">
+                Виконавець: <span class="card__artist"></span>
               </p>
+              <div class="card__badges">
+                <p class="card__genre"></p>
+                <p class="card__status"></p>
+                <p class="card__stock"></p>
+              </div>
+              <p class="card__meta">
+                Ключовий трек: <span class="card__key-track"></span>
+              </p>
+              <div class="card__more">
+                <p class="card__text" hidden></p>
+              </div>
+              <div class="card__actions">
+                <button
+                  class="button button--secondary card__button"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
+                <button
+                  class="button button--tertiary card__button"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                >
+                  Показати опис
+                </button>
+              </div>
               <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="12">12</data></p>
+                <p class="card__price">
+                  Ціна: <data class="card__price-value" value="0"></data>
+                </p>
+                <p class="card__tracks">
+                  Треків: <data class="card__track-count" value="0"></data>
+                </p>
                 <p class="card__year">
-                  Рік випуску: <time datetime="1997">1997</time>
+                  Рік випуску: <time class="card__year-value" datetime="2026"></time>
+                </p>
+                <p class="card__added">
+                  Додано: <time class="card__added-value" datetime="2026-01-01"></time>
                 </p>
                 <a class="card__link" href="details.html"
                   >Детальніше<span class="visually-hidden">
-                    про OK Computer</span
-                  ></a
-                >
+                    про <span class="card__link-title"></span></span
+                ></a>
               </div>
             </article>
           </li>
-          <li class="catalog__item">
-            <article class="card">
-              <h3 class="card__title">
-                <a href="details.html">Random Access Memories</a>
-              </h3>
-              <img
-                class="card__cover"
-                srcset="
-                  images/random-access-memories-300.jpg  300w,
-                  images/random-access-memories.jpg     1000w
-                "
-                sizes="(max-width: 600px) 100vw, 300px"
-                loading="lazy"
-                src="images/random-access-memories.jpg"
-                alt="Random Access Memories: На чорному тлі шолом робота, ліва половина срібна, права золота, зверху рукописний напис з назвою альбому."
-              />
-              <p class="card__meta">Виконавець: Daft Punk</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="electronic">
-                  Жанр: Електроніка
-                </p>
-                <p class="card__status" data-original="yes">Оригінал</p>
-              </div>
-              <p class="card__meta">Ключовий трек: Get Lucky</p>
-              <p class="card__text">
-                Опис: Останній альбом дуету. Замість семплів і комп'ютерів вони
-                запросили живих музикантів і записали диско та фанк майже
-                по-старому.
-              </p>
-              <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="13">13</data></p>
-                <p class="card__year">
-                  Рік випуску: <time datetime="2013">2013</time>
-                </p>
-                <a class="card__link" href="details.html"
-                  >Детальніше<span class="visually-hidden">
-                    про Random Access Memories</span
-                  ></a
-                >
-              </div>
-            </article>
-          </li>
-          <li class="catalog__item">
-            <article class="card">
-              <h3 class="card__title"><a href="details.html">Mezzanine</a></h3>
-              <img
-                class="card__cover"
-                srcset="
-                  images/mezzanine-300.jpg 300w,
-                  images/mezzanine.jpg     640w
-                "
-                sizes="(max-width: 600px) 100vw, 300px"
-                loading="lazy"
-                src="images/mezzanine.jpg"
-                alt="Mezzanine: Чорний силует великої комахи на білому тлі, зліва напис «Massive Attack Mezzanine»."
-              />
-              <p class="card__meta">Виконавець: Massive Attack</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="electronic">
-                  Жанр: Електроніка
-                </p>
-                <p class="card__status" data-original="yes">Оригінал</p>
-              </div>
-              <p class="card__meta">Ключовий трек: Teardrop</p>
-              <p class="card__text">
-                Опис: Темний і повільний альбом з Брістоля, де бас і ритм-машина
-                задають настрій, а вокал ніби долинає з сусідньої кімнати.
-              </p>
-              <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="11">11</data></p>
-                <p class="card__year">
-                  Рік випуску: <time datetime="1998">1998</time>
-                </p>
-                <a class="card__link" href="details.html"
-                  >Детальніше<span class="visually-hidden">
-                    про Mezzanine</span
-                  ></a
-                >
-              </div>
-            </article>
-          </li>
-          <li class="catalog__item">
-            <article class="card">
-              <h3 class="card__title">
-                <a href="details.html">To Pimp a Butterfly</a>
-              </h3>
-              <img
-                class="card__cover"
-                srcset="
-                  images/to-pimp-a-butterfly-300.jpg 300w,
-                  images/to-pimp-a-butterfly.jpg     874w
-                "
-                sizes="(max-width: 600px) 100vw, 300px"
-                loading="lazy"
-                src="images/to-pimp-a-butterfly.jpg"
-                alt="To Pimp a Butterfly: Група чоловіків на галявині перед Білим домом, у руках у них гроші, угорі рожевий напис з назвою альбому."
-              />
-              <p class="card__meta">Виконавець: Kendrick Lamar</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="hip-hop">Жанр: Хіп-хоп</p>
-                <p class="card__status" data-original="no">Перевидання</p>
-              </div>
-              <p class="card__meta">Ключовий трек: Alright</p>
-              <p class="card__text">
-                Опис: Хіп-хоп, у якому звучать джаз, фанк і поезія. Альбом про
-                расу, славу і провину, зібраний як одна довга історія.
-              </p>
-              <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="16">16</data></p>
-                <p class="card__year">
-                  Рік випуску: <time datetime="2015">2015</time>
-                </p>
-                <a class="card__link" href="details.html"
-                  >Детальніше<span class="visually-hidden">
-                    про To Pimp a Butterfly</span
-                  ></a
-                >
-              </div>
-            </article>
-          </li>
-          <li class="catalog__item">
-            <article class="card">
-              <h3 class="card__title">
-                <a href="details.html">Kind of Blue</a>
-              </h3>
-              <img
-                class="card__cover"
-                srcset="
-                  images/kind-of-blue-300.jpg 300w,
-                  images/kind-of-blue.jpg     474w
-                "
-                sizes="(max-width: 600px) 100vw, 300px"
-                loading="lazy"
-                src="images/kind-of-blue.jpg"
-                alt="Kind of Blue: Чоловік у темному костюмі грає на трубі, угорі напис «Miles Davis Kind of Blue» і список музикантів."
-              />
-              <p class="card__meta">Виконавець: Miles Davis</p>
-              <div class="card__badges">
-                <p class="card__genre" data-genre="jazz">Жанр: Джаз</p>
-                <p class="card__status" data-original="no">Перевидання</p>
-              </div>
-              <p class="card__meta">Ключовий трек: So What</p>
-              <p class="card__text">
-                Опис: П'ять треків, записаних майже без репетицій і дублів.
-                Найпродаваніша джазова платівка, яка досі лишається точкою входу
-                в жанр.
-              </p>
-              <div class="card__footer">
-                <p class="card__tracks">Треків: <data value="5">5</data></p>
-                <p class="card__year">
-                  Рік випуску: <time datetime="1959">1959</time>
-                </p>
-                <a class="card__link" href="details.html"
-                  >Детальніше<span class="visually-hidden">
-                    про Kind of Blue</span
-                  ></a
-                >
-              </div>
-            </article>
-          </li>
-        </ul>
+        </template>
       </section>
     </main>
     <footer class="site-footer">
