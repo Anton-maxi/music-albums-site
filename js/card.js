@@ -1,3 +1,7 @@
+import {formatPrice} from './format.js';
+import {formatDate} from './format.js';
+import {buildDetailsUrl} from './format.js';
+
 const GENRE_LABELS = {
   'rock': 'Рок',
   'electronic': 'Електроніка',
@@ -8,16 +12,20 @@ const GENRE_LABELS = {
 export function createCard(item, template) {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.card');
+  const detailsUrl = buildDetailsUrl(item.id);
+
 
   card.dataset.id = item.id;
   card.dataset.inStock = String(item.inStock);
   card.querySelector('.card__title-link').textContent = item.title;
+  card.querySelector('.card__title-link').href = detailsUrl;
   card.querySelector('.card__artist').textContent = item.artist;
   card.querySelector('.card__cover').src = item.coverFile;
   card.querySelector('.card__cover').srcset = `${item.coverSmall} 300w, ${item.coverFile} ${item.coverWidth}w`;
   card.querySelector('.card__cover').alt = item.imageAlt;
   card.querySelector('.card__key-track').textContent = item.keyTrack;
   card.querySelector('.card__link-title').textContent = item.title;
+  card.querySelector('.card__link').href = detailsUrl;
   card.querySelector('.card__text').textContent = item.description;
   const genre = card.querySelector('.card__genre');
   genre.textContent = `Жанр: ${GENRE_LABELS[item.genre] || item.genre}`;
@@ -28,7 +36,7 @@ export function createCard(item, template) {
   status.dataset.original = item.isOriginal ? 'yes' : 'no';
   card.querySelector('.card__stock').textContent = item.inStock ? 'В наявності' : 'Немає в наявності';
   const price = card.querySelector('.card__price-value');
-  price.textContent = item.price;
+  price.textContent = formatPrice(item.price);
   price.value = item.price;
 
   const trackCount = card.querySelector('.card__track-count');
@@ -38,12 +46,11 @@ export function createCard(item, template) {
   year.textContent = item.releaseYear;
   year.dateTime = item.releaseYear;
   const addedAt = card.querySelector('.card__added-value');
-  addedAt.textContent = item.addedAt;
+  addedAt.textContent = formatDate(item.addedAt);
   addedAt.dateTime = item.addedAt;
 
   const description = card.querySelector('.card__text');
   description.id=`description-${item.id}`;
   card.querySelector('[data-action="toggle-description"]').setAttribute('aria-controls', description.id);
-  
   return fragment.firstElementChild;
 }
