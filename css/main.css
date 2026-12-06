@@ -377,6 +377,28 @@
     text-align: center;
   }
 
+  .card__stock {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .card[data-in-stock="false"] {
+    border-style: dashed;
+  }
+
+  .card[data-in-stock="false"] .card__stock {
+    color: var(--color-error);
+  }
+
+  .card__button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .card__button[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+
   .card__status {
     padding: var(--space-xs) var(--space-s);
     border: 1px solid var(--color-border);
@@ -738,6 +760,10 @@
 }
 /* Utilities layer */
 @layer utilities {
+  [hidden] {
+    display: none;
+  }
+
   .visually-hidden {
     position: absolute;
     inline-size: 1px;
