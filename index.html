@@ -178,18 +178,8 @@
               </p>
               <div class="card__more">
                 <p class="card__text" hidden></p>
-              </div>
-              <div class="card__actions">
                 <button
-                  class="button button--secondary card__button"
-                  type="button"
-                  data-action="favorite"
-                  aria-pressed="false"
-                >
-                  У вибране
-                </button>
-                <button
-                  class="button button--tertiary card__button"
+                  class="button button--tertiary card__button card__toggle"
                   type="button"
                   data-action="toggle-description"
                   aria-expanded="false"
@@ -210,6 +200,14 @@
                 <p class="card__added">
                   Додано: <time class="card__added-value" datetime="2026-01-01"></time>
                 </p>
+                <button
+                  class="button button--secondary card__button"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
                 <a class="card__link" href="details.html"
                   >Детальніше<span class="visually-hidden">
                     про <span class="card__link-title"></span></span

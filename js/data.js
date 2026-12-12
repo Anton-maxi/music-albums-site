@@ -248,7 +248,7 @@ export const albums = [
     genre: "jazz",
     releaseYear: 1965,
     trackCount: 4,
-    keyTrack: "Part I: Acknowledgement",
+    keyTrack: "Acknowledgement",
     addedAt: "2026-02-01",
     price: 1150,
     inStock: true,

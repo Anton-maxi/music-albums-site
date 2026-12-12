@@ -283,13 +283,13 @@
   }
   .catalog__item {
     display: grid;
-    grid-row: span 8;
+    grid-row: span 7;
     grid-template-rows: subgrid;
   }
 
   .card {
     display: grid;
-    grid-row: span 8;
+    grid-row: span 7;
     grid-template-rows: subgrid;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -349,9 +349,11 @@
     margin: 0;
   }
 
-  .card__actions {
+  /* ЛР8: опис, кнопки та стани картки */
+  .card__more {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-s);
   }
 
@@ -360,24 +362,32 @@
     font-size: 0.875rem;
   }
 
+  .card__more .card__toggle {
+    border-color: var(--color-border);
+  }
+
+  .card__more .card__toggle[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+
+  .card__button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .card__button[aria-pressed="true"]:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
   .card__price {
     font-family: var(--font-mono);
     font-weight: 700;
     color: var(--color-accent);
   }
 
-  .site-header__favorites {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-
-  .catalog__noscript {
-    border: 1px dashed var(--color-border);
-    padding: var(--space-l);
-    text-align: center;
-  }
-
   .card__stock {
+    flex-basis: 100%;
     font-size: 0.875rem;
     color: var(--color-text-muted);
   }
@@ -390,13 +400,19 @@
     color: var(--color-error);
   }
 
-  .card__button[aria-pressed="true"] {
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+  .card__added {
+    flex-basis: 100%;
   }
 
-  .card__button[aria-expanded="true"] {
-    border-color: var(--color-accent);
+  .site-header__favorites {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .catalog__noscript {
+    padding: var(--space-l);
+    border: 1px dashed var(--color-border);
+    text-align: center;
   }
 
   .card__status {
@@ -653,9 +669,9 @@
     color: var(--color-on-accent);
   }
   .button--primary:hover {
-    background-color: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-bg);
+    background-color: transparent;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
   .button--secondary {
     background-color: transparent;
