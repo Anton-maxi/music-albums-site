@@ -342,8 +342,77 @@
   .card__tracks,
   .card__text,
   .card__status,
+  .card__stock,
+  .card__price,
+  .card__added,
   .card__year {
     margin: 0;
+  }
+
+  /* ЛР8: опис, кнопки та стани картки */
+  .card__more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+  }
+
+  .card__button {
+    padding: var(--space-xs) var(--space-s);
+    font-size: 0.875rem;
+  }
+
+  .card__more .card__toggle {
+    border-color: var(--color-border);
+  }
+
+  .card__more .card__toggle[aria-expanded="true"] {
+    border-color: var(--color-accent);
+  }
+
+  .card__button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .card__button[aria-pressed="true"]:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .card__price {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .card__stock {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .card[data-in-stock="false"] {
+    border-style: dashed;
+  }
+
+  .card[data-in-stock="false"] .card__stock {
+    color: var(--color-error);
+  }
+
+  .card__added {
+    flex-basis: 100%;
+  }
+
+  .site-header__favorites {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .catalog__noscript {
+    padding: var(--space-l);
+    border: 1px dashed var(--color-border);
+    text-align: center;
   }
 
   .card__status {
@@ -414,6 +483,25 @@
 
   .overview {
     display: contents;
+  }
+
+  /* ЛР8: контейнер сторінки деталей, який наповнює JS */
+  .details {
+    display: contents;
+  }
+
+  .details > * {
+    grid-column: 1 / -1;
+  }
+
+  .details__not-found {
+    padding: var(--space-l);
+    border: 1px dashed var(--color-border);
+    text-align: center;
+  }
+
+  .details__not-found p {
+    margin-inline: auto;
   }
 
   .cover {
@@ -600,9 +688,9 @@
     color: var(--color-on-accent);
   }
   .button--primary:hover {
-    background-color: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-bg);
+    background-color: transparent;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
   .button--secondary {
     background-color: transparent;
@@ -707,6 +795,10 @@
 }
 /* Utilities layer */
 @layer utilities {
+  [hidden] {
+    display: none;
+  }
+
   .visually-hidden {
     position: absolute;
     inline-size: 1px;
