@@ -485,6 +485,25 @@
     display: contents;
   }
 
+  /* ЛР8: контейнер сторінки деталей, який наповнює JS */
+  .details {
+    display: contents;
+  }
+
+  .details > * {
+    grid-column: 1 / -1;
+  }
+
+  .details__not-found {
+    padding: var(--space-l);
+    border: 1px dashed var(--color-border);
+    text-align: center;
+  }
+
+  .details__not-found p {
+    margin-inline: auto;
+  }
+
   .cover {
     margin: 0;
     max-inline-size: 600px;

@@ -26,3 +26,15 @@ export function buildDetailsUrl(id) {
   url.searchParams.set("id", id);
   return url.href;
 }
+
+export function formatDuration(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `${minutes}:${rest.toString().padStart(2, '0')}`;
+}
+
+export function formatDurationIso(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return `PT${minutes}M${rest}S`;
+}

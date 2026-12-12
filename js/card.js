@@ -2,7 +2,7 @@ import {formatPrice} from './format.js';
 import {formatDate} from './format.js';
 import {buildDetailsUrl} from './format.js';
 
-const GENRE_LABELS = {
+export const GENRE_LABELS = {
   'rock': 'Рок',
   'electronic': 'Електроніка',
   'hip-hop': 'Хіп-хоп',
