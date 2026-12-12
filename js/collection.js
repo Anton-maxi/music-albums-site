@@ -57,6 +57,43 @@ export function getComparator(sortKey) {
 }
 
 export function applyFilters(items, state) {
-  return filterByCategory(filterByQuery(items, state.query), state.genre)
-    .toSorted(getComparator(state.sort));
+  return filterByCategory(
+    filterByQuery(items, state.query),
+    state.genre,
+  ).toSorted(getComparator(state.sort));
+}
+
+export function calculateStats(items) {
+  const initial = {
+    count: 0,
+    total: 0,
+    min: Infinity,
+    max: -Infinity,
+    inStock: 0,
+  };
+  const acc = items.reduce(
+    (result, item) => ({
+      count: result.count + 1,
+      total: result.total + item.trackCount,
+      min: Math.min(result.min, item.releaseYear),
+      max: Math.max(result.max, item.releaseYear),
+      inStock: result.inStock + (item.inStock ? 1 : 0),
+    }),
+    initial,
+  );
+
+  return {
+    count: acc.count,
+    average: acc.count === 0 ? null : acc.total / acc.count,
+    min: acc.count === 0 ? null : acc.min,
+    max: acc.count === 0 ? null : acc.max,
+    inStock: acc.inStock,
+  };
+}
+
+export function countByCategory(items) {
+  return items.reduce((result, item) => {
+    result[item.genre] = (result[item.genre] ?? 0) + 1;
+    return result;
+  }, {});
 }

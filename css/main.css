@@ -792,6 +792,43 @@
     overflow-x: auto;
     position: relative;
   }
+
+  /* ЛР9: панель статистики */
+  .stats {
+    margin-block: var(--space-l);
+  }
+
+  .stats__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin: 0;
+  }
+
+  .stats__item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--color-surface);
+  }
+
+  .stats__item dt {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .stats__value {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-accent);
+  }
+
+  .stats__subtitle {
+    font-size: 1rem;
+    margin-block: var(--space-m) var(--space-s);
+  }
 }
 /* Utilities layer */
 @layer utilities {
