@@ -4,9 +4,10 @@ import { renderCatalog } from "./catalog.js";
 import { handleCatalogClick, toggleFavorite } from "./actions.js";
 import { applyFilters, calculateStats, countByCategory } from "./collection.js";
 import { renderStats } from "./stats.js";
-import { readFilterState, DEFAULT_STATE } from "./filters.js";
+import { readFilterState, DEFAULT_STATE, applyStateToForm } from "./filters.js";
 import { debounce } from "./debounce.js";
 import { pluralize } from "./format.js";
+import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 
 const catalogList = requireElement(".catalog__list");
 const cardTemplate = requireElement("#card-template");
@@ -42,9 +43,13 @@ function update(nextState) {
     statsPanel,
   );
   statusMessage.textContent = `Знайдено ${visibleAlbums.length} ${pluralize(visibleAlbums.length, ALBUM_FORMS)}`;
+  writeStateToUrl(state);
 }
 
-update(DEFAULT_STATE);
+const initialState = readStateFromUrl();
+applyStateToForm(filterForm, initialState);
+update(initialState);
+
 catalogList.addEventListener("click", (event) => {
   handleCatalogClick(event);
   const favoriteButton = event.target.closest('[data-action="favorite"]');
