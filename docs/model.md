@@ -10,7 +10,7 @@
 | title | рядок | input text | required, minlength 1, maxlength 100 | назва картки, `<h1>`, `document.title` |
 | artist | рядок | input text + datalist | required, maxlength 80 | картка, характеристики |
 | albumCode | рядок | input text | required, pattern [A-Z]{3}-[0-9]{3} | характеристики |
-| genre | рядок (перелік) | select | required; rock, electronic, hip-hop, jazz | бейдж жанру (`data-genre`) |
+| genre | рядок (перелік) | select | required; rock, electronic, hip-hop, jazz, folk (з ЛР9; поки без альбомів) | бейдж жанру (`data-genre`) |
 | releaseYear | ціле число | input number | required, min 1900, max 2026, step 1 | `<time datetime="РРРР">` |
 | trackCount | ціле число | input number | required, min 1, max 100, step 1 | кількість треків |
 | keyTrack | рядок | input text | maxlength 100 | картка, характеристики |
