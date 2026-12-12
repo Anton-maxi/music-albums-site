@@ -1,15 +1,17 @@
 import {formatPrice} from './format.js';
 import {formatDate} from './format.js';
 import {buildDetailsUrl} from './format.js';
+import {createHighlightedText} from './highlight.js';
 
 export const GENRE_LABELS = {
   'rock': 'Рок',
   'electronic': 'Електроніка',
   'hip-hop': 'Хіп-хоп',
-  'jazz': 'Джаз'
+  'jazz': 'Джаз',
+  'folk': 'Фолк'
 };
 
-export function createCard(item, template) {
+export function createCard(item, template, query) {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.card');
   const detailsUrl = buildDetailsUrl(item.id);
@@ -17,8 +19,9 @@ export function createCard(item, template) {
 
   card.dataset.id = item.id;
   card.dataset.inStock = String(item.inStock);
-  card.querySelector('.card__title-link').textContent = item.title;
-  card.querySelector('.card__title-link').href = detailsUrl;
+  const title = card.querySelector('.card__title-link');
+  title.replaceChildren(...createHighlightedText(item.title, query));
+  title.href = detailsUrl;
   card.querySelector('.card__artist').textContent = item.artist;
   card.querySelector('.card__cover').src = item.coverFile;
   card.querySelector('.card__cover').srcset = `${item.coverSmall} 300w, ${item.coverFile} ${item.coverWidth}w`;

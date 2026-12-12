@@ -1,7 +1,7 @@
 import { albums } from "./data.js";
 import { requireElement } from "./dom.js";
 import { renderCatalog } from "./catalog.js";
-import { handleCatalogClick, updateFavoritesCounter } from "./actions.js";
+import { handleCatalogClick, toggleFavorite } from "./actions.js";
 import { applyFilters, calculateStats, countByCategory } from "./collection.js";
 import { renderStats } from "./stats.js";
 import { readFilterState, DEFAULT_STATE } from "./filters.js";
@@ -14,6 +14,7 @@ const favoritesCounter = requireElement(".site-header__favorites");
 const statsPanel = requireElement(".stats");
 const filterForm = requireElement(".filters");
 const statusMessage = requireElement(".catalog__status");
+const favoriteIds = new Set();
 
 const ALBUM_FORMS = {
   one: "альбом",
@@ -26,7 +27,15 @@ let state = DEFAULT_STATE;
 function update(nextState) {
   state = nextState;
   const visibleAlbums = applyFilters(albums, state);
-  renderCatalog(visibleAlbums, catalogList, cardTemplate);
+  renderCatalog(visibleAlbums, catalogList, cardTemplate, state, albums.length);
+  favoriteIds.forEach((id) => {
+    const favoriteButton = catalogList.querySelector(
+      `[data-id="${id}"] [data-action="favorite"]`,
+    );
+    if (favoriteButton) {
+      toggleFavorite(favoriteButton);
+    }
+  });
   renderStats(
     calculateStats(visibleAlbums),
     countByCategory(visibleAlbums),
@@ -38,7 +47,19 @@ function update(nextState) {
 update(DEFAULT_STATE);
 catalogList.addEventListener("click", (event) => {
   handleCatalogClick(event);
-  updateFavoritesCounter(catalogList, favoritesCounter);
+  const favoriteButton = event.target.closest('[data-action="favorite"]');
+  if (favoriteButton) {
+    const albumId = favoriteButton.closest(".card").dataset.id;
+    if (favoriteIds.has(albumId)) {
+      favoriteIds.delete(albumId);
+    } else {
+      favoriteIds.add(albumId);
+    }
+    renderFavoritesCounter();
+  }
+  if (event.target.closest('[data-action="reset-filters"]') !== null) {
+    filterForm.reset();
+  }
 });
 
 const handleSearchInput = debounce(() => {
@@ -65,3 +86,7 @@ filterForm.addEventListener("submit", (event) => {
 filterForm.addEventListener("reset", (event) => {
   update(DEFAULT_STATE);
 });
+
+function renderFavoritesCounter() {
+  favoritesCounter.textContent = `У вибраному ${favoriteIds.size} ${pluralize(favoriteIds.size, ALBUM_FORMS)}`;
+}

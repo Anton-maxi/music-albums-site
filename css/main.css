@@ -825,6 +825,22 @@
     color: var(--color-accent);
   }
 
+  /* ЛР9: виділення знайденого і порожній стан */
+  .card__title-link mark {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    padding-inline: 2px;
+    border-radius: 3px;
+  }
+
+  .catalog__empty p {
+    margin: 0;
+  }
+
+  .catalog__empty .button {
+    margin-block-start: var(--space-m);
+  }
+
   /* ЛР9: повідомлення про кількість знайдених альбомів */
   .catalog__status {
     margin-block: 0 var(--space-m);
