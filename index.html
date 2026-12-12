@@ -66,7 +66,7 @@
     <main>
       <section id="search_and_filter" aria-label="Пошук і фільтри">
         <h2>Фільтрація</h2>
-        <form class="form filters" action="filtration.html" method="get">
+        <form class="form filters">
           <div class="filters__field">
             <label class="form__label" id="search" for="query"
               >Пошуковий запит:</label
@@ -127,24 +127,84 @@
               />
               <span class="chip__text">Джаз</span>
             </label>
+            <label class="chip">
+              <input
+                class="chip__input"
+                type="radio"
+                name="genre"
+                value="folk"
+              />
+              <span class="chip__text">Фолк</span>
+            </label>
           </fieldset>
           <div class="filters__field">
             <label class="form__label" id="sort" for="sort-by"
               >Сортувати за:</label
             >
-            <select class="form__control" id="sort-by" name="sort-by">
-              <option value="">Без сортування</option>
+            <select class="form__control" id="sort-by" name="sort">
               <option value="title-asc">Назва (А-Я)</option>
-              <option value="title-desc">Назва (Я-А)</option>
-              <option value="year-asc">Рік (зростання)</option>
-              <option value="year-desc">Рік (спадання)</option>
+              <option value="year-asc">Рік (від старих)</option>
+              <option value="year-desc">Рік (від нових)</option>
+              <option value="tracks-asc">Треків (менше спершу)</option>
+              <option value="tracks-desc">Треків (більше спершу)</option>
+              <option value="date-desc">Нові надходження</option>
             </select>
           </div>
           <button class="button button--primary" type="submit">Пошук</button>
+          <button class="button button--secondary" type="reset">Скинути</button>
         </form>
+      </section>
+      <section class="stats" aria-labelledby="stats-title">
+        <h2 id="stats-title">Статистика</h2>
+        <dl class="stats__list">
+          <div class="stats__item">
+            <dt>Альбомів</dt>
+            <dd class="stats__value" data-stat="count">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Середня кількість треків</dt>
+            <dd class="stats__value" data-stat="average">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Найстаріший (рік)</dt>
+            <dd class="stats__value" data-stat="oldest">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Найновіший (рік)</dt>
+            <dd class="stats__value" data-stat="newest">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>У наявності</dt>
+            <dd class="stats__value" data-stat="in-stock">–</dd>
+          </div>
+        </dl>
+        <h3 class="stats__subtitle">Кількість за жанрами</h3>
+        <dl class="stats__list">
+          <div class="stats__item">
+            <dt>Рок</dt>
+            <dd class="stats__value" data-genre-count="rock">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Електроніка</dt>
+            <dd class="stats__value" data-genre-count="electronic">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Хіп-хоп</dt>
+            <dd class="stats__value" data-genre-count="hip-hop">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Джаз</dt>
+            <dd class="stats__value" data-genre-count="jazz">–</dd>
+          </div>
+          <div class="stats__item">
+            <dt>Фолк</dt>
+            <dd class="stats__value" data-genre-count="folk">–</dd>
+          </div>
+        </dl>
       </section>
       <section class="catalog" id="list">
         <h2>Список альбомів</h2>
+        <p class="catalog__status" aria-live="polite"></p>
         <noscript>
           <p class="catalog__noscript">
             Каталог формується засобами JavaScript. Увімкніть JavaScript у

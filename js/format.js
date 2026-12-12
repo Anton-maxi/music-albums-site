@@ -1,3 +1,9 @@
+const averageFormatter = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 1 });
+
+export function formatAverage(value) {
+  return averageFormatter.format(value);
+}
+
 const currencyFormatter = new Intl.NumberFormat("uk-UA", {
   style: "currency",
   currency: "UAH",

@@ -1,13 +1,97 @@
-import {albums} from './data.js';
-import {requireElement} from './dom.js';
-import {renderCatalog} from './catalog.js';
-import { handleCatalogClick, updateFavoritesCounter } from './actions.js';
+import { albums } from "./data.js";
+import { requireElement } from "./dom.js";
+import { renderCatalog } from "./catalog.js";
+import { handleCatalogClick, toggleFavorite } from "./actions.js";
+import { applyFilters, calculateStats, countByCategory } from "./collection.js";
+import { renderStats } from "./stats.js";
+import { readFilterState, DEFAULT_STATE, applyStateToForm } from "./filters.js";
+import { debounce } from "./debounce.js";
+import { pluralize } from "./format.js";
+import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 
-const catalogList = requireElement('.catalog__list');
-const cardTemplate = requireElement('#card-template');
-const favoritesCounter = requireElement('.site-header__favorites');
-renderCatalog(albums, catalogList, cardTemplate);
-catalogList.addEventListener('click', (event) => {
+const catalogList = requireElement(".catalog__list");
+const cardTemplate = requireElement("#card-template");
+const favoritesCounter = requireElement(".site-header__favorites");
+const statsPanel = requireElement(".stats");
+const filterForm = requireElement(".filters");
+const statusMessage = requireElement(".catalog__status");
+const favoriteIds = new Set();
+
+const ALBUM_FORMS = {
+  one: "альбом",
+  few: "альбоми",
+  many: "альбомів",
+  other: "альбому",
+};
+
+let state = DEFAULT_STATE;
+function update(nextState) {
+  state = nextState;
+  const visibleAlbums = applyFilters(albums, state);
+  renderCatalog(visibleAlbums, catalogList, cardTemplate, state, albums.length);
+  favoriteIds.forEach((id) => {
+    const favoriteButton = catalogList.querySelector(
+      `[data-id="${id}"] [data-action="favorite"]`,
+    );
+    if (favoriteButton) {
+      toggleFavorite(favoriteButton);
+    }
+  });
+  renderStats(
+    calculateStats(visibleAlbums),
+    countByCategory(visibleAlbums),
+    statsPanel,
+  );
+  statusMessage.textContent = `Знайдено ${visibleAlbums.length} ${pluralize(visibleAlbums.length, ALBUM_FORMS)}`;
+  writeStateToUrl(state);
+}
+
+const initialState = readStateFromUrl();
+applyStateToForm(filterForm, initialState);
+update(initialState);
+
+catalogList.addEventListener("click", (event) => {
   handleCatalogClick(event);
-  updateFavoritesCounter(catalogList, favoritesCounter);
+  const favoriteButton = event.target.closest('[data-action="favorite"]');
+  if (favoriteButton) {
+    const albumId = favoriteButton.closest(".card").dataset.id;
+    if (favoriteIds.has(albumId)) {
+      favoriteIds.delete(albumId);
+    } else {
+      favoriteIds.add(albumId);
+    }
+    renderFavoritesCounter();
+  }
+  if (event.target.closest('[data-action="reset-filters"]') !== null) {
+    filterForm.reset();
+  }
 });
+
+const handleSearchInput = debounce(() => {
+  update(readFilterState(filterForm));
+}, 250);
+
+filterForm.addEventListener("input", (event) => {
+  if (event.target.name === "query") {
+    handleSearchInput();
+  }
+});
+
+filterForm.addEventListener("change", (event) => {
+  if (event.target.name !== "query") {
+    update(readFilterState(filterForm));
+  }
+});
+
+filterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  update(readFilterState(filterForm));
+});
+
+filterForm.addEventListener("reset", (event) => {
+  update(DEFAULT_STATE);
+});
+
+function renderFavoritesCounter() {
+  favoritesCounter.textContent = `У вибраному ${favoriteIds.size} ${pluralize(favoriteIds.size, ALBUM_FORMS)}`;
+}
