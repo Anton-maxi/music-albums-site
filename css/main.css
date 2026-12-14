@@ -851,6 +851,82 @@
     font-size: 1rem;
     margin-block: var(--space-m) var(--space-s);
   }
+
+  /* ЛР10: текст помилки під полем */
+  .form__error {
+    margin-block: var(--space-xs) 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-error);
+  }
+
+  .form__error:empty {
+    display: none;
+  }
+
+  .form__error::before {
+    content: "⚠ ";
+  }
+
+  .form__group--row .form__error {
+    flex-basis: 100%;
+  }
+
+  /* ЛР10: поле, яке скрипт позначив як помилкове */
+  .form__control[aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+    border-inline-start-width: 6px;
+  }
+
+  .form__group:has(.form__error:not(:empty)) {
+    border: 2px solid var(--color-error);
+  }
+
+  /* ЛР10: зведення помилок перед формою */
+  .error-summary {
+    margin-block: var(--space-m);
+    padding: var(--space-m);
+    border: 2px solid var(--color-error);
+    border-inline-start-width: 6px;
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .error-summary__title {
+    margin-block: 0 var(--space-s);
+    font-size: 1.125rem;
+    color: var(--color-error);
+  }
+
+  .error-summary__list {
+    margin: 0;
+    padding-inline-start: var(--space-l);
+  }
+
+  .error-summary a {
+    color: var(--color-error);
+  }
+
+  /* ЛР10: попередній перегляд нового альбому */
+  .preview {
+    margin-block-start: var(--space-xl);
+  }
+
+  .preview__json {
+    overflow-x: auto;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    font-size: 0.875rem;
+  }
+
+  /* ЛР10: повідомлення про успішне надсилання відгуку */
+  .form__success {
+    margin-block: var(--space-m) 0;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
 }
 /* Utilities layer */
 @layer utilities {

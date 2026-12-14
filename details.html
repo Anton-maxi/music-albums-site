@@ -181,7 +181,9 @@
                   name="email"
                   autocomplete="email"
                   required
+                  aria-describedby="email-error"
                 />
+                <p class="form__error" id="email-error"></p>
               </div>
 
               <div class="form__field">
@@ -192,14 +194,14 @@
                   id="phone"
                   name="phone"
                   autocomplete="tel"
-                  aria-describedby="phone-help"
+                  pattern="[+]380[0-9]{9}"
+                  data-pattern-message="Введіть номер у форматі +380XXXXXXXXX, наприклад +380501112233"
+                  aria-describedby="phone-help phone-error"
                 />
-                <div id="phone-help">
-                  <small class="form__hint"
-                    >Введіть номер телефону формату +380501112233
-                    (необов'язкове)</small
-                  >
-                </div>
+                <p class="form__hint" id="phone-help">
+                  Формат +380501112233, необов'язкове поле.
+                </p>
+                <p class="form__error" id="phone-error"></p>
               </div>
 
               <div class="form__field">
@@ -209,19 +211,11 @@
                   id="favoriteTrack"
                   name="favoriteTrack"
                   required
+                  aria-describedby="favoriteTrack-error"
                 >
                   <option value="">Виберіть трек</option>
-                  <option value="1">Speak to Me</option>
-                  <option value="2">Breathe (In the Air)</option>
-                  <option value="3">On the Run</option>
-                  <option value="4">Time</option>
-                  <option value="5">The Great Gig in the Sky</option>
-                  <option value="6">Money</option>
-                  <option value="7">Us and Them</option>
-                  <option value="8">Any Colour You Like</option>
-                  <option value="9">Brain Damage</option>
-                  <option value="10">Eclipse</option>
                 </select>
+                <p class="form__error" id="favoriteTrack-error"></p>
               </div>
 
               <div class="form__field">
@@ -261,7 +255,10 @@
                 </div>
               </div>
 
-              <fieldset class="form__group form__group--row">
+              <fieldset
+                class="form__group form__group--row"
+                aria-describedby="rating-error"
+              >
                 <legend class="form__legend">Оцінка альбому</legend>
                 <label class="form__label"
                   ><input
@@ -309,6 +306,7 @@
                   />
                   5</label
                 >
+                <p class="form__error" id="rating-error"></p>
               </fieldset>
 
               <div class="form__field form__field--wide">
@@ -319,14 +317,13 @@
                   name="comment"
                   maxlength="500"
                   minlength="10"
-                  aria-describedby="comment-help"
+                  aria-describedby="comment-help comment-error"
                 ></textarea>
-                <div id="comment-help">
-                  <small class="form__hint"
-                    >Введіть ваш коментар (від 10 до 500 символів)
-                    необов'язково</small
-                  >
-                </div>
+                <p class="form__hint" id="comment-help">
+                  Необов'язкове поле. Якщо пишете, то від 10 до 500 символів без
+                  урахування пробілів на початку й у кінці.
+                </p>
+                <p class="form__error" id="comment-error"></p>
               </div>
 
               <div class="form__field form__field--wide">
@@ -337,9 +334,11 @@
                     id="agreement"
                     name="agreement"
                     required
+                    aria-describedby="agreement-error"
                   />
                   Згода з правилами публікації
                 </label>
+                <p class="form__error" id="agreement-error"></p>
               </div>
 
               <div class="form__actions">
@@ -348,6 +347,7 @@
                 </button>
               </div>
             </form>
+            <p class="form__success" aria-live="polite"></p>
           </section>
         <p><a href="index.html">Повернутися до каталогу альбомів</a></p>
       </template>

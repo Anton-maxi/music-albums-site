@@ -51,206 +51,323 @@
             >
           </li>
           <li class="site-breadcrumbs__current" aria-current="page">
-            Редагування: The Dark Side of the Moon
+            Редагування альбому
           </li>
         </ol>
       </nav>
     </header>
     <main class="page">
-      <h1>Редагування альбому: The Dark Side of the Moon</h1>
-      <form class="form" id="album-edit-form" method="get">
-        <input type="hidden" name="id" value="1" />
-        <fieldset class="form__group">
-          <legend class="form__legend">Основні дані</legend>
-          <div class="form__field">
-            <label class="form__label" for="title">Назва альбому:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="title"
-              name="title"
-              value="The Dark Side of the Moon"
-              required
-              minlength="1"
-              maxlength="100"
-            />
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="artist">Виконавець:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="artist"
-              name="artist"
-              value="Pink Floyd"
-              required
-              maxlength="80"
-              list="artist-list"
-            />
-            <datalist id="artist-list">
-              <option value="Pink Floyd"></option>
-              <option value="Radiohead"></option>
-              <option value="Daft Punk"></option>
-              <option value="Massive Attack"></option>
-              <option value="Kendrick Lamar"></option>
-              <option value="Miles Davis"></option>
-            </datalist>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="albumCode">Код альбому:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="albumCode"
-              name="albumCode"
-              value="DSM-001"
-              required
-              pattern="[A-Z]{3}-[0-9]{3}"
-              aria-describedby="albumCode-help"
-            />
-            <div id="albumCode-help">
-              <small class="form__hint"
-                >Формат: ТРИ ВЕЛИКІ ЛАТИНСЬКІ ЛІТЕРИ-ТРИ ЦИФРИ (наприклад,
-                ABC-123)</small
-              >
-            </div>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="genre">Жанр:</label>
-            <select class="form__control" required id="genre" name="genre">
-              <option value="">Виберіть жанр</option>
-              <option value="rock" selected>Рок</option>
-              <option value="electronic">Електроніка</option>
-              <option value="hip-hop">Хіп-хоп</option>
-              <option value="jazz">Джаз</option>
-            </select>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="releaseYear">Рік випуску:</label>
-            <input
-              class="form__control"
-              type="number"
-              id="releaseYear"
-              name="releaseYear"
-              value="1973"
-              min="1900"
-              max="2026"
-              step="1"
-              required
-              aria-describedby="releaseYear-help"
-            />
-            <div id="releaseYear-help">
-              <small class="form__hint">Введіть рік випуску (1900-2026)</small>
-            </div>
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="trackCount">Кількість треків:</label>
-            <input
-              class="form__control"
-              type="number"
-              id="trackCount"
-              name="trackCount"
-              value="10"
-              min="1"
-              max="100"
-              step="1"
-              required
-            />
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="keyTrack">Ключовий трек:</label>
-            <input
-              class="form__control"
-              type="text"
-              id="keyTrack"
-              name="keyTrack"
-              value="Time"
-              maxlength="100"
-            />
-          </div>
-
-          <div class="form__field">
-            <label class="form__label" for="addedAt">Дата додавання:</label>
-            <input
-              class="form__control"
-              type="date"
-              id="addedAt"
-              name="addedAt"
-              value="2026-10-01"
-              min="2024-01-01"
-              max="2027-12-31"
-              aria-describedby="addedAt-help"
-            />
-            <div id="addedAt-help">
-              <small class="form__hint"
-                >Виберіть дату додавання (від 2024-01-01 до 2027-12-31)</small
-              >
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="form__group">
-          <legend class="form__legend">Обкладинка, опис і стан</legend>
-          <div class="form__field">
-            <label class="form__label" for="coverFile">Обкладинка:</label>
-            <input
-              class="form__control"
-              type="file"
-              id="coverFile"
-              name="coverFile"
-              accept=".jpg, .jpeg, .png, .webp, .avif"
-              aria-describedby="coverFile-help"
-            />
-            <div id="coverFile-help">
-              <small class="form__hint"
-                >Дозволені формати: .jpg, .jpeg, .png, .webp, .avif</small
-              >
-            </div>
-          </div>
-
-          <div class="form__field form__field--wide">
-            <label class="form__label" for="description">Опис альбому:</label>
-            <textarea
-              class="form__control"
-              id="description"
-              name="description"
-              maxlength="500"
-            >
-  Концептуальний альбом про тиск, час, гроші та божевілля. Треки перетікають один в одного без пауз, тому слухати його краще цілком.</textarea
-            >
-          </div>
-
-          <div class="form__field form__field--wide">
-            <label class="form__label" for="isOriginal">
-              <input
-                class="form__check"
-                type="checkbox"
-                id="isOriginal"
-                name="isOriginal"
-                checked
-              />
-              Оригінальне видання</label
-            >
-          </div>
-        </fieldset>
-        <div class="form__actions">
-          <button class="button button--primary" type="submit">
-            Зберегти зміни
-          </button>
-          <button class="button button--secondary" type="reset">
-            Скасувати зміни
-          </button>
-          <a href="admin.html" class="button button--tertiary"
-            >Повернутися до адміністрування</a
-          >
+      <h1 class="admin-edit__title">Редагування альбому</h1>
+      <div class="admin-edit">
+        <div class="error-summary" tabindex="-1" hidden>
+          <h2 class="error-summary__title">У формі є помилки</h2>
+          <ul class="error-summary__list"></ul>
         </div>
-      </form>
+        <form class="form" id="album-edit-form" method="get">
+          <input type="hidden" name="id" />
+          <fieldset class="form__group">
+            <legend class="form__legend">Основні дані</legend>
+            <div class="form__field">
+              <label class="form__label" for="title">Назва альбому:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="title"
+                name="title"
+                required
+                minlength="1"
+                maxlength="100"
+                aria-describedby="title-help title-error"
+              />
+              <p class="form__hint" id="title-help">Від 1 до 100 символів. Назва не повинна повторювати альбом, який уже є в каталозі.</p>
+              <p class="form__error" id="title-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="artist">Виконавець:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="artist"
+                name="artist"
+                required
+                maxlength="80"
+                list="artist-list"
+                aria-describedby="artist-error"
+              />
+              <datalist id="artist-list">
+                <option value="Pink Floyd"></option>
+                <option value="Radiohead"></option>
+                <option value="Daft Punk"></option>
+                <option value="Massive Attack"></option>
+                <option value="Kendrick Lamar"></option>
+                <option value="Miles Davis"></option>
+              </datalist>
+              <p class="form__error" id="artist-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="albumCode">Код альбому:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="albumCode"
+                name="albumCode"
+                required
+                pattern="[A-Z]{3}-[0-9]{3}"
+                data-pattern-message="Введіть код у форматі ABC-123: три великі латинські літери, дефіс і три цифри"
+                aria-describedby="albumCode-help albumCode-error"
+              />
+              <p class="form__hint" id="albumCode-help">Формат: три великі латинські літери, дефіс і три цифри, наприклад ABC-123.</p>
+              <p class="form__error" id="albumCode-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="genre">Жанр:</label>
+              <select
+                class="form__control"
+                id="genre"
+                name="genre"
+                required
+                aria-describedby="genre-error"
+              >
+                <option value="">Виберіть жанр</option>
+                <option value="rock">Рок</option>
+                <option value="electronic">Електроніка</option>
+                <option value="hip-hop">Хіп-хоп</option>
+                <option value="jazz">Джаз</option>
+                <option value="folk">Фолк</option>
+              </select>
+              <p class="form__error" id="genre-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="releaseYear">Рік випуску:</label>
+              <input
+                class="form__control"
+                type="number"
+                id="releaseYear"
+                name="releaseYear"
+                min="1900"
+                max="2026"
+                step="1"
+                required
+                aria-describedby="releaseYear-help releaseYear-error"
+              />
+              <p class="form__hint" id="releaseYear-help">Від 1900 до поточного року.</p>
+              <p class="form__error" id="releaseYear-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="trackCount">Кількість треків:</label>
+              <input
+                class="form__control"
+                type="number"
+                id="trackCount"
+                name="trackCount"
+                min="1"
+                max="99"
+                step="1"
+                required
+                aria-describedby="trackCount-help trackCount-error"
+              />
+              <p class="form__hint" id="trackCount-help">Від 1 до 99.</p>
+              <p class="form__error" id="trackCount-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="totalDuration">Тривалість альбому:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="totalDuration"
+                name="totalDuration"
+                required
+                pattern="[0-9]{1,3}:[0-9]{2}"
+                data-pattern-message="Введіть тривалість у форматі хвилини:секунди, наприклад 42:59"
+                aria-describedby="totalDuration-help totalDuration-error"
+              />
+              <p class="form__hint" id="totalDuration-help">Формат хвилини:секунди, наприклад 42:59. Секунд не більше 59.</p>
+              <p class="form__error" id="totalDuration-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="keyTrack">Ключовий трек:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="keyTrack"
+                name="keyTrack"
+                maxlength="100"
+                aria-describedby="keyTrack-error"
+              />
+              <p class="form__error" id="keyTrack-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="addedAt">Дата додавання:</label>
+              <input
+                class="form__control"
+                type="date"
+                id="addedAt"
+                name="addedAt"
+                min="2024-01-01"
+                max="2027-12-31"
+                aria-describedby="addedAt-help addedAt-error"
+              />
+              <p class="form__hint" id="addedAt-help">Не раніше року випуску і не пізніше сьогоднішнього дня.</p>
+              <p class="form__error" id="addedAt-error"></p>
+            </div>
+          </fieldset>
+          <fieldset class="form__group">
+            <legend class="form__legend">Обкладинка, опис і стан</legend>
+            <div class="form__field">
+              <label class="form__label" for="coverFile">Обкладинка:</label>
+              <input
+                class="form__control"
+                type="file"
+                id="coverFile"
+                name="coverFile"
+                accept=".jpg, .jpeg, .png, .webp, .avif"
+                aria-describedby="coverFile-help coverFile-error"
+              />
+              <p class="form__hint" id="coverFile-help">Дозволені формати: .jpg, .jpeg, .png, .webp, .avif.</p>
+              <p class="form__error" id="coverFile-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="imageAlt">Опис обкладинки:</label>
+              <input
+                class="form__control"
+                type="text"
+                id="imageAlt"
+                name="imageAlt"
+                required
+                maxlength="200"
+                aria-describedby="imageAlt-help imageAlt-error"
+              />
+              <p class="form__hint" id="imageAlt-help">Що зображено на обкладинці, до 200 символів.</p>
+              <p class="form__error" id="imageAlt-error"></p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="price">Ціна, грн:</label>
+              <input
+                class="form__control"
+                type="number"
+                id="price"
+                name="price"
+                required
+                min="0"
+                step="0.01"
+                aria-describedby="price-help price-error"
+              />
+              <p class="form__hint" id="price-help">Від 0 грн, з точністю до копійок.</p>
+              <p class="form__error" id="price-error"></p>
+            </div>
+            <div class="form__field form__field--wide">
+              <label class="form__label" for="description">Опис альбому:</label>
+              <textarea
+                class="form__control"
+                id="description"
+                name="description"
+                maxlength="500"
+                aria-describedby="description-error"
+              ></textarea>
+              <p class="form__error" id="description-error"></p>
+            </div>
+            <div class="form__field form__field--wide">
+              <label class="form__label" for="isOriginal">
+                <input class="form__check" type="checkbox" id="isOriginal" name="isOriginal" />
+                Оригінальне видання</label
+              >
+            </div>
+            <div class="form__field form__field--wide">
+              <label class="form__label" for="inStock">
+                <input class="form__check" type="checkbox" id="inStock" name="inStock" />
+                Є в наявності</label
+              >
+            </div>
+          </fieldset>
+          <div class="form__actions">
+            <button class="button button--primary" type="submit">
+              Зберегти зміни
+            </button>
+            <button class="button button--secondary" type="reset">
+              Скасувати зміни
+            </button>
+            <a href="admin.html" class="button button--tertiary"
+              >Повернутися до адміністрування</a
+            >
+          </div>
+        </form>
+        <section class="preview" aria-labelledby="preview-title" hidden>
+          <h2 id="preview-title">Попередній перегляд</h2>
+          <ul class="catalog__list preview__list"></ul>
+          <h3>Об'єкт у форматі JSON</h3>
+          <pre class="preview__json"></pre>
+        </section>
+      </div>
+      <template id="card-template">
+        <li class="catalog__item">
+          <article class="card">
+            <h3 class="card__title">
+              <a class="card__title-link" href="details.html"></a>
+            </h3>
+            <img
+              class="card__cover"
+              src="images/favicon.svg"
+              alt=""
+              sizes="(max-width: 600px) 100vw, 300px"
+              loading="lazy"
+            />
+            <p class="card__meta">
+              Виконавець: <span class="card__artist"></span>
+            </p>
+            <div class="card__badges">
+              <p class="card__genre"></p>
+              <p class="card__status"></p>
+              <p class="card__stock"></p>
+            </div>
+            <p class="card__meta">
+              Ключовий трек: <span class="card__key-track"></span>
+            </p>
+            <div class="card__more">
+              <p class="card__text" hidden></p>
+              <button
+                class="button button--tertiary card__button card__toggle"
+                type="button"
+                data-action="toggle-description"
+                aria-expanded="false"
+              >
+                Показати опис
+              </button>
+            </div>
+            <div class="card__footer">
+              <p class="card__price">
+                Ціна: <data class="card__price-value" value="0"></data>
+              </p>
+              <p class="card__tracks">
+                Треків: <data class="card__track-count" value="0"></data>
+              </p>
+              <p class="card__year">
+                Рік випуску: <time class="card__year-value" datetime="2026"></time>
+              </p>
+              <p class="card__added">
+                Додано: <time class="card__added-value" datetime="2026-01-01"></time>
+              </p>
+              <button
+                class="button button--secondary card__button"
+                type="button"
+                data-action="favorite"
+                aria-pressed="false"
+              >
+                У вибране
+              </button>
+              <a class="card__link" href="details.html"
+                >Детальніше<span class="visually-hidden">
+                  про <span class="card__link-title"></span></span
+              ></a>
+            </div>
+          </article>
+        </li>
+      </template>
+      <template id="not-found-template">
+        <section class="admin-edit__not-found">
+          <p>Альбому з таким ідентифікатором немає в каталозі.</p>
+          <p><a href="admin.html">Повернутися до адміністрування</a></p>
+        </section>
+      </template>
     </main>
     <footer class="site-footer">
       <section class="site-footer__block" id="contact">
