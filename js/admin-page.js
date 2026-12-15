@@ -8,10 +8,23 @@ import {
   validateAddedAfterRelease,
   validateSecondsMax,
 } from "./validators.js";
-import { checkField } from "./form-validation.js";
+import {
+  checkField,
+  validateForm,
+  renderErrorSummary,
+} from "./form-validation.js";
+
+import { formDataToItem } from "./form-data.js";
+import { createCard } from "./card.js";
 
 const form = requireElement("#album-form");
 form.noValidate = true;
+
+const preview = requireElement(".preview");
+const previewList = requireElement(".preview__list");
+const previewJson = requireElement(".preview__json");
+const template = requireElement("#card-template");
+
 const rules = {
   title: [validateNotBlank, validateTitleUnique],
   imageAlt: [validateNotBlank],
@@ -61,4 +74,17 @@ form.addEventListener("change", (event) => {
   if (field.matches('select, [type="checkbox"], [type="radio"]')) {
     checkField(field, rules, getContext());
   }
+});
+
+const summary = requireElement(".error-summary");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const errors = validateForm(form, rules, getContext());
+  renderErrorSummary(summary, errors);
+  if (errors.length > 0) return;
+  const item = formDataToItem(new FormData(form), crypto.randomUUID());
+  previewList.replaceChildren(createCard(item, template, ""));
+  previewJson.textContent = JSON.stringify(item, null, 2);
+  preview.hidden = false;
 });
