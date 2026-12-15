@@ -28,3 +28,14 @@ export function validateField(field, rules, context) {
   }
   return "";
 }
+
+export function checkField(field, rules, context) {
+  const message = validateField(field, rules, context);
+  if (message !== ''){
+    showFieldError(field, message);
+  }
+  else{
+    clearFieldError(field);
+  }
+  return message;
+}

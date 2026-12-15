@@ -10,6 +10,7 @@
     <title>Адміністрування – Музичні альбоми</title>
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/admin-page.js"></script>
   </head>
 
   <body>
@@ -432,15 +433,29 @@
             </div>
             <div class="form__field form__field--wide">
               <label class="form__label" for="isOriginal">
-                <input class="form__check" type="checkbox" id="isOriginal" name="isOriginal" />
+                <input
+                  class="form__check"
+                  type="checkbox"
+                  id="isOriginal"
+                  name="isOriginal"
+                  aria-describedby="isOriginal-error"
+                />
                 Оригінальне видання</label
               >
+              <p class="form__error" id="isOriginal-error"></p>
             </div>
             <div class="form__field form__field--wide">
               <label class="form__label" for="inStock">
-                <input class="form__check" type="checkbox" id="inStock" name="inStock" />
+                <input
+                  class="form__check"
+                  type="checkbox"
+                  id="inStock"
+                  name="inStock"
+                  aria-describedby="inStock-error"
+                />
                 Є в наявності</label
               >
+              <p class="form__error" id="inStock-error"></p>
             </div>
           </fieldset>
           <div class="form__actions">

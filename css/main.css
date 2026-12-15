@@ -878,7 +878,7 @@
     border-inline-start-width: 6px;
   }
 
-  .form__group:has(.form__error:not(:empty)) {
+  .form__group--row:has(.form__error:not(:empty)) {
     border: 2px solid var(--color-error);
   }
 

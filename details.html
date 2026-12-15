@@ -169,7 +169,9 @@
                   id="reviewerName"
                   name="reviewerName"
                   autocomplete="name"
+                  aria-describedby="reviewerName-error"
                 />
+                <p class="form__error" id="reviewerName-error"></p>
               </div>
 
               <div class="form__field">
@@ -226,6 +228,7 @@
                   id="listenedOn"
                   name="listenedOn"
                   list="listenedOn-list"
+                  aria-describedby="listenedOn-error"
                 />
                 <datalist id="listenedOn-list">
                   <option value="Spotify"></option>
@@ -234,6 +237,7 @@
                   <option value="CD"></option>
                   <option value="Vinyl"></option>
                 </datalist>
+                <p class="form__error" id="listenedOn-error"></p>
               </div>
 
               <div class="form__field">
@@ -246,13 +250,14 @@
                   min="0"
                   max="10"
                   step="1"
-                  aria-describedby="soundRating-help"
+                  aria-describedby="soundRating-help soundRating-error"
                 />
                 <div id="soundRating-help">
                   <small class="form__hint"
                     >Виберіть оцінку звучання (0-10). 0 найгірше, 10 найкраще</small
                   >
                 </div>
+                <p class="form__error" id="soundRating-error"></p>
               </div>
 
               <fieldset
