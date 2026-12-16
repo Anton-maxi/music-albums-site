@@ -1,6 +1,6 @@
 const MESSAGES = {
   badInput: () => "Введіть число",
-  valueMissing: () => "Заповніть це поле",
+  valueMissing: (field) => field.dataset.missingMessage ?? 'Заповніть це поле',
   tooShort: (field) => `Введіть щонайменше ${field.minLength} символів`,
   tooLong: (field) => `Введіть не більше ${field.maxLength} символів`,
   rangeUnderflow: (field) => `Значення має бути не менше ${field.min}`,

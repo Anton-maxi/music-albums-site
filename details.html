@@ -11,6 +11,7 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/main.css" />
     <script type="module" src="js/details-page.js"></script>
+    <script type="module" src="js/feedback.js"></script>
   </head>
 
   <body>
@@ -160,6 +161,10 @@
         </section>
           <section aria-labelledby="review-title">
             <h2 id="review-title">Відгук</h2>
+            <div class="error-summary" tabindex="-1" hidden>
+              <h3 class="error-summary__title">У формі є помилки</h3>
+              <ul class="error-summary__list"></ul>
+            </div>
             <form class="form form--grid" id="review-form" method="get">
               <div class="form__field">
                 <label class="form__label" for="reviewerName">Ім'я:</label>
@@ -269,8 +274,10 @@
                   ><input
                     class="form__check"
                     type="radio"
+                    id="rating-1"
                     name="rating"
                     value="1"
+                    data-missing-message="Оберіть оцінку"
                     required
                   />
                   1</label
@@ -279,8 +286,10 @@
                   ><input
                     class="form__check"
                     type="radio"
+                    id="rating-2"
                     name="rating"
                     value="2"
+                    data-missing-message="Оберіть оцінку"
                   />
                   2</label
                 >
@@ -288,8 +297,10 @@
                   ><input
                     class="form__check"
                     type="radio"
+                    id="rating-3"
                     name="rating"
                     value="3"
+                    data-missing-message="Оберіть оцінку"
                   />
                   3</label
                 >
@@ -297,8 +308,10 @@
                   ><input
                     class="form__check"
                     type="radio"
+                    id="rating-4"
                     name="rating"
                     value="4"
+                    data-missing-message="Оберіть оцінку"
                   />
                   4</label
                 >
@@ -306,8 +319,10 @@
                   ><input
                     class="form__check"
                     type="radio"
+                    id="rating-5"
                     name="rating"
                     value="5"
+                    data-missing-message="Оберіть оцінку"
                   />
                   5</label
                 >
@@ -339,6 +354,7 @@
                     id="agreement"
                     name="agreement"
                     required
+                    data-missing-message="Підтвердьте згоду з правилами публікації: без неї відгук не можна опублікувати"
                     aria-describedby="agreement-error"
                   />
                   Згода з правилами публікації

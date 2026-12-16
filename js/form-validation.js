@@ -70,8 +70,15 @@ export function renderErrorSummary(summary, errors) {
   const items = errors.map((error) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
+    let label;
+    if (error.field.type === "radio") {
+      const legend = error.field.closest("fieldset").querySelector("legend");
+      label = `${legend.textContent.trim()}:`;
+    } else {
+      label = error.field.labels[0].textContent.trim();
+    }
     link.href = `#${error.field.id}`;
-    link.textContent = `${error.field.labels[0].textContent.trim()} ${error.message}`;
+    link.textContent = `${label} ${error.message}`;
     item.append(link);
     return item;
   });
