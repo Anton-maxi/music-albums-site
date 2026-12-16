@@ -33,3 +33,20 @@ export function formDataToItem(formData, id) {
     coverWidth: null,
   };
 }
+
+export function fillForm(form, item) {
+  for (const name of Object.keys(item)) {
+    const field = form.elements[name];
+    if (field === undefined) {
+      continue;
+    }
+    if (field.type === "file") {
+      continue;
+    }
+    if (field.type === "checkbox") {
+      field.checked = item[name];
+      continue;
+    }
+    field.value = item[name] ?? "";
+  }
+}
