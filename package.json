@@ -1,0 +1,20 @@
+{
+  "name": "music-albums-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Каталог музичних альбомів, семестровий проєкт курсу «Клієнтські технології Web-програмування» (варіант 5).",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anton-maxi/music-albums-site.git"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

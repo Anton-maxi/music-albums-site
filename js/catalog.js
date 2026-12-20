@@ -1,47 +1,48 @@
-import { createCard, GENRE_LABELS } from "./card.js";
-
+import { createCard } from "./card.js";
+import { genreLabel } from "./format.js";
 export function createEmptyState(state) {
-  const message = document.createElement("p");
-  const emptyState = document.createElement("li");
-  emptyState.className = "catalog__empty";
-  const query = state.query.trim();
-  const genreLabel = GENRE_LABELS[state.genre];
-
-  if (query === "") {
-    message.textContent = `У жанрі «${genreLabel}» нічого не знайдено`;
-  } else if (state.genre === "all") {
-    message.textContent = `За запитом «${query}» нічого не знайдено`;
-  } else {
-    message.textContent = `За запитом «${query}» у жанрі «${genreLabel}» нічого не знайдено`;
-  }
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button button--secondary";
-  button.dataset.action = "reset-filters";
-  button.textContent = "Скинути фільтри";
-  emptyState.append(message, button);
-  return emptyState;
-}
-
-export function renderCatalog(items, list, template, state, totalCount) {
-  if (items.length === 0) {
-    if (totalCount === 0) {
-      list.replaceChildren(createNoDataState());
-    } else {
-      list.replaceChildren(createEmptyState(state));
+    const message = document.createElement("p");
+    const emptyState = document.createElement("li");
+    emptyState.className = "catalog__empty";
+    const query = state.query.trim();
+    const label = genreLabel(state.genre);
+    if (query === "") {
+        message.textContent = `У жанрі «${label}» нічого не знайдено`;
     }
-    return 0;
-  } else {
-    const cards = items.map((item) => createCard(item, template, state.query));
-    list.replaceChildren(...cards);
-    return items.length;
-  }
+    else if (state.genre === "all") {
+        message.textContent = `За запитом «${query}» нічого не знайдено`;
+    }
+    else {
+        message.textContent = `За запитом «${query}» у жанрі «${label}» нічого не знайдено`;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button--secondary";
+    button.dataset.action = "reset-filters";
+    button.textContent = "Скинути фільтри";
+    emptyState.append(message, button);
+    return emptyState;
 }
-
+export function renderCatalog(items, list, template, state, totalCount) {
+    if (items.length === 0) {
+        if (totalCount === 0) {
+            list.replaceChildren(createNoDataState());
+        }
+        else {
+            list.replaceChildren(createEmptyState(state));
+        }
+        return 0;
+    }
+    else {
+        const cards = items.map((item) => createCard(item, template, state.query));
+        list.replaceChildren(...cards);
+        return items.length;
+    }
+}
 export function createNoDataState() {
-  const noDataState = document.createElement("li");
-  noDataState.className = "catalog__empty";
-  noDataState.textContent = "У каталозі поки немає альбомів";
-  return noDataState;
+    const noDataState = document.createElement("li");
+    noDataState.className = "catalog__empty";
+    noDataState.textContent = "У каталозі поки немає альбомів";
+    return noDataState;
 }
+//# sourceMappingURL=catalog.js.map
