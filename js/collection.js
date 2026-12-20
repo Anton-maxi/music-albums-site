@@ -42,7 +42,7 @@ const COMPARATORS = {
     "date-desc": compareByDateDesc,
 };
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 export function applyFilters(items, state) {
     return filterByCategory(filterByQuery(items, state.query), state.genre).toSorted(getComparator(state.sort));
@@ -70,10 +70,22 @@ export function calculateStats(items) {
         inStock: acc.inStock,
     };
 }
+function createEmptyCounts() {
+    return { rock: 0, electronic: 0, "hip-hop": 0, jazz: 0, folk: 0 };
+}
 export function countByCategory(items) {
     return items.reduce((result, item) => {
-        result[item.genre] = (result[item.genre] ?? 0) + 1;
+        result[item.genre] = result[item.genre] + 1;
         return result;
-    }, {});
+    }, createEmptyCounts());
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined
+        ? { status: "not-found", id }
+        : { status: "found", item };
 }
 //# sourceMappingURL=collection.js.map
