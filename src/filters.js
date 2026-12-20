@@ -1,4 +1,4 @@
-export const DEFAULT_STATE = { query: "", genre: "all", sort: "title-asc" };
+import { DEFAULT_STATE } from "./types/filter-state.js";
 
 export function readFilterState(form) {
   const data = new FormData(form);

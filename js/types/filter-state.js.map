@@ -1,0 +1,1 @@
+{"version":3,"file":"filter-state.js","sources":["../../src/types/filter-state.ts"],"names":[],"mappings":"AAEA,MAAM,CAAC,MAAM,SAAS,GAAG;IACvB,WAAW,EAAE,UAAU,EAAE,WAAW,EAAE,YAAY,EAAE,aAAa,EAAE,WAAW;CACtE,CAAC;AAUX,MAAM,CAAC,MAAM,aAAa,GAAgB;IACxC,KAAK,EAAE,EAAE,EAAE,KAAK,EAAE,KAAK,EAAE,IAAI,EAAE,WAAW;CAC3C,CAAC"}

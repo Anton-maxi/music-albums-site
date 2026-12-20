@@ -1,4 +1,5 @@
-import { DEFAULT_STATE } from "./filters.js";
+import { DEFAULT_STATE, SORT_KEYS } from "./types/filter-state.js";
+import { GENRES } from "./types/album.js";
 export function writeStateToUrl(state) {
     const url = new URL(window.location.href);
     if (state.genre === DEFAULT_STATE.genre) {
@@ -21,21 +22,13 @@ export function writeStateToUrl(state) {
     }
     history.replaceState(null, "", url);
 }
-const ALLOWED_GENRES = ["all", "rock", "electronic", "hip-hop", "jazz", "folk"];
-const ALLOWED_SORTS = [
-    "title-asc",
-    "year-asc",
-    "year-desc",
-    "tracks-asc",
-    "tracks-desc",
-    "date-desc",
-];
+const ALLOWED_GENRES = ["all", ...GENRES];
 export function readStateFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const genre = ALLOWED_GENRES.includes(params.get("genre"))
         ? params.get("genre")
         : DEFAULT_STATE.genre;
-    const sort = ALLOWED_SORTS.includes(params.get("sort"))
+    const sort = SORT_KEYS.includes(params.get("sort"))
         ? params.get("sort")
         : DEFAULT_STATE.sort;
     const query = params.get("query") ?? DEFAULT_STATE.query;
