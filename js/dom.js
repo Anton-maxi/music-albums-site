@@ -1,7 +1,8 @@
-export function requireElement(selector){
+export function requireElement(selector) {
     const element = document.querySelector(selector);
-    if(!element){
+    if (!element) {
         throw new Error(`Не знайдено обов'язковий елемент:"${selector}"`);
     }
     return element;
 }
+//# sourceMappingURL=dom.js.map
