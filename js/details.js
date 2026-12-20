@@ -1,19 +1,19 @@
-import { formatPrice, formatDate, formatDuration, formatDurationIso } from "./format.js";
+import { formatPrice, formatDate, formatDuration, formatDurationIso, } from "./format.js";
 import { GENRE_LABELS } from "./card.js";
 function createTrackRow(track) {
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
     td.textContent = track.number;
-    td.className = 'table__cell';
-    const th = document.createElement('th');
-    th.className = 'table__head';
-    th.scope = 'row';
+    td.className = "table__cell";
+    const th = document.createElement("th");
+    th.className = "table__head";
+    th.scope = "row";
     th.textContent = track.title;
-    const time = document.createElement('time');
+    const time = document.createElement("time");
     time.textContent = formatDuration(track.duration);
     time.dateTime = formatDurationIso(track.duration);
-    const tdTime = document.createElement('td');
-    tdTime.className = 'table__cell table__cell--duration';
+    const tdTime = document.createElement("td");
+    tdTime.className = "table__cell table__cell--duration";
     tdTime.appendChild(time);
     tr.appendChild(td);
     tr.appendChild(th);
@@ -41,6 +41,8 @@ export function renderDetails(item, root, template) {
     trackCount.value = item.trackCount;
     const keyTrack = fragment.querySelector(".details__key-track");
     keyTrack.textContent = item.keyTrack;
+    const recordLabel = fragment.querySelector(".details__record-label");
+    recordLabel.textContent = item.label ?? "–";
     const edition = fragment.querySelector(".details__edition");
     edition.textContent = item.isOriginal ? "Оригінал" : "Перевидання";
     edition.dataset.original = item.isOriginal ? "yes" : "no";

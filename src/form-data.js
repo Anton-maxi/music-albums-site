@@ -21,6 +21,7 @@ export function formDataToItem(formData, id) {
     totalDuration: formData.get("totalDuration").trim(),
     genre: formData.get("genre").trim(),
     keyTrack: textOrNull(formData.get("keyTrack")),
+    label: textOrNull(formData.get("label")),
     description: textOrNull(formData.get("description")),
     addedAt: textOrNull(formData.get("addedAt")),
     releaseYear: numberOrNull(formData.get("releaseYear")),
