@@ -3,14 +3,7 @@ import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
 import { fillForm, formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
-import {
-  validateNotBlank,
-  validateTitleUnique,
-  validateYearNotFuture,
-  validateNotInFuture,
-  validateAddedAfterRelease,
-  validateSecondsMax,
-} from "./validators.js";
+import { RULES } from "./validators.js";
 import {
   checkField,
   validateForm,
@@ -44,13 +37,7 @@ function startEditing(album) {
   const previewJson = requireElement(".preview__json");
   const template = requireElement("#card-template");
 
-  const rules = {
-    title: [validateNotBlank, validateTitleUnique],
-    imageAlt: [validateNotBlank],
-    releaseYear: [validateYearNotFuture],
-    addedAt: [validateNotInFuture, validateAddedAfterRelease],
-    totalDuration: [validateSecondsMax],
-  };
+  const rules = RULES;
 
   function getContext() {
     return {

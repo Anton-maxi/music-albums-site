@@ -25,19 +25,30 @@ export function validateAddedAfterRelease(value, context) {
         : "";
 }
 export function validateSecondsMax(value) {
-    if (value === '') {
-        return '';
+    if (value === "") {
+        return "";
     }
-    const seconds = value.split(':')[1];
-    return seconds > 59 ? 'Секунд не може бути більше 59' : '';
+    const seconds = Number(value.split(":")[1]);
+    return seconds > 59 ? "Секунд не може бути більше 59" : "";
 }
 export function validateNotBlank(value) {
-    return value !== '' && value.trim() === '' ? 'Поле не може складатися лише з пробілів' : '';
+    return value !== "" && value.trim() === ""
+        ? "Поле не може складатися лише з пробілів"
+        : "";
 }
 export function validateCommentLength(value) {
-    if (value === '') {
-        return '';
+    if (value === "") {
+        return "";
     }
-    return value.trim().length < 10 ? 'Коментар має містити щонайменше 10 символів без урахування пробілів на краях' : '';
+    return value.trim().length < 10
+        ? "Коментар має містити щонайменше 10 символів без урахування пробілів на краях"
+        : "";
 }
+export const RULES = {
+    title: [validateNotBlank, validateTitleUnique],
+    imageAlt: [validateNotBlank],
+    releaseYear: [validateYearNotFuture],
+    addedAt: [validateNotInFuture, validateAddedAfterRelease],
+    totalDuration: [validateSecondsMax],
+};
 //# sourceMappingURL=validators.js.map

@@ -1,13 +1,6 @@
 import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
-import {
-  validateNotBlank,
-  validateTitleUnique,
-  validateYearNotFuture,
-  validateNotInFuture,
-  validateAddedAfterRelease,
-  validateSecondsMax,
-} from "./validators.js";
+import { RULES } from "./validators.js";
 import {
   checkField,
   validateForm,
@@ -25,13 +18,7 @@ const previewList = requireElement(".preview__list");
 const previewJson = requireElement(".preview__json");
 const template = requireElement("#card-template");
 
-const rules = {
-  title: [validateNotBlank, validateTitleUnique],
-  imageAlt: [validateNotBlank],
-  releaseYear: [validateYearNotFuture],
-  addedAt: [validateNotInFuture, validateAddedAfterRelease],
-  totalDuration: [validateSecondsMax],
-};
+const rules = RULES;
 
 function getContext() {
   return {
