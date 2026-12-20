@@ -3,8 +3,8 @@ import {
   formatDate,
   formatDuration,
   formatDurationIso,
+  genreLabel,
 } from "./format.js";
-import { GENRE_LABELS } from "./card.js";
 
 function createTrackRow(track) {
   const tr = document.createElement("tr");
@@ -42,7 +42,7 @@ export function renderDetails(item, root, template) {
   year.textContent = item.releaseYear;
   year.dateTime = item.releaseYear;
   const genre = fragment.querySelector(".details__genre");
-  genre.textContent = `${GENRE_LABELS[item.genre] || item.genre}`;
+  genre.textContent = genreLabel(item.genre);
   genre.dataset.genre = item.genre;
   const trackCount = fragment.querySelector(".details__track-count");
   trackCount.textContent = item.trackCount;

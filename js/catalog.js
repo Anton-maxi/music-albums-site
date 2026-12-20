@@ -1,18 +1,19 @@
-import { createCard, GENRE_LABELS } from "./card.js";
+import { createCard } from "./card.js";
+import { genreLabel } from "./format.js";
 export function createEmptyState(state) {
     const message = document.createElement("p");
     const emptyState = document.createElement("li");
     emptyState.className = "catalog__empty";
     const query = state.query.trim();
-    const genreLabel = GENRE_LABELS[state.genre];
+    const label = genreLabel(state.genre);
     if (query === "") {
-        message.textContent = `У жанрі «${genreLabel}» нічого не знайдено`;
+        message.textContent = `У жанрі «${label}» нічого не знайдено`;
     }
     else if (state.genre === "all") {
         message.textContent = `За запитом «${query}» нічого не знайдено`;
     }
     else {
-        message.textContent = `За запитом «${query}» у жанрі «${genreLabel}» нічого не знайдено`;
+        message.textContent = `За запитом «${query}» у жанрі «${label}» нічого не знайдено`;
     }
     const button = document.createElement("button");
     button.type = "button";
