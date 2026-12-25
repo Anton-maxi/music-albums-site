@@ -9,12 +9,12 @@ import { debounce } from "./debounce.js";
 import { pluralize } from "./format.js";
 import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
-const catalogList = requireElement(".catalog__list");
-const cardTemplate = requireElement("#card-template");
-const favoritesCounter = requireElement(".site-header__favorites");
-const statsPanel = requireElement(".stats");
-const filterForm = requireElement(".filters");
-const statusMessage = requireElement(".catalog__status");
+const catalogList = requireElement(".catalog__list", HTMLUListElement);
+const cardTemplate = requireElement("#card-template", HTMLTemplateElement);
+const favoritesCounter = requireElement(".site-header__favorites", HTMLParagraphElement);
+const statsPanel = requireElement(".stats", HTMLElement);
+const filterForm = requireElement(".filters", HTMLFormElement);
+const statusMessage = requireElement(".catalog__status", HTMLParagraphElement);
 const favoriteIds = new Set();
 const ALBUM_FORMS = {
     one: "альбом",

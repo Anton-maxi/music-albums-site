@@ -4,12 +4,12 @@ import { RULES } from "./validators.js";
 import { checkField, validateForm, renderErrorSummary, } from "./form-validation.js";
 import { formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
-const form = requireElement("#album-form");
+const form = requireElement("#album-form", HTMLFormElement);
 form.noValidate = true;
-const preview = requireElement(".preview");
-const previewList = requireElement(".preview__list");
-const previewJson = requireElement(".preview__json");
-const template = requireElement("#card-template");
+const preview = requireElement(".preview", HTMLElement);
+const previewList = requireElement(".preview__list", HTMLUListElement);
+const previewJson = requireElement(".preview__json", HTMLPreElement);
+const template = requireElement("#card-template", HTMLTemplateElement);
 const rules = RULES;
 function getContext() {
     return {
@@ -50,7 +50,7 @@ form.addEventListener("change", (event) => {
         checkField(field, rules, getContext());
     }
 });
-const summary = requireElement(".error-summary");
+const summary = requireElement(".error-summary", HTMLDivElement);
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     const errors = validateForm(form, rules, getContext());

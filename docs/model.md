@@ -15,7 +15,7 @@
 | trackCount | ціле число | input number | required, min 1, max 99, step 1 (з ЛР10 за варіантом 5) | кількість треків | `number` |
 | keyTrack | рядок | input text | maxlength 100 | картка, характеристики | `string \| null` |
 | addedAt | дата | input date | min 2024-01-01, max 2027-12-31; формат РРРР-ММ-ДД | `<time datetime>` + `formatDate` | `string` (РРРР-ММ-ДД) |
-| coverFile | файл / рядок | input file | accept .jpg, .jpeg, .png, .webp, .avif; у даних шлях до повної обкладинки | `src`, `srcset` | `string` |
+| coverFile | файл / рядок | input file | accept .jpg, .jpeg, .png, .webp, .avif; у даних шлях до повної обкладинки | `src`, `srcset` | `string \| null` |
 | description | рядок | textarea | maxlength 500 | розгорнутий опис картки, сторінка деталей | `string \| null` |
 | isOriginal | так/ні | input checkbox | без обмежень | позначка «Оригінал / Перевидання» | `boolean` |
 
@@ -23,8 +23,8 @@
 
 | name | Тип даних | Елемент керування | Обмеження | Де показується | Тип TypeScript |
 |---|---|---|---|---|---|
-| coverSmall | рядок | (генерується з coverFile) | шлях до копії шириною 300 px | `srcset` (300w) | `string` |
-| coverWidth | ціле число | (з файлу) | ширина повної обкладинки в пікселях | `srcset` (дескриптор w) | `number` |
+| coverSmall | рядок | (генерується з coverFile) | шлях до копії шириною 300 px | `srcset` (300w) | `string \| null` |
+| coverWidth | ціле число | (з файлу) | ширина повної обкладинки в пікселях | `srcset` (дескриптор w) | `number \| null` |
 | imageAlt | рядок | input text | required, maxlength 200; описує вміст обкладинки, а не назву альбому | `alt` | `string` |
 | price | число | input number | required, min 0, step 0.01; гривні | `<data value>` + `formatPrice` | `number` |
 | inStock | так/ні | input checkbox | без обмежень | позначка «є / немає в наявності», `data-in-stock` | `boolean` |
@@ -53,6 +53,10 @@
 | label | рядок або відсутнє значення | input text | maxlength 100; необов'язкове, порожнє поле стає null | рядок «Лейбл» у характеристиках сторінки деталей («–», якщо null) | `string \| null` |
 
 Поля keyTrack, description і label можуть бути відсутніми, тому мають тип `string | null`, а не необов'язкове поле (`?`): у JSON немає значення `undefined`, і сервер передаватиме відсутність значення саме як `null`.
+
+## Зміни типів (ЛР12)
+
+Поля coverFile, coverSmall і coverWidth можуть мати значення `null`: файл обкладинки у формі необов'язковий, а ширину вибраного файлу форма не знає. Якщо coverFile дорівнює `null`, картка показує зображення-заглушку з шаблону; якщо coverSmall або coverWidth дорівнює `null`, атрибут `srcset` не заповнюється.
 
 ## Правила валідації (ЛР10)
 

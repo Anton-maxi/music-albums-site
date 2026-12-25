@@ -24,9 +24,9 @@ export interface Album {
   price: number;
   inStock: boolean;
   isOriginal: boolean;
-  coverFile: string;
-  coverSmall: string;
-  coverWidth: number;
+  coverFile: string | null; // null – обкладинку не додано
+  coverSmall: string | null;
+  coverWidth: number | null;
   imageAlt: string;
   description: string | null;
   tracks: readonly Track[];

@@ -5,10 +5,10 @@ import { fillForm, formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
 import { RULES } from "./validators.js";
 import { checkField, validateForm, renderErrorSummary, clearFieldError, } from "./form-validation.js";
-const container = requireElement(".admin-edit");
-const notFoundTemplate = requireElement("#not-found-template");
-const title = requireElement(".admin-edit__title");
-const breadcrumb = requireElement(".site-breadcrumbs__current");
+const container = requireElement(".admin-edit", HTMLDivElement);
+const notFoundTemplate = requireElement("#not-found-template", HTMLTemplateElement);
+const title = requireElement(".admin-edit__title", HTMLHeadingElement);
+const breadcrumb = requireElement(".site-breadcrumbs__current", HTMLLIElement);
 const id = new URLSearchParams(window.location.search).get("id");
 const album = albums.find((album) => album.id === id);
 if (album === undefined) {
@@ -22,13 +22,13 @@ else {
     startEditing(album);
 }
 function startEditing(album) {
-    const form = requireElement("#album-edit-form");
+    const form = requireElement("#album-edit-form", HTMLFormElement);
     fillForm(form, album);
     form.noValidate = true;
-    const preview = requireElement(".preview");
-    const previewList = requireElement(".preview__list");
-    const previewJson = requireElement(".preview__json");
-    const template = requireElement("#card-template");
+    const preview = requireElement(".preview", HTMLElement);
+    const previewList = requireElement(".preview__list", HTMLUListElement);
+    const previewJson = requireElement(".preview__json", HTMLPreElement);
+    const template = requireElement("#card-template", HTMLTemplateElement);
     const rules = RULES;
     function getContext() {
         return {
@@ -69,7 +69,7 @@ function startEditing(album) {
             checkField(field, rules, getContext());
         }
     });
-    const summary = requireElement(".error-summary");
+    const summary = requireElement(".error-summary", HTMLDivElement);
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         const errors = validateForm(form, rules, getContext());

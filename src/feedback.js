@@ -46,8 +46,8 @@ function startFeedback(form, album) {
     }
   });
 
-  const summary = requireElement(".error-summary");
-  const success = requireElement(".form__success");
+  const summary = requireElement(".error-summary", HTMLDivElement);
+  const success = requireElement(".form__success", HTMLParagraphElement);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     success.textContent = "";
