@@ -1,6 +1,7 @@
 import { requireElement } from "./dom.js";
 import { getFields } from "./form-fields.js";
 import type { FormField } from "./form-fields.js";
+import { isFormField } from "./form-fields.js";
 import { getNativeMessage } from "./messages.js";
 import { RULES } from "./validators.js";
 import type { ValidationContext, Validator } from "./types/validation.js";
@@ -129,4 +130,16 @@ export function renderErrorSummary(
   list.replaceChildren(...items);
   summary.hidden = false;
   summary.focus();
+}
+
+export function showParseError(
+  form: HTMLFormElement,
+  summary: HTMLElement,
+  name: string,
+): void {
+  const field = form.elements.namedItem(name);
+  if (!(field instanceof Element) || !isFormField(field)) return;
+  const message = "Недопустиме значення";
+  showFieldError(field, message);
+  renderErrorSummary(summary, [{ field, message }]);
 }

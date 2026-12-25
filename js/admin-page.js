@@ -1,6 +1,6 @@
 import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
-import { checkField, validateForm, renderErrorSummary, ALBUM_RULES, } from "./form-validation.js";
+import { checkField, validateForm, renderErrorSummary, ALBUM_RULES, showParseError, } from "./form-validation.js";
 import { formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
 const form = requireElement("#album-form", HTMLFormElement);
@@ -56,7 +56,12 @@ form.addEventListener("submit", (event) => {
     renderErrorSummary(summary, errors);
     if (errors.length > 0)
         return;
-    const item = formDataToItem(new FormData(form), crypto.randomUUID());
+    const result = formDataToItem(new FormData(form));
+    if (result.ok === false) {
+        showParseError(form, summary, result.field);
+        return;
+    }
+    const item = { id: crypto.randomUUID(), ...result.item };
     previewList.replaceChildren(createCard(item, template, ""));
     previewJson.textContent = JSON.stringify(item, null, 2);
     preview.hidden = false;

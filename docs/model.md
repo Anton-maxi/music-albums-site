@@ -14,7 +14,7 @@
 | releaseYear | ціле число | input number | required, min 1900, max 2026, step 1 | `<time datetime="РРРР">` | `number` |
 | trackCount | ціле число | input number | required, min 1, max 99, step 1 (з ЛР10 за варіантом 5) | кількість треків | `number` |
 | keyTrack | рядок | input text | maxlength 100 | картка, характеристики | `string \| null` |
-| addedAt | дата | input date | min 2024-01-01, max 2027-12-31; формат РРРР-ММ-ДД | `<time datetime>` + `formatDate` | `string` (РРРР-ММ-ДД) |
+| addedAt | дата | input date | required (з ЛР12), min 2024-01-01, max 2027-12-31; формат РРРР-ММ-ДД | `<time datetime>` + `formatDate` | `string` (РРРР-ММ-ДД) |
 | coverFile | файл / рядок | input file | accept .jpg, .jpeg, .png, .webp, .avif; у даних шлях до повної обкладинки | `src`, `srcset` | `string \| null` |
 | description | рядок | textarea | maxlength 500 | розгорнутий опис картки, сторінка деталей | `string \| null` |
 | isOriginal | так/ні | input checkbox | без обмежень | позначка «Оригінал / Перевидання» | `boolean` |
@@ -58,6 +58,8 @@
 
 Поля coverFile, coverSmall і coverWidth можуть мати значення `null`: файл обкладинки у формі необов'язковий, а ширину вибраного файлу форма не знає. Якщо coverFile дорівнює `null`, картка показує зображення-заглушку з шаблону; якщо coverSmall або coverWidth дорівнює `null`, атрибут `srcset` не заповнюється.
 
+Поле addedAt стало обов'язковим: у моделі це завжди рядок з датою, а порожнє поле давало в картці «1 січня 1970 р.».
+
 ## Правила валідації (ЛР10)
 
 Вбудовані обмеження записані в розмітці форм. Власні правила реалізовані в `js/validators.js` як чисті функції (значення, контекст) → текст помилки або порожній рядок. Поточна дата й наявні альбоми передаються в контексті.
@@ -73,7 +75,7 @@
 | trackCount | required, min 1, max 99, step 1 | – |
 | totalDuration | required, pattern [0-9]{1,3}:[0-9]{2} | секунд не більше 59 |
 | keyTrack | maxlength 100 | – |
-| addedAt | min 2024-01-01, max 2027-12-31 | не в майбутньому (context.today); не раніше року випуску (залежність від releaseYear) |
+| addedAt | required (з ЛР12), min 2024-01-01, max 2027-12-31 | не в майбутньому (context.today); не раніше року випуску (залежність від releaseYear) |
 | coverFile | accept .jpg, .jpeg, .png, .webp, .avif | – |
 | imageAlt | required, maxlength 200 | не порожній після trim |
 | description | maxlength 500 | – |

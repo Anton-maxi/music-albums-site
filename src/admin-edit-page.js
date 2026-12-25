@@ -7,6 +7,7 @@ import {
   checkField,
   validateForm,
   renderErrorSummary,
+  showParseError,
   ALBUM_RULES,
   clearFieldError,
 } from "./form-validation.js";
@@ -92,7 +93,12 @@ function startEditing(album) {
     const errors = validateForm(form, rules, getContext());
     renderErrorSummary(summary, errors);
     if (errors.length > 0) return;
-    const item = formDataToItem(new FormData(form), album.id);
+    const result = formDataToItem(new FormData(form));
+    if (!result.ok) {
+      showParseError(form, summary, result.field);
+      return;
+    }
+    const item = { id: album.id, ...result.item, tracks: album.tracks };
     if (item.coverFile === null) {
       item.coverFile = album.coverFile;
       item.coverSmall = album.coverSmall;

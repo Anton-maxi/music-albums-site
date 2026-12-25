@@ -5,6 +5,7 @@ import {
   validateForm,
   renderErrorSummary,
   ALBUM_RULES,
+  showParseError,
 } from "./form-validation.js";
 
 import { formDataToItem } from "./form-data.js";
@@ -70,7 +71,12 @@ form.addEventListener("submit", (event) => {
   const errors = validateForm(form, rules, getContext());
   renderErrorSummary(summary, errors);
   if (errors.length > 0) return;
-  const item = formDataToItem(new FormData(form), crypto.randomUUID());
+  const result = formDataToItem(new FormData(form));
+  if (result.ok === false) {
+    showParseError(form, summary, result.field);
+    return;
+  }
+  const item = { id: crypto.randomUUID(), ...result.item };
   previewList.replaceChildren(createCard(item, template, ""));
   previewJson.textContent = JSON.stringify(item, null, 2);
   preview.hidden = false;

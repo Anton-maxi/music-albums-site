@@ -1,5 +1,6 @@
 import { requireElement } from "./dom.js";
 import { getFields } from "./form-fields.js";
+import { isFormField } from "./form-fields.js";
 import { getNativeMessage } from "./messages.js";
 import { RULES } from "./validators.js";
 export const ALBUM_RULES = new Map(Object.entries(RULES));
@@ -84,5 +85,13 @@ export function renderErrorSummary(summary, errors) {
     list.replaceChildren(...items);
     summary.hidden = false;
     summary.focus();
+}
+export function showParseError(form, summary, name) {
+    const field = form.elements.namedItem(name);
+    if (!(field instanceof Element) || !isFormField(field))
+        return;
+    const message = "Недопустиме значення";
+    showFieldError(field, message);
+    renderErrorSummary(summary, [{ field, message }]);
 }
 //# sourceMappingURL=form-validation.js.map
