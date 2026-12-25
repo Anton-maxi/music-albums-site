@@ -5,15 +5,17 @@ export function createEmptyState(state) {
     const emptyState = document.createElement("li");
     emptyState.className = "catalog__empty";
     const query = state.query.trim();
-    const label = genreLabel(state.genre);
-    if (query === "") {
-        message.textContent = `У жанрі «${label}» нічого не знайдено`;
-    }
-    else if (state.genre === "all") {
+    if (state.genre === "all") {
         message.textContent = `За запитом «${query}» нічого не знайдено`;
     }
     else {
-        message.textContent = `За запитом «${query}» у жанрі «${label}» нічого не знайдено`;
+        const label = genreLabel(state.genre);
+        if (query === "") {
+            message.textContent = `У жанрі «${label}» нічого не знайдено`;
+        }
+        else {
+            message.textContent = `За запитом «${query}» у жанрі «${label}» нічого не знайдено`;
+        }
     }
     const button = document.createElement("button");
     button.type = "button";

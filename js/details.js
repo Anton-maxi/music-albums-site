@@ -1,8 +1,9 @@
 import { formatPrice, formatDate, formatDuration, formatDurationIso, genreLabel, } from "./format.js";
+import { requireElement } from "./dom.js";
 function createTrackRow(track) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.textContent = track.number;
+    td.textContent = String(track.number);
     td.className = "table__cell";
     const th = document.createElement("th");
     th.className = "table__head";
@@ -20,51 +21,52 @@ function createTrackRow(track) {
     return tr;
 }
 export function renderDetails(item, root, template) {
-    const fragment = template.content.cloneNode(true);
-    const cover = fragment.querySelector(".details__cover");
-    cover.src = item.coverFile;
-    cover.srcset = `${item.coverSmall} 300w, ${item.coverFile} ${item.coverWidth}w`;
-    cover.alt = item.imageAlt;
-    fragment.querySelector(".cover__caption").textContent =
+    const fragment = document.importNode(template.content, true);
+    const cover = requireElement(".details__cover", HTMLImageElement, fragment);
+    if (item.coverFile !== null) {
+        cover.src = item.coverFile;
+        cover.alt = item.imageAlt;
+    }
+    if (item.coverSmall !== null && item.coverWidth !== null) {
+        cover.srcset = `${item.coverSmall} 300w, ${item.coverFile} ${item.coverWidth}w`;
+    }
+    requireElement(".cover__caption", HTMLElement, fragment).textContent =
         `Обкладинка альбому «${item.title}», ${item.releaseYear}`;
-    const artist = fragment.querySelector(".details__artist");
-    artist.textContent = item.artist;
-    const year = fragment.querySelector(".details__year");
-    year.textContent = item.releaseYear;
-    year.dateTime = item.releaseYear;
-    const genre = fragment.querySelector(".details__genre");
+    requireElement(".details__artist", HTMLElement, fragment).textContent =
+        item.artist;
+    const year = requireElement(".details__year", HTMLTimeElement, fragment);
+    year.textContent = String(item.releaseYear);
+    year.dateTime = String(item.releaseYear);
+    const genre = requireElement(".details__genre", HTMLElement, fragment);
     genre.textContent = genreLabel(item.genre);
     genre.dataset.genre = item.genre;
-    const trackCount = fragment.querySelector(".details__track-count");
-    trackCount.textContent = item.trackCount;
-    trackCount.value = item.trackCount;
-    const keyTrack = fragment.querySelector(".details__key-track");
-    keyTrack.textContent = item.keyTrack;
-    const recordLabel = fragment.querySelector(".details__record-label");
-    recordLabel.textContent = item.label ?? "–";
-    const edition = fragment.querySelector(".details__edition");
+    const trackCount = requireElement(".details__track-count", HTMLDataElement, fragment);
+    trackCount.textContent = String(item.trackCount);
+    trackCount.value = String(item.trackCount);
+    requireElement(".details__key-track", HTMLElement, fragment).textContent =
+        item.keyTrack;
+    requireElement(".details__record-label", HTMLElement, fragment).textContent =
+        item.label ?? "–";
+    const edition = requireElement(".details__edition", HTMLElement, fragment);
     edition.textContent = item.isOriginal ? "Оригінал" : "Перевидання";
     edition.dataset.original = item.isOriginal ? "yes" : "no";
-    const albumCode = fragment.querySelector(".details__code");
-    albumCode.textContent = item.albumCode;
-    albumCode.value = item.albumCode;
-    const price = fragment.querySelector(".details__price");
+    requireElement(".details__code", HTMLElement, fragment).textContent =
+        item.albumCode;
+    const price = requireElement(".details__price", HTMLDataElement, fragment);
     price.textContent = formatPrice(item.price);
-    price.value = item.price;
-    const description = fragment.querySelector(".details__description");
-    description.textContent = item.description;
-    description.value = item.description;
-    const stock = fragment.querySelector(".details__stock");
-    stock.textContent = item.inStock ? "В наявності" : "Немає в наявності";
-    const added = fragment.querySelector(".details__added");
+    price.value = String(item.price);
+    requireElement(".details__description", HTMLParagraphElement, fragment).textContent = item.description;
+    requireElement(".details__stock", HTMLElement, fragment).textContent =
+        item.inStock ? "В наявності" : "Немає в наявності";
+    const added = requireElement(".details__added", HTMLTimeElement, fragment);
     added.textContent = formatDate(item.addedAt);
     added.dateTime = item.addedAt;
-    const tbody = fragment.querySelector(".details__tracks");
+    const tbody = requireElement(".details__tracks", HTMLTableSectionElement, fragment);
     tbody.replaceChildren(...item.tracks.map(createTrackRow));
     root.replaceChildren(fragment);
 }
 export function renderNotFound(root, template) {
-    const fragment = template.content.cloneNode(true);
+    const fragment = document.importNode(template.content, true);
     root.replaceChildren(fragment);
 }
 //# sourceMappingURL=details.js.map

@@ -1,15 +1,25 @@
 import { formatAverage } from "./format.js";
+import { requireElement } from "./dom.js";
+import { isGenre } from "./guards.js";
 export function renderStats(stats, counts, panel) {
-    panel.querySelector('[data-stat="count"]').textContent = stats.count;
-    panel.querySelector('[data-stat="average"]').textContent =
+    requireElement('[data-stat="count"]', HTMLElement, panel).textContent =
+        String(stats.count);
+    requireElement('[data-stat="average"]', HTMLElement, panel).textContent =
         stats.average === null ? "–" : formatAverage(stats.average);
-    panel.querySelector('[data-stat="oldest"]').textContent =
-        stats.min === null ? "–" : stats.min;
-    panel.querySelector('[data-stat="newest"]').textContent =
-        stats.max === null ? "–" : stats.max;
-    panel.querySelector('[data-stat="in-stock"]').textContent = stats.inStock;
+    requireElement('[data-stat="oldest"]', HTMLElement, panel).textContent =
+        stats.min === null ? "–" : String(stats.min);
+    requireElement('[data-stat="newest"]', HTMLElement, panel).textContent =
+        stats.max === null ? "–" : String(stats.max);
+    requireElement('[data-stat="in-stock"]', HTMLElement, panel).textContent =
+        String(stats.inStock);
     panel.querySelectorAll("[data-genre-count]").forEach((cell) => {
-        cell.textContent = counts[cell.dataset.genreCount] ?? 0;
+        if (!(cell instanceof HTMLElement))
+            return;
+        const genre = cell.dataset.genreCount;
+        if (!isGenre(genre)) {
+            return;
+        }
+        cell.textContent = String(counts[genre]);
     });
 }
 //# sourceMappingURL=stats.js.map

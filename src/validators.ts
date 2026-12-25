@@ -1,6 +1,6 @@
 import { normalize } from "./collection.js";
 import type { ValidationContext, Validator } from "./types/validation.js";
-import type { NewAlbum } from "./types/album.js";
+import type { NewAlbum, Track } from "./types/album.js";
 
 export function validateTitleUnique(
   value: string,
@@ -74,3 +74,10 @@ export const RULES = {
   addedAt: [validateNotInFuture, validateAddedAfterRelease],
   totalDuration: [validateSecondsMax],
 } satisfies Partial<Record<keyof NewAlbum, readonly Validator[]>>;
+
+export function createTrackRule(tracks: readonly Track[]): Validator {
+  return (value) =>
+    tracks.some((track) => track.title === value)
+      ? ""
+      : "Цього треку немає в альбомі";
+}

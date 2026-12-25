@@ -1,82 +1,65 @@
 import { renderNotFound } from "./details.js";
 import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
+import { lookupItem } from "./collection.js";
+import { readItemId } from "./url-state.js";
 import { fillForm, formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
-import { RULES } from "./validators.js";
-import { checkField, validateForm, renderErrorSummary, clearFieldError, } from "./form-validation.js";
-const container = requireElement(".admin-edit");
-const notFoundTemplate = requireElement("#not-found-template");
-const title = requireElement(".admin-edit__title");
-const breadcrumb = requireElement(".site-breadcrumbs__current");
-const id = new URLSearchParams(window.location.search).get("id");
-const album = albums.find((album) => album.id === id);
-if (album === undefined) {
-    renderNotFound(container, notFoundTemplate);
-    title.textContent = "Альбом не знайдено";
-    breadcrumb.textContent = "Альбом не знайдено";
-}
-else {
-    title.textContent = `Редагування: ${album.title}`;
-    breadcrumb.textContent = album.title;
-    startEditing(album);
+import { getFields } from "./form-fields.js";
+import { watchForm } from "./form-events.js";
+import { validateForm, renderErrorSummary, clearFieldError, showParseError, ALBUM_RULES, } from "./form-validation.js";
+const container = requireElement(".admin-edit", HTMLDivElement);
+const notFoundTemplate = requireElement("#not-found-template", HTMLTemplateElement);
+const title = requireElement(".admin-edit__title", HTMLHeadingElement);
+const breadcrumb = requireElement(".site-breadcrumbs__current", HTMLLIElement);
+const result = lookupItem(albums, readItemId(window.location.search));
+switch (result.status) {
+    case "found":
+        title.textContent = `Редагування: ${result.item.title}`;
+        breadcrumb.textContent = result.item.title;
+        startEditing(result.item);
+        break;
+    case "not-found":
+        renderNotFound(container, notFoundTemplate);
+        title.textContent = "Альбом не знайдено";
+        breadcrumb.textContent = "Альбом не знайдено";
+        break;
 }
 function startEditing(album) {
-    const form = requireElement("#album-edit-form");
+    const form = requireElement("#album-edit-form", HTMLFormElement);
     fillForm(form, album);
     form.noValidate = true;
-    const preview = requireElement(".preview");
-    const previewList = requireElement(".preview__list");
-    const previewJson = requireElement(".preview__json");
-    const template = requireElement("#card-template");
-    const rules = RULES;
+    const preview = requireElement(".preview", HTMLElement);
+    const previewList = requireElement(".preview__list", HTMLUListElement);
+    const previewJson = requireElement(".preview__json", HTMLPreElement);
+    const template = requireElement("#card-template", HTMLTemplateElement);
+    const summary = requireElement(".error-summary", HTMLDivElement);
+    const releaseYear = requireElement("#releaseYear", HTMLInputElement);
     function getContext() {
         return {
             items: albums,
             currentId: album.id,
             today: new Date().toLocaleDateString("sv-SE"),
-            releaseYear: form.elements.releaseYear.value,
+            releaseYear: releaseYear.value,
         };
     }
-    function checkDependentField(field) {
-        if (field.name === "releaseYear") {
-            const addedAt = form.elements.addedAt;
-            if (addedAt.getAttribute("aria-invalid") === "true") {
-                checkField(addedAt, rules, getContext());
-            }
-        }
-    }
-    form.addEventListener("focusout", (event) => {
-        const field = event.target;
-        if (field.name === "") {
-            return;
-        }
-        else {
-            checkField(field, rules, getContext());
-            checkDependentField(field);
-        }
-    });
-    form.addEventListener("input", (event) => {
-        const field = event.target;
-        if (field.getAttribute("aria-invalid") === "true") {
-            checkField(field, rules, getContext());
-        }
-        checkDependentField(field);
-    });
-    form.addEventListener("change", (event) => {
-        const field = event.target;
-        if (field.matches('select, [type="checkbox"], [type="radio"]')) {
-            checkField(field, rules, getContext());
-        }
-    });
-    const summary = requireElement(".error-summary");
+    watchForm(form, ALBUM_RULES, getContext);
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const errors = validateForm(form, rules, getContext());
+        const errors = validateForm(form, ALBUM_RULES, getContext());
         renderErrorSummary(summary, errors);
         if (errors.length > 0)
             return;
-        const item = formDataToItem(new FormData(form), album.id);
+        const parsed = formDataToItem(new FormData(form));
+        if (!parsed.ok) {
+            showParseError(form, summary, parsed.field);
+            return;
+        }
+        const item = {
+            id: album.id,
+            ...parsed.item,
+            tracks: album.tracks,
+        };
         if (item.coverFile === null) {
             item.coverFile = album.coverFile;
             item.coverSmall = album.coverSmall;
@@ -89,11 +72,10 @@ function startEditing(album) {
     form.addEventListener("reset", (event) => {
         event.preventDefault();
         fillForm(form, album);
-        for (const field of form.elements) {
-            if (field.getAttribute("aria-invalid")) {
+        for (const field of getFields(form)) {
+            if (field.getAttribute("aria-invalid") === "true") {
                 clearFieldError(field);
                 field.setCustomValidity("");
-                clearFieldError(field);
             }
         }
         renderErrorSummary(summary, []);

@@ -1,50 +1,41 @@
 import { albums } from "./data.js";
-import { validateCommentLength } from "./validators.js";
-import { checkField, validateForm, renderErrorSummary, } from "./form-validation.js";
+import { validateCommentLength, createTrackRule } from "./validators.js";
+import { validateForm, renderErrorSummary } from "./form-validation.js";
 import { requireElement } from "./dom.js";
-const form = document.querySelector("#review-form");
-const id = new URLSearchParams(window.location.search).get("id");
-const album = albums.find((album) => album.id === id);
-if (form !== null && album !== undefined) {
-    startFeedback(form, album);
+import { lookupItem } from "./collection.js";
+import { readItemId } from "./url-state.js";
+import { watchForm } from "./form-events.js";
+const result = lookupItem(albums, readItemId(window.location.search));
+if (result.status === "found") {
+    startFeedback(result.item);
 }
-function startFeedback(form, album) {
+function startFeedback(album) {
+    const form = requireElement("#review-form", HTMLFormElement);
     form.noValidate = true;
-    const trackSelect = form.elements.favoriteTrack;
+    const trackSelect = requireElement("#favoriteTrack", HTMLSelectElement, form);
     for (const track of album.tracks) {
         const option = document.createElement("option");
         option.value = track.title;
         option.textContent = track.title;
         trackSelect.append(option);
     }
-    const rules = { comment: [validateCommentLength] };
-    form.addEventListener("focusout", (event) => {
-        const field = event.target;
-        if (field.name === "") {
-            return;
-        }
-        else {
-            checkField(field, rules, {});
-        }
-    });
-    form.addEventListener("input", (event) => {
-        const field = event.target;
-        if (field.getAttribute("aria-invalid") === "true") {
-            checkField(field, rules, {});
-        }
-    });
-    form.addEventListener("change", (event) => {
-        const field = event.target;
-        if (field.matches('select, [type="checkbox"], [type="radio"]')) {
-            checkField(field, rules, {});
-        }
-    });
-    const summary = requireElement(".error-summary");
-    const success = requireElement(".form__success");
+    const rules = new Map([
+        ["comment", [validateCommentLength]],
+        ["favoriteTrack", [createTrackRule(album.tracks)]],
+    ]);
+    const context = {
+        items: albums,
+        currentId: album.id,
+        today: new Date().toLocaleDateString("sv-SE"),
+        releaseYear: "",
+    };
+    watchForm(form, rules, () => context);
+    const summary = requireElement(".error-summary", HTMLDivElement);
+    const success = requireElement(".form__success", HTMLParagraphElement);
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         success.textContent = "";
-        const errors = validateForm(form, rules, {});
+        const errors = validateForm(form, rules, context);
         renderErrorSummary(summary, errors);
         if (errors.length > 0) {
             return;
