@@ -55,7 +55,7 @@ applyStateToForm(filterForm, initialState);
 update(initialState);
 
 catalogList.addEventListener("click", (event) => {
-  handleCatalogClick(event);
+  handleCatalogClick(event, catalogList);
   const favoriteButton = event.target.closest('[data-action="favorite"]');
   if (favoriteButton) {
     const albumId = favoriteButton.closest(".card").dataset.id;
