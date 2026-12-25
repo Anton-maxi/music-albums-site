@@ -1,15 +1,24 @@
 import { DEFAULT_STATE } from "./types/filter-state.js";
-export function readFilterState(form) {
-    const data = new FormData(form);
+import { readText } from "./form-values.js";
+import { isGenreFilter, isSortKey } from "./guards.js";
+import { requireElement } from "./dom.js";
+export function readFilterState(data) {
+    const genre = readText(data, "genre");
+    const sort = readText(data, "sort");
     return {
-        query: String(data.get("query") ?? DEFAULT_STATE.query),
-        genre: String(data.get("genre") ?? DEFAULT_STATE.genre),
-        sort: String(data.get("sort") ?? DEFAULT_STATE.sort),
+        query: readText(data, "query"),
+        genre: isGenreFilter(genre) ? genre : DEFAULT_STATE.genre,
+        sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
 export function applyStateToForm(form, state) {
-    form.elements.query.value = state.query.trim();
-    form.elements.sort.value = state.sort;
-    form.elements.genre.value = state.genre;
+    requireElement('[name="query"]', HTMLInputElement, form).value =
+        state.query.trim();
+    requireElement('[name="sort"]', HTMLSelectElement, form).value =
+        state.sort.trim();
+    const genre = form.elements.namedItem("genre");
+    if (genre instanceof RadioNodeList) {
+        genre.value = state.genre;
+    }
 }
 //# sourceMappingURL=filters.js.map

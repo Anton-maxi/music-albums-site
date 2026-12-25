@@ -1,7 +1,8 @@
-import { DEFAULT_STATE, SORT_KEYS } from "./types/filter-state.js";
-import { GENRES } from "./types/album.js";
+import { DEFAULT_STATE } from "./types/filter-state.js";
+import type { FilterState } from "./types/filter-state.js";
+import { isGenreFilter, isSortKey } from "./guards.js";
 
-export function writeStateToUrl(state) {
+export function writeStateToUrl(state: FilterState): void {
   const url = new URL(window.location.href);
   if (state.genre === DEFAULT_STATE.genre) {
     url.searchParams.delete("genre");
@@ -22,16 +23,13 @@ export function writeStateToUrl(state) {
   history.replaceState(null, "", url);
 }
 
-const ALLOWED_GENRES = ["all", ...GENRES];
-
-export function readStateFromUrl() {
+export function readStateFromUrl(): FilterState {
   const params = new URLSearchParams(window.location.search);
-  const genre = ALLOWED_GENRES.includes(params.get("genre"))
-    ? params.get("genre")
-    : DEFAULT_STATE.genre;
-  const sort = SORT_KEYS.includes(params.get("sort"))
-    ? params.get("sort")
-    : DEFAULT_STATE.sort;
-  const query = params.get("query") ?? DEFAULT_STATE.query;
-  return { genre: genre, sort: sort, query: query };
+  const genre = params.get("genre");
+  const sort = params.get("sort");
+  return {
+    query: params.get("query") ?? DEFAULT_STATE.query,
+    genre: isGenreFilter(genre) ? genre : DEFAULT_STATE.genre,
+    sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
+  };
 }
