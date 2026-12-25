@@ -32,4 +32,7 @@ export function readStateFromUrl() {
         sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
+export function readItemId(search) {
+    return new URLSearchParams(search).get("id");
+}
 //# sourceMappingURL=url-state.js.map

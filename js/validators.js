@@ -51,4 +51,9 @@ export const RULES = {
     addedAt: [validateNotInFuture, validateAddedAfterRelease],
     totalDuration: [validateSecondsMax],
 };
+export function createTrackRule(tracks) {
+    return (value) => tracks.some((track) => track.title === value)
+        ? ""
+        : "Цього треку немає в альбомі";
+}
 //# sourceMappingURL=validators.js.map

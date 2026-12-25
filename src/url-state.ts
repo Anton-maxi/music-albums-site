@@ -33,3 +33,7 @@ export function readStateFromUrl(): FilterState {
     sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
   };
 }
+
+export function readItemId(search: string): string | null {
+  return new URLSearchParams(search).get("id");
+}
