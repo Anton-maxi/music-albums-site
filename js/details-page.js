@@ -7,19 +7,22 @@ const template = requireElement("#details-template", HTMLTemplateElement);
 const notFoundTemplate = requireElement("#not-found-template", HTMLTemplateElement);
 const title = requireElement(".details__title", HTMLHeadingElement);
 const breadcrumb = requireElement(".site-breadcrumbs__current", HTMLLIElement);
-const id = new URLSearchParams(window.location.search).get("id");
-const result = lookupItem(albums, id);
-if (result.status === "not-found") {
-    renderNotFound(container, notFoundTemplate);
-    document.title = "Позицію не знайдено – Музичні альбоми";
-    title.textContent = "Позицію не знайдено";
-    breadcrumb.textContent = "Позицію не знайдено";
+function readItemId(search) {
+    return new URLSearchParams(search).get("id");
 }
-else {
-    const album = result.item;
-    renderDetails(album, container, template);
-    document.title = `${album.title} – Музичні альбоми`;
-    title.textContent = album.title;
-    breadcrumb.textContent = album.title;
+const result = lookupItem(albums, readItemId(window.location.search));
+switch (result.status) {
+    case "found":
+        renderDetails(result.item, container, template);
+        document.title = `${result.item.title} – Музичні альбоми`;
+        title.textContent = result.item.title;
+        breadcrumb.textContent = result.item.title;
+        break;
+    case "not-found":
+        renderNotFound(container, notFoundTemplate);
+        document.title = "Позицію не знайдено – Музичні альбоми";
+        title.textContent = "Позицію не знайдено";
+        breadcrumb.textContent = "Позицію не знайдено";
+        break;
 }
 //# sourceMappingURL=details-page.js.map
