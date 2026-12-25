@@ -1,10 +1,10 @@
 import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
-import { RULES } from "./validators.js";
 import {
   checkField,
   validateForm,
   renderErrorSummary,
+  ALBUM_RULES,
 } from "./form-validation.js";
 
 import { formDataToItem } from "./form-data.js";
@@ -18,7 +18,7 @@ const previewList = requireElement(".preview__list", HTMLUListElement);
 const previewJson = requireElement(".preview__json", HTMLPreElement);
 const template = requireElement("#card-template", HTMLTemplateElement);
 
-const rules = RULES;
+const rules = ALBUM_RULES;
 
 function getContext() {
   return {

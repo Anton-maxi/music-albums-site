@@ -3,8 +3,7 @@ import { requireElement } from "./dom.js";
 import { albums } from "./data.js";
 import { fillForm, formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
-import { RULES } from "./validators.js";
-import { checkField, validateForm, renderErrorSummary, clearFieldError, } from "./form-validation.js";
+import { checkField, validateForm, renderErrorSummary, ALBUM_RULES, clearFieldError, } from "./form-validation.js";
 const container = requireElement(".admin-edit", HTMLDivElement);
 const notFoundTemplate = requireElement("#not-found-template", HTMLTemplateElement);
 const title = requireElement(".admin-edit__title", HTMLHeadingElement);
@@ -29,7 +28,7 @@ function startEditing(album) {
     const previewList = requireElement(".preview__list", HTMLUListElement);
     const previewJson = requireElement(".preview__json", HTMLPreElement);
     const template = requireElement("#card-template", HTMLTemplateElement);
-    const rules = RULES;
+    const rules = ALBUM_RULES;
     function getContext() {
         return {
             items: albums,

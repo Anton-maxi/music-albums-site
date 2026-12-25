@@ -22,7 +22,7 @@ function startFeedback(form, album) {
     option.textContent = track.title;
     trackSelect.append(option);
   }
-  const rules = { comment: [validateCommentLength] };
+  const rules = new Map([["comment", [validateCommentLength]]]);
   form.addEventListener("focusout", (event) => {
     const field = event.target;
     if (field.name === "") {
