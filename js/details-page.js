@@ -5,7 +5,7 @@ import { loadDetails } from "./details-loader.js";
 import { NotFoundError } from "./errors.js";
 import { startFeedback } from "./feedback.js";
 import { handleCatalogClick } from "./actions.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 const container = requireElement(".details", HTMLDivElement);
 const template = requireElement("#details-template", HTMLTemplateElement);
 const errorTemplate = requireElement("#load-error-template", HTMLTemplateElement);
@@ -48,5 +48,5 @@ async function openDetails(service, id) {
 container.addEventListener("click", (event) => {
     handleCatalogClick(event, container);
 });
-void openDetails(createMockService(), readItemId(window.location.search) ?? "");
+void openDetails(createMockService(readMockOptions(window.location.search)), readItemId(window.location.search) ?? "");
 //# sourceMappingURL=details-page.js.map

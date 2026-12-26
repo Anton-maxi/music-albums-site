@@ -5,6 +5,7 @@ import { filterByCategory, filterByQuery, findById } from "./collection.js";
 import { albums } from "./data.js";
 import { isAlbum, parseList, parseOne, isReview } from "./parse.js";
 import { reviews } from "./reviews-data.js";
+import { parseOptionalNumber } from "./form-values.js";
 
 export interface MockOptions {
   minDelayMs: number;
@@ -84,5 +85,34 @@ export function createMockService(
       }
       return parseOne(json, isAlbum);
     },
+  };
+}
+
+function readNumber(
+  params: URLSearchParams,
+  name: string,
+  max: number,
+): number | null {
+  const value = parseOptionalNumber(params.get(name) ?? "");
+  if (value === null || value < 0 || value > max) return null;
+  return value;
+}
+
+export function readMockOptions(search: string): MockOptions {
+  const params = new URLSearchParams(search);
+  const delayMs = readNumber(params, "delay", 60000);
+
+  return {
+    minDelayMs:
+      delayMs ??
+      readNumber(params, "minDelay", 60000) ??
+      DEFAULT_MOCK_OPTIONS.minDelayMs,
+    maxDelayMs:
+      delayMs ??
+      readNumber(params, "maxDelay", 60000) ??
+      DEFAULT_MOCK_OPTIONS.maxDelayMs,
+    failureRate:
+      readNumber(params, "failureRate", 1) ?? DEFAULT_MOCK_OPTIONS.failureRate,
+    random: DEFAULT_MOCK_OPTIONS.random,
   };
 }

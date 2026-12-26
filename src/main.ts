@@ -6,7 +6,7 @@ import { pluralize } from "./format.js";
 import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
 import type { FilterState } from "./types/filter-state.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import {
   ALBUM_FORMS,
   loadCatalog,
@@ -25,7 +25,7 @@ const filterForm = requireElement(".filters", HTMLFormElement);
 const statusMessage = requireElement(".catalog__status", HTMLParagraphElement);
 const favoriteIds = new Set<string>();
 
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 const view: CatalogView = {
   list: catalogList,
   template: cardTemplate,

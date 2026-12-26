@@ -1,5 +1,5 @@
 import { requireElement } from "./dom.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import {
   validateForm,
   renderErrorSummary,
@@ -26,7 +26,9 @@ let items: readonly Album[] = [];
 
 async function loadItems(): Promise<void> {
   try {
-    items = await createMockService().getItems();
+    items = await createMockService(
+      readMockOptions(window.location.search),
+    ).getItems();
   } catch (error) {
     console.error(error);
   }

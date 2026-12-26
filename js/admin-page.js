@@ -1,5 +1,5 @@
 import { requireElement } from "./dom.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import { validateForm, renderErrorSummary, ALBUM_RULES, showParseError, } from "./form-validation.js";
 import { formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
@@ -14,7 +14,7 @@ const template = requireElement("#card-template", HTMLTemplateElement);
 let items = [];
 async function loadItems() {
     try {
-        items = await createMockService().getItems();
+        items = await createMockService(readMockOptions(window.location.search)).getItems();
     }
     catch (error) {
         console.error(error);

@@ -5,7 +5,7 @@ import { debounce } from "./debounce.js";
 import { pluralize } from "./format.js";
 import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import { ALBUM_FORMS, loadCatalog, } from "./catalog-loader.js";
 import { createLatestRequest } from "./latest-request.js";
 const catalogList = requireElement(".catalog__list", HTMLUListElement);
@@ -15,7 +15,7 @@ const statsPanel = requireElement(".stats", HTMLElement);
 const filterForm = requireElement(".filters", HTMLFormElement);
 const statusMessage = requireElement(".catalog__status", HTMLParagraphElement);
 const favoriteIds = new Set();
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 const view = {
     list: catalogList,
     template: cardTemplate,

@@ -4,6 +4,7 @@ import { filterByCategory, filterByQuery, findById } from "./collection.js";
 import { albums } from "./data.js";
 import { isAlbum, parseList, parseOne, isReview } from "./parse.js";
 import { reviews } from "./reviews-data.js";
+import { parseOptionalNumber } from "./form-values.js";
 export const DEFAULT_MOCK_OPTIONS = {
     minDelayMs: 300,
     maxDelayMs: 1200,
@@ -46,6 +47,26 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
             }
             return parseOne(json, isAlbum);
         },
+    };
+}
+function readNumber(params, name, max) {
+    const value = parseOptionalNumber(params.get(name) ?? "");
+    if (value === null || value < 0 || value > max)
+        return null;
+    return value;
+}
+export function readMockOptions(search) {
+    const params = new URLSearchParams(search);
+    const delayMs = readNumber(params, "delay", 60000);
+    return {
+        minDelayMs: delayMs ??
+            readNumber(params, "minDelay", 60000) ??
+            DEFAULT_MOCK_OPTIONS.minDelayMs,
+        maxDelayMs: delayMs ??
+            readNumber(params, "maxDelay", 60000) ??
+            DEFAULT_MOCK_OPTIONS.maxDelayMs,
+        failureRate: readNumber(params, "failureRate", 1) ?? DEFAULT_MOCK_OPTIONS.failureRate,
+        random: DEFAULT_MOCK_OPTIONS.random,
     };
 }
 //# sourceMappingURL=mock-service.js.map

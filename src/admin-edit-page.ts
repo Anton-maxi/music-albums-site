@@ -1,6 +1,6 @@
 import { renderNotFound } from "./details.js";
 import { requireElement } from "./dom.js";
-import { createMockService } from "./mock-service.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
 import { NotFoundError } from "./errors.js";
 import { readItemId } from "./url-state.js";
 import { fillForm, formDataToItem } from "./form-data.js";
@@ -53,7 +53,10 @@ async function openEditor(service: AlbumService, id: string): Promise<void> {
   }
 }
 
-void openEditor(createMockService(), readItemId(window.location.search) ?? "");
+void openEditor(
+  createMockService(readMockOptions(window.location.search)),
+  readItemId(window.location.search) ?? "",
+);
 
 function startEditing(album: Album, items: readonly Album[]): void {
   const form = requireElement("#album-edit-form", HTMLFormElement);
