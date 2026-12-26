@@ -1,5 +1,5 @@
 import { requireElement } from "./dom.js";
-import { albums } from "./data.js";
+import { createMockService } from "./mock-service.js";
 import { validateForm, renderErrorSummary, ALBUM_RULES, showParseError, } from "./form-validation.js";
 import { formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
@@ -10,10 +10,21 @@ const preview = requireElement(".preview", HTMLElement);
 const previewList = requireElement(".preview__list", HTMLUListElement);
 const previewJson = requireElement(".preview__json", HTMLPreElement);
 const template = requireElement("#card-template", HTMLTemplateElement);
+// альбоми каталогу потрібні для перевірки, чи назва не повторюється
+let items = [];
+async function loadItems() {
+    try {
+        items = await createMockService().getItems();
+    }
+    catch (error) {
+        console.error(error);
+    }
+}
+void loadItems();
 function getContext() {
     const releaseYear = requireElement("#releaseYear", HTMLInputElement);
     return {
-        items: albums,
+        items,
         currentId: null,
         today: new Date().toLocaleDateString("sv-SE"),
         releaseYear: releaseYear.value,
