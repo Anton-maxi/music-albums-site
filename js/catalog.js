@@ -25,9 +25,9 @@ export function createEmptyState(state) {
     emptyState.append(message, button);
     return emptyState;
 }
-export function renderCatalog(items, list, template, state, totalCount) {
+export function renderCatalog(items, list, template, state) {
     if (items.length === 0) {
-        if (totalCount === 0) {
+        if (state.query.trim() === "" && state.genre === "all") {
             list.replaceChildren(createNoDataState());
         }
         else {

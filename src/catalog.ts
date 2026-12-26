@@ -33,10 +33,9 @@ export function renderCatalog(
   list: HTMLUListElement,
   template: HTMLTemplateElement,
   state: FilterState,
-  totalCount: number,
 ): number {
   if (items.length === 0) {
-    if (totalCount === 0) {
+    if (state.query.trim() === "" && state.genre === "all") {
       list.replaceChildren(createNoDataState());
     } else {
       list.replaceChildren(createEmptyState(state));
