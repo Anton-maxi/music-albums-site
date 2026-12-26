@@ -92,3 +92,29 @@
 | rating | required (група перемикачів) | помилка «Оберіть оцінку» біля fieldset |
 | comment | minlength 10, maxlength 500 | необов'язкове; якщо заповнене, щонайменше 10 символів після trim |
 | agreement | required | помилка пояснює, на що потрібна згода |
+
+## Рецензія (ЛР13)
+
+Допоміжні дані сторінки деталей. Тип Review у src/types/review.ts, дані в src/reviews-data.ts.
+
+| Поле | Тип TypeScript | Опис |
+|---|---|---|
+| id | string | ідентифікатор рецензії |
+| albumId | string | id альбому, до якого належить рецензія |
+| author | string | ім'я слухача |
+| rating | number | оцінка від 1 до 5 |
+| text | string | текст рецензії |
+| date | string | дата у форматі РРРР-ММ-ДД |
+
+## Сервіс даних (ЛР13)
+
+Сторінки отримують дані через інтерфейс AlbumService (src/album-service.ts). Модуль data.ts імпортує лише mock-service.ts.
+
+| Метод | Результат |
+|---|---|
+| getItems | усі альбоми |
+| getItem | один альбом або помилка NotFoundError |
+| getItemsByGenre | альбоми жанру |
+| getItemsByArtist | альбоми виконавця |
+| searchItems | пошук за назвою і виконавцем |
+| getReviews | рецензії на альбом |

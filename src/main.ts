@@ -1,15 +1,18 @@
-import { albums } from "./data.js";
 import { requireElement } from "./dom.js";
-import { renderCatalog } from "./catalog.js";
-import { handleCatalogClick, toggleFavorite } from "./actions.js";
-import { applyFilters, calculateStats, countByCategory } from "./collection.js";
-import { renderStats } from "./stats.js";
+import { handleCatalogClick } from "./actions.js";
 import { readFilterState, applyStateToForm } from "./filters.js";
 import { debounce } from "./debounce.js";
 import { pluralize } from "./format.js";
 import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
 import type { FilterState } from "./types/filter-state.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
+import {
+  ALBUM_FORMS,
+  loadCatalog,
+  type CatalogView,
+} from "./catalog-loader.js";
+import { createLatestRequest } from "./latest-request.js";
 
 const catalogList = requireElement(".catalog__list", HTMLUListElement);
 const cardTemplate = requireElement("#card-template", HTMLTemplateElement);
@@ -22,33 +25,20 @@ const filterForm = requireElement(".filters", HTMLFormElement);
 const statusMessage = requireElement(".catalog__status", HTMLParagraphElement);
 const favoriteIds = new Set<string>();
 
-const ALBUM_FORMS = {
-  one: "альбом",
-  few: "альбоми",
-  many: "альбомів",
-  other: "альбому",
+const service = createMockService(readMockOptions(window.location.search));
+const view: CatalogView = {
+  list: catalogList,
+  template: cardTemplate,
+  status: statusMessage,
+  stats: statsPanel,
+  favoriteIds,
 };
 
-let state = DEFAULT_STATE;
-function update(nextState: FilterState): void {
-  state = nextState;
-  const visibleAlbums = applyFilters(albums, state);
-  renderCatalog(visibleAlbums, catalogList, cardTemplate, state, albums.length);
-  favoriteIds.forEach((id) => {
-    const favoriteButton = catalogList.querySelector(
-      `[data-id="${id}"] [data-action="favorite"]`,
-    );
-    if (favoriteButton instanceof HTMLButtonElement) {
-      toggleFavorite(favoriteButton);
-    }
-  });
-  renderStats(
-    calculateStats(visibleAlbums),
-    countByCategory(visibleAlbums),
-    statsPanel,
-  );
-  statusMessage.textContent = `Знайдено ${visibleAlbums.length} ${pluralize(visibleAlbums.length, ALBUM_FORMS)}`;
+const nextSignal = createLatestRequest();
+
+function update(state: FilterState): void {
   writeStateToUrl(state);
+  void loadCatalog(service, view, state, nextSignal());
 }
 
 const initialState = readStateFromUrl();

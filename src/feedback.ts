@@ -1,20 +1,12 @@
-import { albums } from "./data.js";
 import { validateCommentLength, createTrackRule } from "./validators.js";
 import { validateForm, renderErrorSummary } from "./form-validation.js";
 import { requireElement } from "./dom.js";
-import { lookupItem } from "./collection.js";
-import { readItemId } from "./url-state.js";
 import { watchForm } from "./form-events.js";
 import type { RuleMap } from "./form-validation.js";
 import type { Album } from "./types/album.js";
 import type { ValidationContext } from "./types/validation.js";
 
-const result = lookupItem(albums, readItemId(window.location.search));
-if (result.status === "found") {
-  startFeedback(result.item);
-}
-
-function startFeedback(album: Album): void {
+export function startFeedback(album: Album): void {
   const form = requireElement("#review-form", HTMLFormElement);
   form.noValidate = true;
   const trackSelect = requireElement("#favoriteTrack", HTMLSelectElement, form);
@@ -30,7 +22,7 @@ function startFeedback(album: Album): void {
   ]);
 
   const context: ValidationContext = {
-    items: albums,
+    items: [],
     currentId: album.id,
     today: new Date().toLocaleDateString("sv-SE"),
     releaseYear: "",

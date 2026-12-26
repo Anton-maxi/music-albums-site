@@ -1,7 +1,7 @@
 import { renderNotFound } from "./details.js";
 import { requireElement } from "./dom.js";
-import { albums } from "./data.js";
-import { lookupItem } from "./collection.js";
+import { createMockService, readMockOptions } from "./mock-service.js";
+import { NotFoundError } from "./errors.js";
 import { readItemId } from "./url-state.js";
 import { fillForm, formDataToItem } from "./form-data.js";
 import { createCard } from "./card.js";
@@ -14,6 +14,7 @@ import {
   showParseError,
   ALBUM_RULES,
 } from "./form-validation.js";
+import type { AlbumService } from "./album-service.js";
 import type { Album } from "./types/album.js";
 import type { ValidationContext } from "./types/validation.js";
 
@@ -25,21 +26,39 @@ const notFoundTemplate = requireElement(
 const title = requireElement(".admin-edit__title", HTMLHeadingElement);
 const breadcrumb = requireElement(".site-breadcrumbs__current", HTMLLIElement);
 
-const result = lookupItem(albums, readItemId(window.location.search));
-switch (result.status) {
-  case "found":
-    title.textContent = `Редагування: ${result.item.title}`;
-    breadcrumb.textContent = result.item.title;
-    startEditing(result.item);
-    break;
-  case "not-found":
-    renderNotFound(container, notFoundTemplate);
-    title.textContent = "Альбом не знайдено";
-    breadcrumb.textContent = "Альбом не знайдено";
-    break;
+async function openEditor(service: AlbumService, id: string): Promise<void> {
+  container.hidden = true;
+  title.textContent = "Завантаження…";
+  try {
+    // обидва запити обов'язкові, тому Promise.all
+    const [album, items] = await Promise.all([
+      service.getItem(id),
+      service.getItems(),
+    ]);
+    title.textContent = `Редагування: ${album.title}`;
+    breadcrumb.textContent = album.title;
+    startEditing(album, items);
+    container.hidden = false;
+  } catch (error) {
+    if (error instanceof NotFoundError) {
+      renderNotFound(container, notFoundTemplate);
+      title.textContent = "Альбом не знайдено";
+      breadcrumb.textContent = "Альбом не знайдено";
+      container.hidden = false;
+    } else {
+      title.textContent =
+        "Не вдалося завантажити альбом. Оновіть сторінку або спробуйте пізніше.";
+      console.error(error);
+    }
+  }
 }
 
-function startEditing(album: Album): void {
+void openEditor(
+  createMockService(readMockOptions(window.location.search)),
+  readItemId(window.location.search) ?? "",
+);
+
+function startEditing(album: Album, items: readonly Album[]): void {
   const form = requireElement("#album-edit-form", HTMLFormElement);
   fillForm(form, album);
   form.noValidate = true;
@@ -53,7 +72,7 @@ function startEditing(album: Album): void {
 
   function getContext(): ValidationContext {
     return {
-      items: albums,
+      items,
       currentId: album.id,
       today: new Date().toLocaleDateString("sv-SE"),
       releaseYear: releaseYear.value,

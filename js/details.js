@@ -1,5 +1,6 @@
 import { formatPrice, formatDate, formatDuration, formatDurationIso, genreLabel, } from "./format.js";
 import { requireElement } from "./dom.js";
+import { createCard } from "./card.js";
 function createTrackRow(track) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
@@ -68,5 +69,39 @@ export function renderDetails(item, root, template) {
 export function renderNotFound(root, template) {
     const fragment = document.importNode(template.content, true);
     root.replaceChildren(fragment);
+}
+function createReview(review) {
+    const article = document.createElement("article");
+    article.className = "review";
+    const author = document.createElement("h3");
+    author.className = "review__author";
+    author.textContent = `${review.author}, оцінка ${review.rating} з 5`;
+    const text = document.createElement("p");
+    text.textContent = review.text;
+    const date = document.createElement("time");
+    date.className = "review__date";
+    date.dateTime = review.date;
+    date.textContent = formatDate(review.date);
+    article.append(author, text, date);
+    return article;
+}
+export function renderReviews(reviews, root) {
+    const box = requireElement(".details__reviews", HTMLDivElement, root);
+    if (reviews === null) {
+        box.textContent = "Рецензії тимчасово недоступні";
+    }
+    else if (reviews.length === 0) {
+        box.textContent = "Рецензій поки немає";
+    }
+    else {
+        box.replaceChildren(...reviews.map(createReview));
+    }
+}
+export function renderRelated(items, root, template) {
+    const list = requireElement(".details__related", HTMLUListElement, root);
+    const empty = requireElement(".details__related-empty", HTMLParagraphElement, root);
+    list.replaceChildren(...items.slice(0, 3).map((item) => createCard(item, template, "")));
+    list.hidden = items.length === 0;
+    empty.hidden = items.length > 0;
 }
 //# sourceMappingURL=details.js.map
