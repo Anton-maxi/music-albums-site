@@ -12,6 +12,7 @@ import { renderStats } from "./stats.js";
 import { pluralize } from "./format.js";
 import type { AlbumService } from "./album-service.js";
 import { isAbortError } from "./errors.js";
+import { withTimeout } from "./latest-request.js";
 
 export const ALBUM_FORMS = {
   one: "альбом",
@@ -74,7 +75,10 @@ export async function loadCatalog(
 ): Promise<void> {
   showLoading(view);
   try {
-    const items = await service.searchItems(state.query, signal);
+    const items = await service.searchItems(
+      state.query,
+      withTimeout(signal, 5000),
+    );
     showItems(view, state, items);
   } catch (error) {
     if (isAbortError(error) && signal.aborted) {

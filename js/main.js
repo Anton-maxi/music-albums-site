@@ -7,6 +7,7 @@ import { writeStateToUrl, readStateFromUrl } from "./url-state.js";
 import { DEFAULT_STATE } from "./types/filter-state.js";
 import { createMockService } from "./mock-service.js";
 import { ALBUM_FORMS, loadCatalog, } from "./catalog-loader.js";
+import { createLatestRequest } from "./latest-request.js";
 const catalogList = requireElement(".catalog__list", HTMLUListElement);
 const cardTemplate = requireElement("#card-template", HTMLTemplateElement);
 const favoritesCounter = requireElement(".site-header__favorites", HTMLParagraphElement);
@@ -22,10 +23,10 @@ const view = {
     stats: statsPanel,
     favoriteIds,
 };
-const controller = new AbortController();
+const nextSignal = createLatestRequest();
 function update(state) {
     writeStateToUrl(state);
-    void loadCatalog(service, view, state, controller.signal);
+    void loadCatalog(service, view, state, nextSignal());
 }
 const initialState = readStateFromUrl();
 applyStateToForm(filterForm, initialState);

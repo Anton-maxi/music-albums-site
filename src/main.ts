@@ -12,6 +12,7 @@ import {
   loadCatalog,
   type CatalogView,
 } from "./catalog-loader.js";
+import { createLatestRequest } from "./latest-request.js";
 
 const catalogList = requireElement(".catalog__list", HTMLUListElement);
 const cardTemplate = requireElement("#card-template", HTMLTemplateElement);
@@ -33,11 +34,11 @@ const view: CatalogView = {
   favoriteIds,
 };
 
-const controller = new AbortController();
+const nextSignal = createLatestRequest();
 
 function update(state: FilterState): void {
   writeStateToUrl(state);
-  void loadCatalog(service, view, state, controller.signal);
+  void loadCatalog(service, view, state, nextSignal());
 }
 
 const initialState = readStateFromUrl();
